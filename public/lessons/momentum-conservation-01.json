@@ -111,8 +111,9 @@
       "id": "mom-sim-1",
       "type": "interactive_sim",
       "title": "Столкновение тележек на рельсе",
-      "description": "ТЗ на новую сцену collision_1d: две тележки на горизонтальном рельсе (без трения), векторы импульса p₁, p₂ и общей скорости u после абсолютно неупругой сцепки.",
-      "simType": "collision_1d",
+      "description": "Меняй массы и скорость первой тележки, запускай столкновение и убедись, что суммарный импульс до и после сцепки совпадает.",
+      "sceneId": "collision_1d",
+      "mode": "explore",
       "initialParams": {
         "v2": 0
       },
@@ -213,7 +214,69 @@
         ["m1v1", "div", "m1_plus_m2"]
       ],
       "hint": "Раздели начальный импульс первой тележки m₁v₁ на общую массу сцепки (m₁ + m₂).",
-      "successMessage": "Верно! После сцепки импульс m₁v₁ распределяется на обе массы сразу."
+      "successMessage": "Верно! После сцепки импульс m₁v₁ распределяется на обе массы сразу.",
+      "variants": [
+        {
+          "id": "find-u",
+          "prompt": "Вырази общую скорость u после неупругой сцепки с неподвижной второй тележкой.",
+          "targetLeftLatex": "\\htmlClass{sym-u}{u} =",
+          "tokens": [
+            { "id": "m1v1", "latex": "\\htmlClass{sym-m1}{m_1}\\htmlClass{sym-v1}{v_1}" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "m1_plus_m2", "latex": "(\\htmlClass{sym-m1}{m_1} + \\htmlClass{sym-m2}{m_2})" },
+            { "id": "m2_only", "latex": "\\htmlClass{sym-m2}{m_2}" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [["m1v1", "div", "m1_plus_m2"]],
+          "hint": "Раздели начальный импульс m₁v₁ на общую массу (m₁ + m₂).",
+          "successMessage": "Верно! u = m₁v₁ / (m₁ + m₂)."
+        },
+        {
+          "id": "find-p",
+          "prompt": "Собери определение импульса тела p через массу и скорость.",
+          "targetLeftLatex": "\\htmlClass{sym-p}{p} =",
+          "tokens": [
+            { "id": "m", "latex": "m", "symbolKey": "m" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "v", "latex": "v", "symbolKey": "v" },
+            { "id": "div", "latex": "\\div" }
+          ],
+          "validTokenSequences": [
+            ["m", "mul", "v"],
+            ["v", "mul", "m"]
+          ],
+          "hint": "Импульс — это произведение массы тела на его скорость.",
+          "successMessage": "Точно! p = m · v."
+        },
+        {
+          "id": "find-v-from-p",
+          "prompt": "Вырази скорость тела v через его импульс и массу.",
+          "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
+          "tokens": [
+            { "id": "p", "latex": "p", "symbolKey": "p" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "m", "latex": "m", "symbolKey": "m" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [["p", "div", "m"]],
+          "hint": "Из p = m · v вырази скорость делением на массу.",
+          "successMessage": "Отлично! v = p / m."
+        },
+        {
+          "id": "find-m-from-p",
+          "prompt": "Вырази массу тела m через его импульс и скорость.",
+          "targetLeftLatex": "\\htmlClass{sym-m}{m} =",
+          "tokens": [
+            { "id": "p", "latex": "p", "symbolKey": "p" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "v", "latex": "v", "symbolKey": "v" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [["p", "div", "v"]],
+          "hint": "Раздели импульс тела p на модуль его скорости v.",
+          "successMessage": "Верно! m = p / v."
+        }
+      ]
     },
     {
       "id": "mom-task-1",

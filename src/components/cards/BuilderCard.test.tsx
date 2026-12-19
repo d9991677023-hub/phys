@@ -1,7 +1,12 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import type { FormulaBuilderCardData, SymbolDef } from '../../schema/lessonSchema';
-import { BuilderCard, validateTokenSequence } from './BuilderCard';
+import {
+  BuilderCard,
+  pickRandomBuilderVariant,
+  shuffleTokens,
+  validateTokenSequence,
+} from './BuilderCard';
 
 const CARD: FormulaBuilderCardData = {
   id: 'builder-test',
@@ -100,5 +105,61 @@ describe('BuilderCard', () => {
     expect(screen.getByTestId('builder-success').textContent).toContain(
       'Формула собрана верно!',
     );
+  });
+
+  it('picks random alternative variable variants and shuffles tokens', () => {
+    const multiCard: FormulaBuilderCardData = {
+      ...CARD,
+      variants: [
+        {
+          id: 'find-v',
+          prompt: 'Вырази v',
+          targetLeftLatex: 'v =',
+          tokens: CARD.tokens,
+          validTokenSequences: [['s', 'div', 't']],
+          hint: 's/t',
+        },
+        {
+          id: 'find-t',
+          prompt: 'Вырази t',
+          targetLeftLatex: 't =',
+          tokens: [
+            { id: 's', latex: 's', symbolKey: 's' },
+            { id: 'div', latex: '\\div' },
+            { id: 'v', latex: 'v' },
+          ],
+          validTokenSequences: [['s', 'div', 'v']],
+          hint: 's/v',
+        },
+      ],
+    };
+
+    const first = pickRandomBuilderVariant(multiCard, { rng: () => 0 });
+    const second = pickRandomBuilderVariant(multiCard, {
+      rng: () => 0,
+      previousVariantId: first.id,
+    });
+    expect(second.id).not.toBe(first.id);
+
+    const shuffled = shuffleTokens(CARD.tokens, () => 0.1);
+    expect(shuffled).toHaveLength(CARD.tokens.length);
+
+    render(
+      <BuilderCard
+        card={multiCard}
+        symbols={SYMBOLS}
+        isCompleted={false}
+        onComplete={vi.fn()}
+      />,
+    );
+
+    const initialVariantId = screen
+      .getByTestId('builder-assembly')
+      .getAttribute('data-variant-id');
+    fireEvent.click(screen.getByRole('button', { name: 'Другая переменная' }));
+    const nextVariantId = screen
+      .getByTestId('builder-assembly')
+      .getAttribute('data-variant-id');
+    expect(nextVariantId).not.toBe(initialVariantId);
   });
 });

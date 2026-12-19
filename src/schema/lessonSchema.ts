@@ -13,7 +13,13 @@ export const SymbolDefSchema = z.object({
 
 export const ConceptIllustrationSchema = z
   .object({
-    kind: z.enum(['force_vectors', 'mass_inertia', 'velocity_graph', 'svg_file']),
+    kind: z.enum([
+      'force_vectors',
+      'mass_inertia',
+      'velocity_graph',
+      'path_vs_displacement',
+      'svg_file',
+    ]),
     alt: z.string().min(1),
     src: z.string().min(1).optional(),
     caption: z.string().min(1).optional(),
@@ -121,6 +127,29 @@ export const FormulaTokenSchema = z.object({
   symbolKey: z.string().regex(SYMBOL_KEY_REGEX).optional(),
 });
 
+export const FormulaBuilderVariantSchema = z
+  .object({
+    id: z.string().min(1),
+    prompt: z.string().min(1),
+    targetLeftLatex: z.string().min(1),
+    tokens: z.array(FormulaTokenSchema).min(2),
+    validTokenSequences: z.array(z.array(z.string().min(1)).min(1)).min(1),
+    hint: z.string().min(1),
+    successMessage: z.string().min(1).optional(),
+  })
+  .refine(
+    (variant) => {
+      const tokenIds = new Set(variant.tokens.map((t) => t.id));
+      return variant.validTokenSequences.every((seq) =>
+        seq.every((tokenId) => tokenIds.has(tokenId)),
+      );
+    },
+    {
+      message: 'Все id в validTokenSequences должны существовать в tokens',
+      path: ['validTokenSequences'],
+    },
+  );
+
 export const FormulaBuilderCardSchema = z
   .object({
     id: z.string().min(1),
@@ -132,6 +161,7 @@ export const FormulaBuilderCardSchema = z
     validTokenSequences: z.array(z.array(z.string().min(1)).min(1)).min(1),
     hint: z.string().min(1),
     successMessage: z.string().min(1).optional(),
+    variants: z.array(FormulaBuilderVariantSchema).min(1).optional(),
   })
   .refine(
     (card) => {
@@ -253,6 +283,7 @@ export type SimLiveOutput = z.infer<typeof SimLiveOutputSchema>;
 export type SimGoal = z.infer<typeof SimGoalSchema>;
 export type InteractiveSimCardData = z.infer<typeof InteractiveSimCardSchema>;
 export type FormulaToken = z.infer<typeof FormulaTokenSchema>;
+export type FormulaBuilderVariant = z.infer<typeof FormulaBuilderVariantSchema>;
 export type FormulaBuilderCardData = z.infer<typeof FormulaBuilderCardSchema>;
 export type TaskParamSpec = z.infer<typeof TaskParamSpecSchema>;
 export type TaskIntermediate = z.infer<typeof TaskIntermediateSchema>;

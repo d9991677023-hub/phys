@@ -5,17 +5,17 @@
       "title": "Второй закон Ньютона",
       "subtitle": "Как сила и масса определяют ускорение тела",
       "topic": "Динамика",
-      "durationMinutes": 5,
-      "cardCount": 4,
+      "durationMinutes": 6,
+      "cardCount": 6,
       "difficulty": "basic"
     },
     {
       "id": "uniform-motion",
       "title": "Равномерное прямолинейное движение",
-      "subtitle": "Связь пути, скорости и времени при движении без ускорения",
+      "subtitle": "Путь и перемещение, связь s, v и t при движении без ускорения",
       "topic": "Кинематика",
       "durationMinutes": 6,
-      "cardCount": 5,
+      "cardCount": 7,
       "difficulty": "basic"
     },
     {
@@ -23,7 +23,7 @@
       "title": "Бросок под углом к горизонту",
       "subtitle": "Как начальная скорость и угол запуска задают дальность полёта",
       "topic": "Кинематика",
-      "durationMinutes": 8,
+      "durationMinutes": 6,
       "cardCount": 6,
       "difficulty": "intermediate"
     },

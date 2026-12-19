@@ -1,5 +1,7 @@
 import type { ComponentType } from 'react';
 import type { SimMode, SymbolDef } from '../schema/lessonSchema';
+import { CartAccelerationScene } from './CartAccelerationScene';
+import { Collision1DScene } from './Collision1DScene';
 import { InclinedPlaneScene } from './InclinedPlaneScene';
 import { ProjectileMotionScene } from './ProjectileMotionScene';
 
@@ -27,6 +29,8 @@ export type SimSceneComponent = ComponentType<SimSceneProps>;
 export const SIM_REGISTRY: Record<string, SimSceneComponent> = {
   projectile_motion: ProjectileMotionScene,
   inclined_plane: InclinedPlaneScene,
+  cart_acceleration: CartAccelerationScene,
+  collision_1d: Collision1DScene,
 };
 
 export function getSimScene(sceneId?: string): SimSceneComponent | null {

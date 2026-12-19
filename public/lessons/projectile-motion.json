@@ -54,6 +54,13 @@
       "color": "#94a3b8",
       "hint": "На поверхности Земли примерно равно 9,81 м/с² и всегда направлено вертикально вниз.",
       "latex": "g"
+    },
+    "T": {
+      "name": "Время полёта",
+      "unit": "с (секунда)",
+      "color": "#22d3ee",
+      "hint": "Полное время от броска до падения на тот же горизонтальный уровень: T = 2v₀·sin α / g.",
+      "latex": "T"
     }
   },
   "cards": [
@@ -253,7 +260,64 @@
         ["sin2a", "mul", "v0_sq", "div", "g"]
       ],
       "hint": "В числителе — квадрат начальной скорости, умноженный на sin(2α), а в знаменателе — ускорение свободного падения g.",
-      "successMessage": "Верно! Дальность пропорциональна квадрату скорости и синусу двойного угла."
+      "successMessage": "Верно! Дальность пропорциональна квадрату скорости и синусу двойного угла.",
+      "variants": [
+        {
+          "id": "find-L",
+          "prompt": "Собери формулу дальности полёта L при броске под углом к горизонту.",
+          "targetLeftLatex": "\\htmlClass{sym-L}{L} =",
+          "tokens": [
+            { "id": "v0_sq", "latex": "v_0^2", "symbolKey": "v0" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "sin2a", "latex": "\\sin(2\\alpha)", "symbolKey": "alpha" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "g", "latex": "g", "symbolKey": "g" },
+            { "id": "v0_lin", "latex": "v_0", "symbolKey": "v0" }
+          ],
+          "validTokenSequences": [
+            ["v0_sq", "mul", "sin2a", "div", "g"],
+            ["sin2a", "mul", "v0_sq", "div", "g"]
+          ],
+          "hint": "В числителе — квадрат начальной скорости, умноженный на sin(2α), в знаменателе — g.",
+          "successMessage": "Верно! L = v₀² · sin(2α) / g."
+        },
+        {
+          "id": "find-vx",
+          "prompt": "Собери формулу горизонтальной проекции скорости vₓ.",
+          "targetLeftLatex": "\\htmlClass{sym-vx}{v_x} =",
+          "tokens": [
+            { "id": "v0", "latex": "v_0", "symbolKey": "v0" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "cosa", "latex": "\\cos(\\alpha)", "symbolKey": "alpha" },
+            { "id": "sina", "latex": "\\sin(\\alpha)", "symbolKey": "alpha" }
+          ],
+          "validTokenSequences": [
+            ["v0", "mul", "cosa"],
+            ["cosa", "mul", "v0"]
+          ],
+          "hint": "Горизонтальная проекция — это прилежащий катет треугольника скоростей, значит нужен косинус.",
+          "successMessage": "Точно! vₓ = v₀ · cos(α)."
+        },
+        {
+          "id": "find-T",
+          "prompt": "Собери формулу полного времени полёта T.",
+          "targetLeftLatex": "\\htmlClass{sym-T}{T} =",
+          "tokens": [
+            { "id": "two_v0", "latex": "2v_0", "symbolKey": "v0" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "sina", "latex": "\\sin(\\alpha)", "symbolKey": "alpha" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "g", "latex": "g", "symbolKey": "g" },
+            { "id": "cosa", "latex": "\\cos(\\alpha)", "symbolKey": "alpha" }
+          ],
+          "validTokenSequences": [
+            ["two_v0", "mul", "sina", "div", "g"],
+            ["sina", "mul", "two_v0", "div", "g"]
+          ],
+          "hint": "Время полёта определяется вертикальной скоростью v₀·sin(α): t_подъёма = v₀·sin(α)/g, а полное время вдвое больше.",
+          "successMessage": "Верно! T = 2v₀ · sin(α) / g."
+        }
+      ]
     },
     {
       "id": "pm-task-1",

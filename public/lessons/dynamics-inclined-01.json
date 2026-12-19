@@ -140,7 +140,71 @@
         ["N", "mul", "mu"]
       ],
       "hint": "Сила трения прямо пропорциональна реакции опоры с коэффициентом пропорциональности μ.",
-      "successMessage": "Верно! Fтр = μ · N."
+      "successMessage": "Верно! Fтр = μ · N.",
+      "variants": [
+        {
+          "id": "find-Ftr",
+          "prompt": "Вырази силу трения скольжения Fтр через коэффициент трения и реакцию опоры.",
+          "targetLeftLatex": "\\htmlClass{sym-F_tr}{F_{\\text{тр}}} =",
+          "tokens": [
+            { "id": "mu", "latex": "\\mu", "symbolKey": "mu" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "N", "latex": "N", "symbolKey": "N" },
+            { "id": "div", "latex": "\\div" }
+          ],
+          "validTokenSequences": [
+            ["mu", "mul", "N"],
+            ["N", "mul", "mu"]
+          ],
+          "hint": "Сила трения прямо пропорциональна реакции опоры с коэффициентом μ.",
+          "successMessage": "Верно! Fтр = μ · N."
+        },
+        {
+          "id": "find-mu",
+          "prompt": "Вырази коэффициент трения μ через силу трения и реакцию опоры.",
+          "targetLeftLatex": "\\htmlClass{sym-mu}{\\mu} =",
+          "tokens": [
+            { "id": "Ftr", "latex": "F_{\\text{тр}}", "symbolKey": "F_tr" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "N", "latex": "N", "symbolKey": "N" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [["Ftr", "div", "N"]],
+          "hint": "Раздели силу трения Fтр на силу реакции опоры N.",
+          "successMessage": "Точно! μ = Fтр / N."
+        },
+        {
+          "id": "find-N-from-friction",
+          "prompt": "Вырази реакцию опоры N через силу трения и коэффициент трения.",
+          "targetLeftLatex": "\\htmlClass{sym-N}{N} =",
+          "tokens": [
+            { "id": "Ftr", "latex": "F_{\\text{тр}}", "symbolKey": "F_tr" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "mu", "latex": "\\mu", "symbolKey": "mu" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [["Ftr", "div", "mu"]],
+          "hint": "Из Fтр = μ · N вырази N делением на μ.",
+          "successMessage": "Отлично! N = Fтр / μ."
+        },
+        {
+          "id": "find-N-on-slope",
+          "prompt": "Вырази реакцию опоры N на наклонной плоскости через mg и угол α.",
+          "targetLeftLatex": "\\htmlClass{sym-N}{N} =",
+          "tokens": [
+            { "id": "mg", "latex": "mg", "symbolKey": "mg" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "cosa", "latex": "\\cos\\alpha", "symbolKey": "alpha" },
+            { "id": "sina", "latex": "\\sin\\alpha", "symbolKey": "alpha" }
+          ],
+          "validTokenSequences": [
+            ["mg", "mul", "cosa"],
+            ["cosa", "mul", "mg"]
+          ],
+          "hint": "Реакция опоры уравновешивает перпендикулярную составляющую силы тяжести — это косинус угла.",
+          "successMessage": "Верно! N = mg · cos α."
+        }
+      ]
     },
     {
       "id": "ip-task-1",

@@ -3,7 +3,7 @@
   "title": "Второй закон Ньютона",
   "subtitle": "Как сила и масса определяют ускорение тела",
   "topic": "Динамика",
-  "durationMinutes": 5,
+  "durationMinutes": 6,
   "difficulty": "basic",
   "symbols": {
     "F": {
@@ -86,12 +86,154 @@
       "id": "n2-sim-1",
       "type": "interactive_sim",
       "title": "Симуляция: разгон тележки",
-      "description": "Интерактивный стенд с ползунками силы F и массы m для наблюдения за вектором ускорения в реальном времени.",
-      "simType": "cart_acceleration",
-      "config": {
-        "defaultForce": 10,
-        "defaultMass": 2
+      "description": "Меняй силу F и массу m и смотри, как меняется ускорение и скорость тележки на рельсе.",
+      "sceneId": "cart_acceleration",
+      "mode": "explore",
+      "initialParams": {
+        "v0": 0,
+        "trackLength": 20
+      },
+      "controls": [
+        {
+          "id": "F",
+          "label": "Сила F",
+          "unit": "Н",
+          "min": 2,
+          "max": 24,
+          "step": 2,
+          "default": 8,
+          "symbolKey": "F"
+        },
+        {
+          "id": "m",
+          "label": "Масса m",
+          "unit": "кг",
+          "min": 1,
+          "max": 8,
+          "step": 1,
+          "default": 4,
+          "symbolKey": "m"
+        }
+      ],
+      "liveOutputs": [
+        {
+          "id": "a",
+          "label": "Ускорение a",
+          "unit": "м/с²",
+          "expr": "F / m",
+          "precision": 2,
+          "symbolKey": "a"
+        },
+        {
+          "id": "v_2s",
+          "label": "Скорость за 2 с",
+          "unit": "м/с",
+          "expr": "a * 2",
+          "precision": 1
+        },
+        {
+          "id": "s_2s",
+          "label": "Путь за 2 с",
+          "unit": "м",
+          "expr": "0.5 * a * 4",
+          "precision": 1
+        }
+      ],
+      "goal": {
+        "prompt": "Добейся ускорения тележки не ниже 5 м/с².",
+        "expr": "a >= 5",
+        "successMessage": "Отлично! Большая сила и/или малая масса дают быстрый разгон."
       }
+    },
+    {
+      "id": "n2-builder-1",
+      "type": "formula_builder",
+      "title": "Конструктор второго закона Ньютона",
+      "prompt": "Вырази силу F через массу и ускорение.",
+      "targetLeftLatex": "\\htmlClass{sym-F}{F} =",
+      "tokens": [
+        { "id": "m", "latex": "m", "symbolKey": "m" },
+        { "id": "mul", "latex": "\\cdot" },
+        { "id": "a", "latex": "a", "symbolKey": "a" },
+        { "id": "div", "latex": "\\div" }
+      ],
+      "validTokenSequences": [
+        ["m", "mul", "a"],
+        ["a", "mul", "m"]
+      ],
+      "hint": "Чтобы найти силу, нужно умножить массу тела на его ускорение.",
+      "successMessage": "Верно! F = m · a.",
+      "variants": [
+        {
+          "id": "find-F",
+          "prompt": "Вырази равнодействующую силу F через массу и ускорение.",
+          "targetLeftLatex": "\\htmlClass{sym-F}{F} =",
+          "tokens": [
+            { "id": "m", "latex": "m", "symbolKey": "m" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "a", "latex": "a", "symbolKey": "a" },
+            { "id": "div", "latex": "\\div" }
+          ],
+          "validTokenSequences": [
+            ["m", "mul", "a"],
+            ["a", "mul", "m"]
+          ],
+          "hint": "Чтобы найти силу, нужно умножить массу тела на его ускорение.",
+          "successMessage": "Верно! F = m · a."
+        },
+        {
+          "id": "find-a",
+          "prompt": "Вырази ускорение a через силу и массу.",
+          "targetLeftLatex": "\\htmlClass{sym-a}{a} =",
+          "tokens": [
+            { "id": "F", "latex": "F", "symbolKey": "F" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "m", "latex": "m", "symbolKey": "m" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [["F", "div", "m"]],
+          "hint": "Ускорение прямо пропорционально силе и обратно пропорционально массе.",
+          "successMessage": "Точно! a = F / m."
+        },
+        {
+          "id": "find-m",
+          "prompt": "Вырази массу m через силу и ускорение.",
+          "targetLeftLatex": "\\htmlClass{sym-m}{m} =",
+          "tokens": [
+            { "id": "F", "latex": "F", "symbolKey": "F" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "a", "latex": "a", "symbolKey": "a" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [["F", "div", "a"]],
+          "hint": "Раздели приложенную силу F на полученное ускорение a.",
+          "successMessage": "Отлично! m = F / a."
+        }
+      ]
+    },
+    {
+      "id": "n2-task-1",
+      "type": "parametric_task",
+      "title": "Найди ускорение тележки",
+      "prompt": "На тележку массой m = {{m}} кг действует постоянная равнодействующая сила F = {{F}} Н. Найди её ускорение a.",
+      "params": [
+        { "name": "m", "values": [2, 4, 5, 8] },
+        { "name": "F", "values": [10, 16, 20, 24, 40] }
+      ],
+      "answerExpr": "F / m",
+      "tolerance": 0.1,
+      "precision": 2,
+      "unit": "м/с²",
+      "solutionSteps": [
+        {
+          "text": "Выразим ускорение из второго закона Ньютона:",
+          "latex": "\\htmlClass{sym-a}{a} = \\frac{\\htmlClass{sym-F}{F}}{\\htmlClass{sym-m}{m}}"
+        },
+        {
+          "text": "Подставим заданные значения силы и массы:",
+          "latex": "\\htmlClass{sym-a}{a} = \\frac{{{F}}}{{{m}}} = {{answer}}\\text{ м/с}^2"
+        }
+      ]
     }
   ]
 }

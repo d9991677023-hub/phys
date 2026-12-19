@@ -1,10 +1,47 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import newtonsJson from '../../public/lessons/newtons-second-law.json';
 import projectileJson from '../../public/lessons/projectile-motion.json';
 import uniformMotionJson from '../../public/lessons/uniform-motion.json';
+import type { Lesson } from '../schema/lessonSchema';
 import { createCanvasContextMock } from '../test/canvasMock';
 import { LessonPlayer } from './LessonPlayer';
+
+const LESSON_WITH_PLACEHOLDER: Lesson = {
+  id: 'placeholder-lesson',
+  title: 'Тестовый урок',
+  topic: 'Тест',
+  durationMinutes: 2,
+  difficulty: 'basic',
+  symbols: {
+    F: { name: 'Сила', unit: 'Н', color: '#38bdf8', hint: 'Сила' },
+  },
+  cards: [
+    {
+      id: 'p-1',
+      type: 'concept',
+      title: 'Вступление',
+      body: 'Короткое пояснение.',
+    },
+    {
+      id: 'p-2',
+      type: 'intuition_quiz',
+      title: 'Быстрый вопрос',
+      question: 'Что больше?',
+      options: [
+        { id: 'a', label: 'Вариант A', feedback: 'Ок' },
+        { id: 'b', label: 'Вариант B', feedback: 'Неа' },
+      ],
+      correctOptionId: 'a',
+    },
+    {
+      id: 'p-3',
+      type: 'interactive_sim',
+      title: 'Будущая симуляция',
+      description: 'Ещё не зарегистрирована.',
+      simType: 'future_unregistered_scene',
+    },
+  ],
+};
 
 describe('LessonPlayer', () => {
   afterEach(() => {
@@ -14,22 +51,22 @@ describe('LessonPlayer', () => {
   it('loads lesson, gates next on quiz, skips unsupported card, and finishes', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
-      json: async () => newtonsJson,
+      json: async () => LESSON_WITH_PLACEHOLDER,
     });
     vi.stubGlobal('fetch', fetchMock);
 
     const onExit = vi.fn();
-    render(<LessonPlayer lessonId="newtons-second-law" onExit={onExit} />);
+    render(<LessonPlayer lessonId="placeholder-lesson" onExit={onExit} />);
 
-    expect(await screen.findByText('Что разгоняет тела?')).not.toBeNull();
+    expect(await screen.findByText('Вступление')).not.toBeNull();
     expect(fetchMock).toHaveBeenCalledWith(
-      '/lessons/newtons-second-law.json',
+      '/lessons/placeholder-lesson.json',
       expect.objectContaining({ signal: expect.any(AbortSignal) }),
     );
 
     const progress = screen.getByTestId('stories-progress');
     expect(progress.getAttribute('aria-valuenow')).toBe('1');
-    expect(progress.getAttribute('aria-valuemax')).toBe('4');
+    expect(progress.getAttribute('aria-valuemax')).toBe('3');
 
     const backBtn = screen.getByRole('button', { name: 'Назад' }) as HTMLButtonElement;
     const nextBtn = screen.getByRole('button', { name: 'Далее' }) as HTMLButtonElement;
@@ -38,24 +75,19 @@ describe('LessonPlayer', () => {
 
     // Move to quiz card (step 2)
     fireEvent.click(nextBtn);
-    expect(await screen.findByText('Тележка и двойная сила')).not.toBeNull();
+    expect(await screen.findByText('Быстрый вопрос')).not.toBeNull();
     expect(progress.getAttribute('aria-valuenow')).toBe('2');
 
     // Next must remain disabled until an option is selected
     const quizNextBtn = screen.getByRole('button', { name: 'Далее' }) as HTMLButtonElement;
     expect(quizNextBtn.disabled).toBe(true);
 
-    fireEvent.click(screen.getByRole('button', { name: /Увеличится в 2 раза/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Вариант A/i }));
     expect(quizNextBtn.disabled).toBe(false);
 
-    // Move to concept card 2 (step 3)
+    // Move to unsupported interactive_sim card (step 3)
     fireEvent.click(quizNextBtn);
-    expect(await screen.findByText('Масса как мера инертности')).not.toBeNull();
-    expect(progress.getAttribute('aria-valuenow')).toBe('3');
-
-    // Move to unsupported interactive_sim card (step 4)
-    fireEvent.click(screen.getByRole('button', { name: 'Далее' }));
-    expect(await screen.findByText('Симуляция: разгон тележки')).not.toBeNull();
+    expect(await screen.findByText('Будущая симуляция')).not.toBeNull();
 
     const finishBtn = screen.getByRole('button', { name: 'Завершить' }) as HTMLButtonElement;
     expect(finishBtn.disabled).toBe(true);
@@ -67,7 +99,9 @@ describe('LessonPlayer', () => {
     expect(onExit).toHaveBeenCalledTimes(1);
   });
 
-  it('completes uniform-motion lesson with BuilderCard and TaskCard and shows accuracy', async () => {
+  it('completes uniform-motion lesson including path vs displacement, sim, random builder, and task', async () => {
+    const mock = createCanvasContextMock();
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(mock.ctx);
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue({
@@ -78,49 +112,80 @@ describe('LessonPlayer', () => {
 
     render(<LessonPlayer lessonId="uniform-motion" onExit={() => {}} />);
 
-    // 1. concept
+    // 1. path vs displacement concept
+    expect(
+      await screen.findByText('Путь и перемещение: в чём разница?'),
+    ).not.toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Далее' }));
+
+    // 2. concept constant velocity
     expect(await screen.findByText('Постоянная скорость')).not.toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Далее' }));
 
-    // 2. intuition_quiz (first try correct)
+    // 3. intuition_quiz (first try correct)
     expect(await screen.findByText('Кто приедет быстрее?')).not.toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /Велосипедист/i }));
     fireEvent.click(screen.getByRole('button', { name: 'Далее' }));
 
-    // 3. concept
+    // 4. interactive_sim (cart_acceleration uniform motion)
+    expect(
+      await screen.findByText('Тележка с постоянной скоростью'),
+    ).not.toBeNull();
+    const simNextBtn = screen.getByRole('button', { name: 'Далее' }) as HTMLButtonElement;
+    expect(simNextBtn.disabled).toBe(true);
+    fireEvent.change(screen.getByLabelText(/Скорость v/i), {
+      target: { value: '5' },
+    });
+    await waitFor(() => expect(simNextBtn.disabled).toBe(false));
+    fireEvent.click(simNextBtn);
+
+    // 5. concept v = s/t
     expect(await screen.findByText('Как найти скорость и время')).not.toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Далее' }));
 
-    // 4. formula_builder (make 1 mistake first, then fix)
-    expect(await screen.findByText('Собери формулу скорости')).not.toBeNull();
-    const nextBtn = screen.getByRole('button', { name: 'Далее' }) as HTMLButtonElement;
-    expect(nextBtn.disabled).toBe(true);
+    // 6. multi-variant formula_builder (solve whichever variable was randomly picked)
+    expect(await screen.findByText('Конструктор формулы s, v, t')).not.toBeNull();
+    const builderNextBtn = screen.getByRole('button', { name: 'Далее' }) as HTMLButtonElement;
+    expect(builderNextBtn.disabled).toBe(true);
 
+    const variantId = screen
+      .getByTestId('builder-assembly')
+      .getAttribute('data-variant-id');
     const clickTray = (id: string) => {
       const btn = screen
         .getByTestId('builder-tray')
         .querySelector(`[data-token-id="${id}"]`) as HTMLButtonElement;
       fireEvent.click(btn);
     };
-    clickTray('s');
-    clickTray('mul');
-    clickTray('t');
-    fireEvent.click(screen.getByRole('button', { name: 'Проверить' }));
-    expect(nextBtn.disabled).toBe(true);
 
-    // Fix: remove t and mul, add div and t
-    const assemblyBtns = Array.from(
-      screen.getByTestId('builder-assembly').querySelectorAll('button'),
-    );
-    fireEvent.click(assemblyBtns[2]!);
-    fireEvent.click(assemblyBtns[1]!);
-    clickTray('div');
-    clickTray('t');
-    fireEvent.click(screen.getByRole('button', { name: 'Проверить' }));
-    expect(nextBtn.disabled).toBe(false);
-    fireEvent.click(nextBtn);
+    const sequenceByVariant: Record<string, string[]> = {
+      'find-v': ['s', 'div', 't'],
+      'find-t': ['s', 'div', 'v'],
+      'find-s': ['v', 'mul', 't'],
+    };
+    const wrongSeqByVariant: Record<string, string[]> = {
+      'find-v': ['s', 'mul', 't'],
+      'find-t': ['s', 'mul', 'v'],
+      'find-s': ['v', 'div', 't'],
+    };
 
-    // 5. parametric_task (compute exact answer from prompt)
+    // Make 1 mistake first
+    for (const tokenId of wrongSeqByVariant[variantId!]!) {
+      clickTray(tokenId);
+    }
+    fireEvent.click(screen.getByRole('button', { name: 'Проверить' }));
+    expect(builderNextBtn.disabled).toBe(true);
+
+    // Clear and submit correct sequence
+    fireEvent.click(screen.getByRole('button', { name: 'Очистить' }));
+    for (const tokenId of sequenceByVariant[variantId!]!) {
+      clickTray(tokenId);
+    }
+    fireEvent.click(screen.getByRole('button', { name: 'Проверить' }));
+    expect(builderNextBtn.disabled).toBe(false);
+    fireEvent.click(builderNextBtn);
+
+    // 7. parametric_task
     expect(await screen.findByText('Расчёт пути велосипедиста')).not.toBeNull();
     const finishBtn = screen.getByRole('button', { name: 'Завершить' }) as HTMLButtonElement;
     expect(finishBtn.disabled).toBe(true);
@@ -137,15 +202,11 @@ describe('LessonPlayer', () => {
     expect(finishBtn.disabled).toBe(false);
     fireEvent.click(finishBtn);
 
-    // Finish screen shows 2/3 = 67% first-try accuracy
     expect(await screen.findByText('Урок пройден!')).not.toBeNull();
     expect(screen.getByTestId('lesson-accuracy').textContent).toContain('67%');
     expect(screen.getByTestId('lesson-accuracy').textContent).toContain(
       '2 из 3 с 1-й попытки',
     );
-    expect(
-      screen.getByRole('button', { name: 'Вернуться к темам' }),
-    ).not.toBeNull();
   });
 
   it('renders SimCard for registered sceneId and unlocks next when goal is reached', async () => {

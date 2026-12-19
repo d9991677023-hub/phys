@@ -48,6 +48,27 @@ describe('lessons.validation', () => {
       const lesson = lessonMap.get(item.id);
       expect(lesson).toBeDefined();
       expect(lesson?.cards.length).toBe(item.cardCount);
+      expect(lesson?.durationMinutes).toBe(item.durationMinutes);
+
+      // Every lesson must be complete across core card types
+      const cardTypes = new Set(lesson!.cards.map((c) => c.type));
+      expect(cardTypes.has('concept'), `${lesson!.id}: missing concept`).toBe(true);
+      expect(
+        cardTypes.has('intuition_quiz'),
+        `${lesson!.id}: missing intuition_quiz`,
+      ).toBe(true);
+      expect(
+        cardTypes.has('interactive_sim'),
+        `${lesson!.id}: missing interactive_sim`,
+      ).toBe(true);
+      expect(
+        cardTypes.has('formula_builder'),
+        `${lesson!.id}: missing formula_builder`,
+      ).toBe(true);
+      expect(
+        cardTypes.has('parametric_task'),
+        `${lesson!.id}: missing parametric_task`,
+      ).toBe(true);
 
       const definedSymbolKeys = new Set(Object.keys(lesson!.symbols));
 
@@ -59,9 +80,19 @@ describe('lessons.validation', () => {
         } else if (card.type === 'intuition_quiz' && card.formula) {
           latexSnippets.push(card.formula);
         } else if (card.type === 'formula_builder') {
+          expect(
+            card.variants && card.variants.length >= 2,
+            `Lesson ${lesson!.id}, card ${card.id}: builder should have >= 2 variable variants`,
+          ).toBe(true);
           latexSnippets.push(card.targetLeftLatex);
           for (const token of card.tokens) {
             latexSnippets.push(token.latex);
+          }
+          for (const variant of card.variants ?? []) {
+            latexSnippets.push(variant.targetLeftLatex);
+            for (const token of variant.tokens) {
+              latexSnippets.push(token.latex);
+            }
           }
         } else if (card.type === 'parametric_task' && card.solutionSteps) {
           for (const step of card.solutionSteps) {
@@ -81,9 +112,11 @@ describe('lessons.validation', () => {
         }
 
         if (card.type === 'interactive_sim') {
-          if (card.sceneId) {
-            expect(getSimScene(card.sceneId)).not.toBeNull();
-          }
+          expect(
+            card.sceneId,
+            `Lesson ${lesson!.id}, card ${card.id}: missing sceneId`,
+          ).toBeTruthy();
+          expect(getSimScene(card.sceneId)).not.toBeNull();
 
           const baseScope: Record<string, number> = {
             g: 9.81,

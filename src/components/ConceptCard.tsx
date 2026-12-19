@@ -23,6 +23,7 @@ function ConceptIllustration({
   const colorS = symbols.s?.color ?? '#38bdf8';
   const colorV = symbols.v?.color ?? '#a78bfa';
   const colorT = symbols.t?.color ?? '#fbbf24';
+  const colorDr = symbols.dr?.color ?? '#34d399';
 
   const renderGraphic = () => {
     if (illustration.kind === 'svg_file' && illustration.src) {
@@ -240,6 +241,69 @@ function ConceptIllustration({
           />
           <text x="224" y="100" textAnchor="middle" fill={colorA} fontSize="12" fontWeight="700">
             a / 2
+          </text>
+        </svg>
+      );
+    }
+
+    if (illustration.kind === 'path_vs_displacement') {
+      return (
+        <svg
+          role="img"
+          aria-label={illustration.alt}
+          viewBox="0 0 320 148"
+          className="h-auto w-full"
+        >
+          <defs>
+            <marker
+              id="arrow-displacement"
+              markerWidth="8"
+              markerHeight="8"
+              refX="6"
+              refY="4"
+              orient="auto"
+            >
+              <path d="M0,1 L7,4 L0,7 Z" fill={colorDr} />
+            </marker>
+          </defs>
+
+          {/* Curved trajectory = Path s */}
+          <path
+            d="M 46 106 C 92 18, 178 20, 212 80 C 230 112, 250 110, 272 56"
+            fill="none"
+            stroke={colorS}
+            strokeWidth="3.5"
+            strokeDasharray="7 5"
+            strokeLinecap="round"
+          />
+
+          {/* Straight vector = Displacement dr */}
+          <line
+            x1="46"
+            y1="106"
+            x2="266"
+            y2="58"
+            stroke={colorDr}
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            markerEnd="url(#arrow-displacement)"
+          />
+
+          {/* Points A and B */}
+          <circle cx="46" cy="106" r="6" fill="#0f172a" stroke="#f8fafc" strokeWidth="2.5" />
+          <text x="36" y="128" textAnchor="middle" fill="#f8fafc" fontSize="13" fontWeight="700">
+            A
+          </text>
+          <circle cx="272" cy="56" r="6" fill="#0f172a" stroke="#f8fafc" strokeWidth="2.5" />
+          <text x="284" y="52" textAnchor="start" fill="#f8fafc" fontSize="13" fontWeight="700">
+            B
+          </text>
+
+          <text x="128" y="34" textAnchor="middle" fill={colorS} fontSize="12" fontWeight="700">
+            Путь s (длина кривой)
+          </text>
+          <text x="168" y="110" textAnchor="middle" fill={colorDr} fontSize="12" fontWeight="700">
+            Перемещение Δr⃗
           </text>
         </svg>
       );

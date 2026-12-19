@@ -40,6 +40,20 @@
       "color": "#94a3b8",
       "hint": "На Земле примерно 9,81 м/с² (в задачах часто округляют до 10 м/с²).",
       "latex": "g"
+    },
+    "T": {
+      "name": "Полное время полёта",
+      "unit": "с (секунда)",
+      "color": "#38bdf8",
+      "hint": "Сумма времени подъёма и времени падения обратно на ту же высоту: T = 2v₀ / g.",
+      "latex": "T"
+    },
+    "t1": {
+      "name": "Время подъёма",
+      "unit": "с (секунда)",
+      "color": "#fbbf24",
+      "hint": "Время, за которое скорость уменьшается от v₀ до нуля: t₁ = v₀ / g.",
+      "latex": "t_1"
     }
   },
   "cards": [
@@ -143,7 +157,54 @@
         ["v0_sq", "div", "two_g"]
       ],
       "hint": "Высота пропорциональна квадрату скорости и обратно пропорциональна удвоенному ускорению 2g.",
-      "successMessage": "Верно! H = v₀² / (2g)."
+      "successMessage": "Верно! H = v₀² / (2g).",
+      "variants": [
+        {
+          "id": "find-H",
+          "prompt": "Собери формулу максимальной высоты подъёма H.",
+          "targetLeftLatex": "\\htmlClass{sym-H}{H} =",
+          "tokens": [
+            { "id": "v0_sq", "latex": "v_0^2", "symbolKey": "v0" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "two_g", "latex": "2g", "symbolKey": "g" },
+            { "id": "g_only", "latex": "g", "symbolKey": "g" }
+          ],
+          "validTokenSequences": [["v0_sq", "div", "two_g"]],
+          "hint": "Высота пропорциональна квадрату скорости и обратно пропорциональна 2g.",
+          "successMessage": "Верно! H = v₀² / (2g)."
+        },
+        {
+          "id": "find-T",
+          "prompt": "Собери формулу полного времени полёта T вверх и обратно.",
+          "targetLeftLatex": "\\htmlClass{sym-T}{T} =",
+          "tokens": [
+            { "id": "two_v0", "latex": "2v_0", "symbolKey": "v0" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "g", "latex": "g", "symbolKey": "g" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [["two_v0", "div", "g"]],
+          "hint": "Время подъёма равно v₀ / g, а полное время полёта вдвое больше.",
+          "successMessage": "Точно! T = 2v₀ / g."
+        },
+        {
+          "id": "find-v0",
+          "prompt": "Вырази начальную скорость v₀ через ускорение g и время подъёма t₁.",
+          "targetLeftLatex": "\\htmlClass{sym-v0}{v_0} =",
+          "tokens": [
+            { "id": "g", "latex": "g", "symbolKey": "g" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "t1", "latex": "t_1", "symbolKey": "t1" },
+            { "id": "div", "latex": "\\div" }
+          ],
+          "validTokenSequences": [
+            ["g", "mul", "t1"],
+            ["t1", "mul", "g"]
+          ],
+          "hint": "Каждую секунду подъёма скорость уменьшается на g, поэтому v₀ = g · t₁.",
+          "successMessage": "Отлично! v₀ = g · t₁."
+        }
+      ]
     },
     {
       "id": "ff-task-1",
