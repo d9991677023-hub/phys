@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: #0f172a;
+  color: #f1f5f9;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-safe-shell {
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+}
+
+.safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.safe-x {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+.formula-symbol-interactive {
+  cursor: pointer;
+  display: inline-block;
+  border-bottom: 1.5px dashed currentColor;
+  padding: 0 2px 1px;
+  border-radius: 4px;
+  transition:
+    background-color 150ms ease,
+    transform 120ms ease;
+}
+
+.formula-symbol-interactive:hover,
+.formula-symbol-interactive:focus-visible,
+.formula-symbol-active {
+  background-color: color-mix(in srgb, var(--sym-color, currentColor) 18%, transparent);
+}
+
+.formula-symbol-interactive:focus-visible {
+  outline: 2px solid var(--sym-color, #38bdf8);
+  outline-offset: 2px;
+}
+
+.formula-symbol-interactive:active {
+  transform: scale(0.96);
+}

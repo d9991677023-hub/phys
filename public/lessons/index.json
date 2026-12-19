@@ -1,0 +1,31 @@
+{
+  "lessons": [
+    {
+      "id": "newtons-second-law",
+      "title": "Второй закон Ньютона",
+      "subtitle": "Как сила и масса определяют ускорение тела",
+      "topic": "Динамика",
+      "durationMinutes": 5,
+      "cardCount": 4,
+      "difficulty": "basic"
+    },
+    {
+      "id": "uniform-motion",
+      "title": "Равномерное прямолинейное движение",
+      "subtitle": "Связь пути, скорости и времени при движении без ускорения",
+      "topic": "Кинематика",
+      "durationMinutes": 4,
+      "cardCount": 3,
+      "difficulty": "basic"
+    },
+    {
+      "id": "projectile-motion",
+      "title": "Бросок под углом к горизонту",
+      "subtitle": "Как начальная скорость и угол запуска задают дальность полёта",
+      "topic": "Кинематика",
+      "durationMinutes": 6,
+      "cardCount": 4,
+      "difficulty": "intermediate"
+    }
+  ]
+}
