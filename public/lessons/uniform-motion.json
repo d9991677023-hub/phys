@@ -76,6 +76,48 @@
       "formula": "\\htmlClass{sym-v}{v} = \\frac{\\htmlClass{sym-s}{s}}{\\htmlClass{sym-t}{t}}",
       "formulaCaption": "Скорость равна отношению пути ко времени",
       "callout": "Чтобы перевести км/ч в м/с, раздели число на 3,6."
+    },
+    {
+      "id": "um-builder-1",
+      "type": "formula_builder",
+      "title": "Собери формулу скорости",
+      "prompt": "Вырази скорость равномерного движения через пройденный путь и время.",
+      "targetLeftLatex": "v =",
+      "tokens": [
+        { "id": "s", "latex": "s", "symbolKey": "s" },
+        { "id": "div", "latex": "\\div" },
+        { "id": "t", "latex": "t", "symbolKey": "t" },
+        { "id": "mul", "latex": "\\cdot" }
+      ],
+      "validTokenSequences": [
+        ["s", "div", "t"]
+      ],
+      "hint": "Скорость показывает, какой путь тело проходит за единицу времени — раздели путь s на время t.",
+      "successMessage": "Точно! Скорость равна отношению пути ко времени: v = s / t."
+    },
+    {
+      "id": "um-task-1",
+      "type": "parametric_task",
+      "title": "Расчёт пути велосипедиста",
+      "prompt": "Велосипедист движется равномерно со скоростью v = {{v}} м/с в течение t = {{t}} с. Какой путь он проедет?",
+      "params": [
+        { "name": "v", "min": 4, "max": 10, "step": 2 },
+        { "name": "t", "min": 10, "max": 30, "step": 5 }
+      ],
+      "answerExpr": "v * t",
+      "tolerance": 0.5,
+      "precision": 0,
+      "unit": "м",
+      "solutionSteps": [
+        {
+          "text": "Используем формулу пути при равномерном движении:",
+          "latex": "s = v \\cdot t"
+        },
+        {
+          "text": "Подставим скорость и время:",
+          "latex": "s = {{v}} \\cdot {{t}} = {{answer}}\\text{ м}"
+        }
+      ]
     }
   ]
 }

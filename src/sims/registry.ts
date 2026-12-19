@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import type { SimMode, SymbolDef } from '../schema/lessonSchema';
+import { InclinedPlaneScene } from './InclinedPlaneScene';
 import { ProjectileMotionScene } from './ProjectileMotionScene';
 
 export interface SimRuntimeMeta {
@@ -15,12 +16,17 @@ export interface SimSceneProps {
   mode?: SimMode;
   onParamsChange: (patch: Record<string, number>) => void;
   onSimulationStateChange?: (meta: SimRuntimeMeta) => void;
+  autoLaunch?: boolean;
+  launchTrigger?: number;
+  hideGuessInput?: boolean;
+  comparisonTolerance?: number;
 }
 
 export type SimSceneComponent = ComponentType<SimSceneProps>;
 
 export const SIM_REGISTRY: Record<string, SimSceneComponent> = {
   projectile_motion: ProjectileMotionScene,
+  inclined_plane: InclinedPlaneScene,
 };
 
 export function getSimScene(sceneId?: string): SimSceneComponent | null {

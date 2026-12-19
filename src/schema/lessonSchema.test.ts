@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
+import dynamicsInclinedJson from '../../public/lessons/dynamics-inclined-01.json';
 import indexJson from '../../public/lessons/index.json';
+import kinematicsFreeFallJson from '../../public/lessons/kinematics-free-fall-01.json';
+import momentumJson from '../../public/lessons/momentum-conservation-01.json';
 import newtonsJson from '../../public/lessons/newtons-second-law.json';
 import projectileJson from '../../public/lessons/projectile-motion.json';
 import uniformMotionJson from '../../public/lessons/uniform-motion.json';
 import {
+  FormulaBuilderCardSchema,
   IntuitionQuizCardSchema,
   LessonIndexSchema,
   LessonSchema,
@@ -24,6 +28,9 @@ describe('lessonSchema', () => {
       ['newtons-second-law', LessonSchema.parse(newtonsJson)],
       ['uniform-motion', LessonSchema.parse(uniformMotionJson)],
       ['projectile-motion', LessonSchema.parse(projectileJson)],
+      ['kinematics-free-fall-01', LessonSchema.parse(kinematicsFreeFallJson)],
+      ['dynamics-inclined-01', LessonSchema.parse(dynamicsInclinedJson)],
+      ['momentum-conservation-01', LessonSchema.parse(momentumJson)],
     ]);
 
     for (const item of indexParsed.lessons) {
@@ -68,5 +75,23 @@ describe('lessonSchema', () => {
       cards: [],
     });
     expect(emptyCards.success).toBe(false);
+  });
+
+  it('rejects formula_builder when validTokenSequences references missing token', () => {
+    const result = FormulaBuilderCardSchema.safeParse({
+      id: 'bad-builder',
+      type: 'formula_builder',
+      title: 'Тест',
+      prompt: 'Собери',
+      targetLeftLatex: 'v =',
+      tokens: [
+        { id: 's', latex: 's' },
+        { id: 't', latex: 't' },
+      ],
+      validTokenSequences: [['s', 'missing']],
+      hint: 'Подсказка',
+    });
+
+    expect(result.success).toBe(false);
   });
 });

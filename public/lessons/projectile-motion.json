@@ -233,6 +233,72 @@
         }
       ],
       "correctOptionId": "equal"
+    },
+    {
+      "id": "pm-builder-1",
+      "type": "formula_builder",
+      "title": "Собери формулу дальности",
+      "prompt": "Собери правую часть формулы для дальности полёта тела, брошенного под углом к горизонту.",
+      "targetLeftLatex": "L =",
+      "tokens": [
+        { "id": "v0_sq", "latex": "v_0^2", "symbolKey": "v0" },
+        { "id": "mul", "latex": "\\cdot" },
+        { "id": "sin2a", "latex": "\\sin(2\\alpha)", "symbolKey": "alpha" },
+        { "id": "div", "latex": "\\div" },
+        { "id": "g", "latex": "g", "symbolKey": "g" },
+        { "id": "v0_lin", "latex": "v_0", "symbolKey": "v0" }
+      ],
+      "validTokenSequences": [
+        ["v0_sq", "mul", "sin2a", "div", "g"],
+        ["sin2a", "mul", "v0_sq", "div", "g"]
+      ],
+      "hint": "В числителе — квадрат начальной скорости, умноженный на sin(2α), а в знаменателе — ускорение свободного падения g.",
+      "successMessage": "Верно! Дальность пропорциональна квадрату скорости и синусу двойного угла."
+    },
+    {
+      "id": "pm-task-1",
+      "type": "parametric_task",
+      "title": "Рассчитай дальность полёта",
+      "prompt": "Мяч бросают со скоростью v₀ = {{v0}} м/с под углом α = {{alpha}}° к горизонту (g = {{g}} м/с²). Найди дальность полёта L.",
+      "params": [
+        { "name": "v0", "values": [15, 20, 25, 30] },
+        { "name": "alpha", "values": [30, 45, 60] }
+      ],
+      "constants": {
+        "g": 9.81
+      },
+      "intermediates": [
+        { "id": "twoAlpha", "expr": "2 * alpha", "precision": 0 },
+        { "id": "sin2a", "expr": "sin(2 * alpha * PI / 180)", "precision": 3 },
+        { "id": "v0Sq", "expr": "v0^2", "precision": 0 }
+      ],
+      "answerExpr": "v0^2 * sin(2 * alpha * PI / 180) / g",
+      "relativeTolerance": 0.04,
+      "precision": 1,
+      "unit": "м",
+      "solutionSteps": [
+        {
+          "text": "Запишем формулу дальности полёта при броске под углом к горизонту:",
+          "latex": "L = \\frac{v_0^2 \\cdot \\sin(2\\alpha)}{g}"
+        },
+        {
+          "text": "Подставим числа: v₀² = {{v0Sq}}, sin({{twoAlpha}}°) ≈ {{sin2a}}:",
+          "latex": "L = \\frac{{{v0}}^2 \\cdot \\sin({{twoAlpha}}^\\circ)}{{{g}}}"
+        },
+        {
+          "text": "Вычисляем итоговое значение:",
+          "latex": "L \\approx {{answer}}\\text{ м}"
+        }
+      ],
+      "simFeedback": {
+        "sceneId": "projectile_motion",
+        "mode": "compare_target_distance",
+        "guessParam": "L_guess",
+        "extraParams": {
+          "g": 9.81,
+          "y0": 0
+        }
+      }
     }
   ]
 }

@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import newtonsJson from '../../public/lessons/newtons-second-law.json';
 import projectileJson from '../../public/lessons/projectile-motion.json';
+import uniformMotionJson from '../../public/lessons/uniform-motion.json';
 import { createCanvasContextMock } from '../test/canvasMock';
 import { LessonPlayer } from './LessonPlayer';
 
@@ -62,8 +63,89 @@ describe('LessonPlayer', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Пропустить' }));
     expect(await screen.findByText('Урок пройден!')).not.toBeNull();
 
-    fireEvent.click(screen.getByRole('button', { name: 'К списку уроков' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Вернуться к темам' }));
     expect(onExit).toHaveBeenCalledTimes(1);
+  });
+
+  it('completes uniform-motion lesson with BuilderCard and TaskCard and shows accuracy', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => uniformMotionJson,
+      }),
+    );
+
+    render(<LessonPlayer lessonId="uniform-motion" onExit={() => {}} />);
+
+    // 1. concept
+    expect(await screen.findByText('Постоянная скорость')).not.toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Далее' }));
+
+    // 2. intuition_quiz (first try correct)
+    expect(await screen.findByText('Кто приедет быстрее?')).not.toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Велосипедист/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Далее' }));
+
+    // 3. concept
+    expect(await screen.findByText('Как найти скорость и время')).not.toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Далее' }));
+
+    // 4. formula_builder (make 1 mistake first, then fix)
+    expect(await screen.findByText('Собери формулу скорости')).not.toBeNull();
+    const nextBtn = screen.getByRole('button', { name: 'Далее' }) as HTMLButtonElement;
+    expect(nextBtn.disabled).toBe(true);
+
+    const clickTray = (id: string) => {
+      const btn = screen
+        .getByTestId('builder-tray')
+        .querySelector(`[data-token-id="${id}"]`) as HTMLButtonElement;
+      fireEvent.click(btn);
+    };
+    clickTray('s');
+    clickTray('mul');
+    clickTray('t');
+    fireEvent.click(screen.getByRole('button', { name: 'Проверить' }));
+    expect(nextBtn.disabled).toBe(true);
+
+    // Fix: remove t and mul, add div and t
+    const assemblyBtns = Array.from(
+      screen.getByTestId('builder-assembly').querySelectorAll('button'),
+    );
+    fireEvent.click(assemblyBtns[2]!);
+    fireEvent.click(assemblyBtns[1]!);
+    clickTray('div');
+    clickTray('t');
+    fireEvent.click(screen.getByRole('button', { name: 'Проверить' }));
+    expect(nextBtn.disabled).toBe(false);
+    fireEvent.click(nextBtn);
+
+    // 5. parametric_task (compute exact answer from prompt)
+    expect(await screen.findByText('Расчёт пути велосипедиста')).not.toBeNull();
+    const finishBtn = screen.getByRole('button', { name: 'Завершить' }) as HTMLButtonElement;
+    expect(finishBtn.disabled).toBe(true);
+
+    const promptText = screen.getByTestId('task-prompt').textContent ?? '';
+    const vMatch = promptText.match(/v\s*=\s*(\d+)/);
+    const tMatch = promptText.match(/t\s*=\s*(\d+)/);
+    const expected = Number(vMatch![1]) * Number(tMatch![1]);
+
+    fireEvent.change(screen.getByLabelText('Твой ответ'), {
+      target: { value: String(expected) },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Проверить' }));
+    expect(finishBtn.disabled).toBe(false);
+    fireEvent.click(finishBtn);
+
+    // Finish screen shows 2/3 = 67% first-try accuracy
+    expect(await screen.findByText('Урок пройден!')).not.toBeNull();
+    expect(screen.getByTestId('lesson-accuracy').textContent).toContain('67%');
+    expect(screen.getByTestId('lesson-accuracy').textContent).toContain(
+      '2 из 3 с 1-й попытки',
+    );
+    expect(
+      screen.getByRole('button', { name: 'Вернуться к темам' }),
+    ).not.toBeNull();
   });
 
   it('renders SimCard for registered sceneId and unlocks next when goal is reached', async () => {

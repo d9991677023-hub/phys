@@ -14,8 +14,8 @@
       "title": "Равномерное прямолинейное движение",
       "subtitle": "Связь пути, скорости и времени при движении без ускорения",
       "topic": "Кинематика",
-      "durationMinutes": 4,
-      "cardCount": 3,
+      "durationMinutes": 6,
+      "cardCount": 5,
       "difficulty": "basic"
     },
     {
@@ -23,8 +23,35 @@
       "title": "Бросок под углом к горизонту",
       "subtitle": "Как начальная скорость и угол запуска задают дальность полёта",
       "topic": "Кинематика",
+      "durationMinutes": 8,
+      "cardCount": 6,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "kinematics-free-fall-01",
+      "title": "Свободное падение",
+      "subtitle": "Вертикальный бросок вверх: частный случай броска под углом 90°",
+      "topic": "Кинематика",
       "durationMinutes": 6,
-      "cardCount": 4,
+      "cardCount": 5,
+      "difficulty": "basic"
+    },
+    {
+      "id": "dynamics-inclined-01",
+      "title": "Наклонная плоскость и трение",
+      "subtitle": "Баланс сил mg, реакции опоры N и трения Fтр на склоне",
+      "topic": "Динамика",
+      "durationMinutes": 7,
+      "cardCount": 5,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "momentum-conservation-01",
+      "title": "Закон сохранения импульса",
+      "subtitle": "Почему при столкновениях и отдаче суммарный импульс замкнутой системы не меняется",
+      "topic": "Динамика",
+      "durationMinutes": 5,
+      "cardCount": 6,
       "difficulty": "intermediate"
     }
   ]

@@ -115,11 +115,95 @@ export const InteractiveSimCardSchema = z.object({
   config: z.record(z.string(), z.unknown()).optional(),
 });
 
+export const FormulaTokenSchema = z.object({
+  id: z.string().min(1),
+  latex: z.string().min(1),
+  symbolKey: z.string().regex(SYMBOL_KEY_REGEX).optional(),
+});
+
+export const FormulaBuilderCardSchema = z
+  .object({
+    id: z.string().min(1),
+    type: z.literal('formula_builder'),
+    title: z.string().min(1),
+    prompt: z.string().min(1),
+    targetLeftLatex: z.string().min(1),
+    tokens: z.array(FormulaTokenSchema).min(2),
+    validTokenSequences: z.array(z.array(z.string().min(1)).min(1)).min(1),
+    hint: z.string().min(1),
+    successMessage: z.string().min(1).optional(),
+  })
+  .refine(
+    (card) => {
+      const tokenIds = new Set(card.tokens.map((t) => t.id));
+      return card.validTokenSequences.every((seq) =>
+        seq.every((tokenId) => tokenIds.has(tokenId)),
+      );
+    },
+    {
+      message: 'Все id в validTokenSequences должны существовать в tokens',
+      path: ['validTokenSequences'],
+    },
+  );
+
+export const TaskParamSpecSchema = z
+  .object({
+    name: z.string().regex(SYMBOL_KEY_REGEX),
+    values: z.array(z.number().finite()).min(1).optional(),
+    min: z.number().finite().optional(),
+    max: z.number().finite().optional(),
+    step: z.number().positive().optional(),
+  })
+  .refine(
+    (spec) => {
+      if (spec.values && spec.values.length > 0) {
+        return true;
+      }
+      return (
+        typeof spec.min === 'number' &&
+        typeof spec.max === 'number' &&
+        spec.max >= spec.min
+      );
+    },
+    {
+      message: 'Укажите values или корректный диапазон min..max (max >= min)',
+      path: ['values'],
+    },
+  );
+
+export const TaskIntermediateSchema = z.object({
+  id: z.string().regex(SYMBOL_KEY_REGEX),
+  expr: z.string().min(1),
+  precision: z.number().int().min(0).max(4).optional(),
+});
+
+export const TaskSolutionStepSchema = z.object({
+  text: z.string().min(1),
+  latex: z.string().min(1).optional(),
+});
+
+export const TaskSimFeedbackSchema = z.object({
+  sceneId: z.string().min(1),
+  mode: SimModeSchema.default('compare_target_distance'),
+  guessParam: z.string().min(1).default('L_guess'),
+  extraParams: z.record(z.string(), z.number()).optional(),
+});
+
 export const ParametricTaskCardSchema = z.object({
   id: z.string().min(1),
   type: z.literal('parametric_task'),
   title: z.string().min(1),
   prompt: z.string().min(1).optional(),
+  params: z.array(TaskParamSpecSchema).optional(),
+  constants: z.record(z.string(), z.number()).optional(),
+  answerExpr: z.string().min(1).optional(),
+  tolerance: z.number().nonnegative().optional(),
+  relativeTolerance: z.number().nonnegative().optional(),
+  precision: z.number().int().min(0).max(4).optional(),
+  unit: z.string().min(1).optional(),
+  intermediates: z.array(TaskIntermediateSchema).optional(),
+  solutionSteps: z.array(TaskSolutionStepSchema).optional(),
+  simFeedback: TaskSimFeedbackSchema.optional(),
   config: z.record(z.string(), z.unknown()).optional(),
 });
 
@@ -127,6 +211,7 @@ export const LessonCardSchema = z.discriminatedUnion('type', [
   ConceptCardSchema,
   IntuitionQuizCardSchema,
   InteractiveSimCardSchema,
+  FormulaBuilderCardSchema,
   ParametricTaskCardSchema,
 ]);
 
@@ -167,6 +252,12 @@ export type SimControl = z.infer<typeof SimControlSchema>;
 export type SimLiveOutput = z.infer<typeof SimLiveOutputSchema>;
 export type SimGoal = z.infer<typeof SimGoalSchema>;
 export type InteractiveSimCardData = z.infer<typeof InteractiveSimCardSchema>;
+export type FormulaToken = z.infer<typeof FormulaTokenSchema>;
+export type FormulaBuilderCardData = z.infer<typeof FormulaBuilderCardSchema>;
+export type TaskParamSpec = z.infer<typeof TaskParamSpecSchema>;
+export type TaskIntermediate = z.infer<typeof TaskIntermediateSchema>;
+export type TaskSolutionStep = z.infer<typeof TaskSolutionStepSchema>;
+export type TaskSimFeedback = z.infer<typeof TaskSimFeedbackSchema>;
 export type ParametricTaskCardData = z.infer<typeof ParametricTaskCardSchema>;
 export type LessonCard = z.infer<typeof LessonCardSchema>;
 export type LessonDifficulty = z.infer<typeof LessonDifficultySchema>;

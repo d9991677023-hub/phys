@@ -1,14 +1,28 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { fetchLessonById } from '../engine/lessonLoader';
+import {
+  markLessonCompleted,
+  recordCardReview,
+  type ProgressData,
+  type SrsCardType,
+} from '../engine/progressStore';
 import type { Lesson, LessonCard } from '../schema/lessonSchema';
 import { getSimScene } from '../sims/registry';
+import { BuilderCard } from './cards/BuilderCard';
 import { SimCard } from './cards/SimCard';
+import { TaskCard } from './cards/TaskCard';
 import { ConceptCard } from './ConceptCard';
 import { IntuitionQuizCard } from './IntuitionQuizCard';
 
 interface LessonPlayerProps {
   lessonId: string;
   onExit: () => void;
+  onProgressChange?: (progress: ProgressData) => void;
+}
+
+interface CardOutcome {
+  completed: boolean;
+  firstTryCorrect: boolean;
 }
 
 const UNSUPPORTED_CARD_LABELS: Record<'interactive_sim' | 'parametric_task', string> = {
@@ -16,11 +30,19 @@ const UNSUPPORTED_CARD_LABELS: Record<'interactive_sim' | 'parametric_task', str
   parametric_task: 'Параметрическая задача',
 };
 
+function isGradedCard(card: LessonCard): boolean {
+  if (card.type === 'intuition_quiz' || card.type === 'formula_builder') {
+    return true;
+  }
+  return card.type === 'parametric_task' && Boolean(card.answerExpr);
+}
+
 function isCardActionComplete(
   card: LessonCard,
   quizAnswers: Record<string, string>,
   skippedCards: Record<string, boolean>,
   completedSims: Record<string, boolean>,
+  cardOutcomes: Record<string, CardOutcome>,
 ): boolean {
   if (card.type === 'concept') {
     return true;
@@ -34,10 +56,22 @@ function isCardActionComplete(
     return Boolean(completedSims[card.id]);
   }
 
+  if (card.type === 'formula_builder') {
+    return Boolean(cardOutcomes[card.id]?.completed);
+  }
+
+  if (card.type === 'parametric_task' && card.answerExpr) {
+    return Boolean(cardOutcomes[card.id]?.completed);
+  }
+
   return Boolean(skippedCards[card.id]);
 }
 
-export function LessonPlayer({ lessonId, onExit }: LessonPlayerProps) {
+export function LessonPlayer({
+  lessonId,
+  onExit,
+  onProgressChange,
+}: LessonPlayerProps) {
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [errorMessage, setErrorMessage] = useState<string>('');
@@ -48,6 +82,8 @@ export function LessonPlayer({ lessonId, onExit }: LessonPlayerProps) {
   const [quizAnswers, setQuizAnswers] = useState<Record<string, string>>({});
   const [skippedCards, setSkippedCards] = useState<Record<string, boolean>>({});
   const [completedSims, setCompletedSims] = useState<Record<string, boolean>>({});
+  const [cardOutcomes, setCardOutcomes] = useState<Record<string, CardOutcome>>({});
+  const recordedCompletionRef = useRef(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -59,6 +95,8 @@ export function LessonPlayer({ lessonId, onExit }: LessonPlayerProps) {
     setQuizAnswers({});
     setSkippedCards({});
     setCompletedSims({});
+    setCardOutcomes({});
+    recordedCompletionRef.current = false;
 
     fetchLessonById(lessonId, controller.signal)
       .then((loaded) => {
@@ -89,7 +127,23 @@ export function LessonPlayer({ lessonId, onExit }: LessonPlayerProps) {
     setQuizAnswers({});
     setSkippedCards({});
     setCompletedSims({});
+    setCardOutcomes({});
+    recordedCompletionRef.current = false;
   }, []);
+
+  const persistCardReview = useCallback(
+    (cardId: string, targetLessonId: string, cardType: SrsCardType, isCorrect: boolean) => {
+      void recordCardReview({
+        cardId,
+        lessonId: targetLessonId,
+        cardType,
+        isCorrect,
+      }).then((updated) => {
+        onProgressChange?.(updated);
+      });
+    },
+    [onProgressChange],
+  );
 
   if (status === 'loading') {
     return (
@@ -166,11 +220,18 @@ export function LessonPlayer({ lessonId, onExit }: LessonPlayerProps) {
     quizAnswers,
     skippedCards,
     completedSims,
+    cardOutcomes,
   );
 
   const goToNext = () => {
     if (isLastCard) {
       setIsFinished(true);
+      if (!recordedCompletionRef.current) {
+        recordedCompletionRef.current = true;
+        void markLessonCompleted(lesson.id, accuracyPercent).then((updated) => {
+          onProgressChange?.(updated);
+        });
+      }
     } else {
       setCurrentIndex((index) => Math.min(index + 1, totalCards - 1));
     }
@@ -190,10 +251,14 @@ export function LessonPlayer({ lessonId, onExit }: LessonPlayerProps) {
   };
 
   const completedStepCount = isFinished ? totalCards : currentIndex + 1;
-  const quizCards = lesson.cards.filter((card) => card.type === 'intuition_quiz');
-  const answeredQuizCount = quizCards.filter((card) =>
-    Boolean(quizAnswers[card.id]),
+  const gradedCards = lesson.cards.filter(isGradedCard);
+  const firstTryCorrectCount = gradedCards.filter(
+    (card) => cardOutcomes[card.id]?.firstTryCorrect,
   ).length;
+  const accuracyPercent =
+    gradedCards.length > 0
+      ? Math.round((firstTryCorrectCount / gradedCards.length) * 100)
+      : 100;
   const skippedCount = Object.values(skippedCards).filter(Boolean).length;
 
   return (
@@ -276,11 +341,19 @@ export function LessonPlayer({ lessonId, onExit }: LessonPlayerProps) {
                   {totalCards}
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-3.5">
-                <p className="text-xs text-slate-400">Мини-проверок</p>
-                <p className="mt-1 text-lg font-semibold text-white">
-                  {answeredQuizCount} / {quizCards.length}
+              <div
+                data-testid="lesson-accuracy"
+                className="rounded-2xl border border-slate-800 bg-slate-950/70 p-3.5"
+              >
+                <p className="text-xs text-slate-400">Точность</p>
+                <p className="mt-1 text-lg font-semibold text-emerald-300">
+                  {accuracyPercent}%
                 </p>
+                {gradedCards.length > 0 ? (
+                  <p className="mt-0.5 text-[11px] text-slate-400">
+                    {firstTryCorrectCount} из {gradedCards.length} с 1-й попытки
+                  </p>
+                ) : null}
               </div>
             </div>
 
@@ -296,7 +369,7 @@ export function LessonPlayer({ lessonId, onExit }: LessonPlayerProps) {
                 onClick={onExit}
                 className="w-full rounded-xl bg-sky-500 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 active:scale-[0.99]"
               >
-                К списку уроков
+                Вернуться к темам
               </button>
               <button
                 type="button"
@@ -314,12 +387,33 @@ export function LessonPlayer({ lessonId, onExit }: LessonPlayerProps) {
             card={currentCard}
             symbols={lesson.symbols}
             selectedOptionId={quizAnswers[currentCard.id] ?? null}
-            onSelectOption={(optionId) =>
+            onSelectOption={(optionId) => {
               setQuizAnswers((prev) => ({
                 ...prev,
                 [currentCard.id]: optionId,
-              }))
-            }
+              }));
+              const isFirstAttempt = !cardOutcomes[currentCard.id];
+              const isCorrect = optionId === currentCard.correctOptionId;
+              setCardOutcomes((prev) =>
+                prev[currentCard.id]
+                  ? prev
+                  : {
+                      ...prev,
+                      [currentCard.id]: {
+                        completed: true,
+                        firstTryCorrect: isCorrect,
+                      },
+                    },
+              );
+              if (isFirstAttempt) {
+                persistCardReview(
+                  currentCard.id,
+                  lesson.id,
+                  'intuition_quiz',
+                  isCorrect,
+                );
+              }
+            }}
           />
         ) : currentCard.type === 'interactive_sim' && getSimScene(currentCard.sceneId) ? (
           <SimCard
@@ -331,6 +425,62 @@ export function LessonPlayer({ lessonId, onExit }: LessonPlayerProps) {
                 prev[currentCard.id] ? prev : { ...prev, [currentCard.id]: true },
               )
             }
+          />
+        ) : currentCard.type === 'formula_builder' ? (
+          <BuilderCard
+            card={currentCard}
+            symbols={lesson.symbols}
+            isCompleted={Boolean(cardOutcomes[currentCard.id]?.completed)}
+            onComplete={({ hadMistake }) => {
+              const isFirstRecord = !cardOutcomes[currentCard.id]?.completed;
+              setCardOutcomes((prev) =>
+                prev[currentCard.id]?.completed
+                  ? prev
+                  : {
+                      ...prev,
+                      [currentCard.id]: {
+                        completed: true,
+                        firstTryCorrect: !hadMistake,
+                      },
+                    },
+              );
+              if (isFirstRecord) {
+                persistCardReview(
+                  currentCard.id,
+                  lesson.id,
+                  'formula_builder',
+                  !hadMistake,
+                );
+              }
+            }}
+          />
+        ) : currentCard.type === 'parametric_task' && currentCard.answerExpr ? (
+          <TaskCard
+            card={currentCard}
+            symbols={lesson.symbols}
+            isCompleted={Boolean(cardOutcomes[currentCard.id]?.completed)}
+            onComplete={({ hadMistake }) => {
+              const isFirstRecord = !cardOutcomes[currentCard.id]?.completed;
+              setCardOutcomes((prev) =>
+                prev[currentCard.id]?.completed
+                  ? prev
+                  : {
+                      ...prev,
+                      [currentCard.id]: {
+                        completed: true,
+                        firstTryCorrect: !hadMistake,
+                      },
+                    },
+              );
+              if (isFirstRecord) {
+                persistCardReview(
+                  currentCard.id,
+                  lesson.id,
+                  'parametric_task',
+                  !hadMistake,
+                );
+              }
+            }}
           />
         ) : (
           <article className="flex flex-col gap-4 rounded-3xl border border-dashed border-slate-700 bg-slate-900/65 p-5 text-center shadow-lg">

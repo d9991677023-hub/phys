@@ -1,0 +1,315 @@
+import { useEffect, useState } from 'react';
+import { fetchLessonById } from '../engine/lessonLoader';
+import {
+  recordCardReview,
+  type ProgressData,
+  type SrsCardEntry,
+  type SrsCardType,
+} from '../engine/progressStore';
+import type {
+  FormulaBuilderCardData,
+  IntuitionQuizCardData,
+  ParametricTaskCardData,
+  SymbolDef,
+} from '../schema/lessonSchema';
+import { BuilderCard } from './cards/BuilderCard';
+import { TaskCard } from './cards/TaskCard';
+import { IntuitionQuizCard } from './IntuitionQuizCard';
+
+type ReviewableCard =
+  | IntuitionQuizCardData
+  | FormulaBuilderCardData
+  | ParametricTaskCardData;
+
+interface LoadedReviewItem {
+  entry: SrsCardEntry;
+  lessonTitle: string;
+  card: ReviewableCard;
+  symbols: Record<string, SymbolDef>;
+}
+
+interface SrsReviewPlayerProps {
+  dueEntries: SrsCardEntry[];
+  onExit: () => void;
+  onProgressChange: (progress: ProgressData) => void;
+}
+
+export function SrsReviewPlayer({
+  dueEntries,
+  onExit,
+  onProgressChange,
+}: SrsReviewPlayerProps) {
+  const [items, setItems] = useState<LoadedReviewItem[]>([]);
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isFinished, setIsFinished] = useState(false);
+
+  const [quizAnswers, setQuizAnswers] = useState<Record<string, string>>({});
+  const [recorded, setRecorded] = useState<
+    Record<string, { completed: boolean; isCorrect: boolean }>
+  >({});
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setStatus('loading');
+    setErrorMessage('');
+
+    const uniqueLessonIds = Array.from(
+      new Set(dueEntries.map((entry) => entry.lessonId)),
+    );
+
+    Promise.all(
+      uniqueLessonIds.map((id) => fetchLessonById(id, controller.signal)),
+    )
+      .then((lessons) => {
+        if (controller.signal.aborted) {
+          return;
+        }
+        const lessonMap = new Map(lessons.map((lesson) => [lesson.id, lesson]));
+        const loaded: LoadedReviewItem[] = [];
+
+        for (const entry of dueEntries) {
+          const lesson = lessonMap.get(entry.lessonId);
+          if (!lesson) {
+            continue;
+          }
+          const card = lesson.cards.find((c) => c.id === entry.cardId);
+          if (
+            card &&
+            (card.type === 'intuition_quiz' ||
+              card.type === 'formula_builder' ||
+              card.type === 'parametric_task')
+          ) {
+            loaded.push({
+              entry,
+              lessonTitle: lesson.title,
+              card,
+              symbols: lesson.symbols,
+            });
+          }
+        }
+
+        setItems(loaded);
+        setStatus('ready');
+      })
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) {
+          return;
+        }
+        setErrorMessage(
+          error instanceof Error
+            ? error.message
+            : 'Не удалось загрузить карточки для повторения',
+        );
+        setStatus('error');
+      });
+
+    return () => controller.abort();
+  }, [dueEntries]);
+
+  const persistReview = (
+    item: LoadedReviewItem,
+    cardType: SrsCardType,
+    isCorrect: boolean,
+  ) => {
+    if (recorded[item.entry.cardId]) {
+      return;
+    }
+    setRecorded((prev) => ({
+      ...prev,
+      [item.entry.cardId]: { completed: true, isCorrect },
+    }));
+    void recordCardReview({
+      cardId: item.entry.cardId,
+      lessonId: item.entry.lessonId,
+      cardType,
+      isCorrect,
+    }).then(onProgressChange);
+  };
+
+  if (status === 'loading') {
+    return (
+      <div className="flex min-h-dvh flex-col">
+        <header className="safe-top safe-x flex items-center gap-3 border-b border-slate-800/80 bg-[#0F172A]/95 pb-3">
+          <button
+            type="button"
+            onClick={onExit}
+            className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200"
+          >
+            ← Уроки
+          </button>
+          <span className="text-sm text-slate-400">Подготовка разминки…</span>
+        </header>
+        <main className="safe-x flex flex-1 items-center justify-center">
+          <div className="h-36 w-full animate-pulse rounded-3xl border border-slate-800 bg-slate-900/60" />
+        </main>
+      </div>
+    );
+  }
+
+  if (status === 'error' || items.length === 0) {
+    return (
+      <div className="flex min-h-dvh flex-col">
+        <header className="safe-top safe-x flex items-center gap-3 border-b border-slate-800/80 bg-[#0F172A]/95 pb-3">
+          <button
+            type="button"
+            onClick={onExit}
+            className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200"
+          >
+            ← Уроки
+          </button>
+        </header>
+        <main className="safe-x flex flex-1 flex-col justify-center py-8">
+          <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-6 text-center">
+            <h2 className="text-lg font-semibold text-white">
+              {status === 'error'
+                ? 'Не удалось загрузить разминку'
+                : 'Очередь повторения пуста'}
+            </h2>
+            {errorMessage ? (
+              <p className="mt-2 text-sm text-slate-300">{errorMessage}</p>
+            ) : null}
+            <button
+              type="button"
+              onClick={onExit}
+              className="mt-5 w-full rounded-xl bg-sky-500 px-4 py-3 text-sm font-semibold text-slate-950"
+            >
+              Вернуться к темам
+            </button>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  const total = items.length;
+  const currentItem = items[currentIndex]!;
+  const isLast = currentIndex === total - 1;
+  const isCurrentDone = Boolean(recorded[currentItem.entry.cardId]?.completed);
+  const firstTryCount = Object.values(recorded).filter((r) => r.isCorrect).length;
+  const accuracy = total > 0 ? Math.round((firstTryCount / total) * 100) : 100;
+
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <header className="safe-top safe-x sticky top-0 z-10 border-b border-slate-800/80 bg-[#0F172A]/95 pb-3 backdrop-blur">
+        <div
+          role="progressbar"
+          aria-label="Прогресс разминки"
+          aria-valuemin={1}
+          aria-valuemax={total}
+          aria-valuenow={isFinished ? total : currentIndex + 1}
+          className="mb-3 flex gap-1.5"
+        >
+          {items.map((item, idx) => (
+            <div
+              key={item.entry.cardId}
+              className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-800"
+            >
+              <div
+                className={`h-full rounded-full bg-amber-400 transition-all duration-300 ${
+                  isFinished || idx <= currentIndex ? 'w-full' : 'w-0'
+                }`}
+              />
+            </div>
+          ))}
+        </div>
+
+        <div className="flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={onExit}
+            className="shrink-0 rounded-xl border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-800"
+          >
+            ← Выйти
+          </button>
+          <div className="min-w-0 text-center">
+            <p className="truncate text-xs font-semibold text-amber-300">
+              Разминка SRS
+            </p>
+            <p className="truncate text-[11px] text-slate-400">
+              {currentItem.lessonTitle}
+            </p>
+          </div>
+          <span className="shrink-0 font-mono text-xs text-slate-400">
+            {isFinished ? total : currentIndex + 1} / {total}
+          </span>
+        </div>
+      </header>
+
+      <main className="safe-x flex flex-1 flex-col py-5">
+        {isFinished ? (
+          <section className="my-auto flex flex-col gap-5 rounded-3xl border border-emerald-400/30 bg-slate-900/80 p-6 text-center shadow-lg">
+            <h2 className="text-2xl font-semibold text-white">
+              Разминка завершена!
+            </h2>
+            <p className="text-sm text-slate-300">
+              Повторено карточек: {total}. Точность с 1-й попытки: {accuracy}%.
+            </p>
+            <button
+              type="button"
+              onClick={onExit}
+              className="w-full rounded-xl bg-sky-500 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400"
+            >
+              Вернуться к темам
+            </button>
+          </section>
+        ) : currentItem.card.type === 'intuition_quiz' ? (
+          <IntuitionQuizCard
+            card={currentItem.card}
+            symbols={currentItem.symbols}
+            selectedOptionId={quizAnswers[currentItem.entry.cardId] ?? null}
+            onSelectOption={(optionId) => {
+              setQuizAnswers((prev) => ({
+                ...prev,
+                [currentItem.entry.cardId]: optionId,
+              }));
+              persistReview(
+                currentItem,
+                'intuition_quiz',
+                optionId === (currentItem.card as IntuitionQuizCardData).correctOptionId,
+              );
+            }}
+          />
+        ) : currentItem.card.type === 'formula_builder' ? (
+          <BuilderCard
+            card={currentItem.card}
+            symbols={currentItem.symbols}
+            isCompleted={isCurrentDone}
+            onComplete={({ hadMistake }) =>
+              persistReview(currentItem, 'formula_builder', !hadMistake)
+            }
+          />
+        ) : (
+          <TaskCard
+            card={currentItem.card}
+            symbols={currentItem.symbols}
+            isCompleted={isCurrentDone}
+            onComplete={({ hadMistake }) =>
+              persistReview(currentItem, 'parametric_task', !hadMistake)
+            }
+          />
+        )}
+      </main>
+
+      {!isFinished ? (
+        <footer className="safe-bottom safe-x sticky bottom-0 z-10 border-t border-slate-800/80 bg-[#0F172A]/95 pt-3 backdrop-blur">
+          <button
+            type="button"
+            disabled={!isCurrentDone}
+            onClick={() => {
+              if (isLast) {
+                setIsFinished(true);
+              } else {
+                setCurrentIndex((i) => Math.min(i + 1, total - 1));
+              }
+            }}
+            className="w-full rounded-xl bg-sky-500 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-500"
+          >
+            {isLast ? 'Завершить разминку' : 'Далее'}
+          </button>
+        </footer>
+      ) : null}
+    </div>
+  );
+}

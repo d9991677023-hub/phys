@@ -12,7 +12,7 @@ import {
 import type { SimSceneProps } from './registry';
 import { SimCanvas } from './SimCanvas';
 
-const COMPARISON_TOLERANCE_METERS = 2;
+const DEFAULT_COMPARISON_TOLERANCE_METERS = 2;
 
 export function ProjectileMotionScene({
   params,
@@ -20,6 +20,10 @@ export function ProjectileMotionScene({
   mode = 'explore',
   onParamsChange,
   onSimulationStateChange,
+  autoLaunch = false,
+  launchTrigger,
+  hideGuessInput = false,
+  comparisonTolerance = DEFAULT_COMPARISON_TOLERANCE_METERS,
 }: SimSceneProps) {
   const projectileParams: ProjectileParams = useMemo(
     () => ({
@@ -42,21 +46,35 @@ export function ProjectileMotionScene({
     targetDistance !== null ? String(targetDistance).replace('.', ',') : '',
   );
 
-  const [state, setState] = useState<ProjectileState>(() =>
-    createInitialProjectileState(projectileParams),
-  );
+  const [state, setState] = useState<ProjectileState>(() => {
+    const initial = createInitialProjectileState(projectileParams);
+    return autoLaunch ? { ...initial, phase: 'running' } : initial;
+  });
   const paramsRef = useRef(projectileParams);
   paramsRef.current = projectileParams;
 
   const resetTimerKey = `${projectileParams.v0}|${projectileParams.alphaDeg}|${projectileParams.g}|${projectileParams.y0}`;
   const prevKeyRef = useRef(resetTimerKey);
+  const prevLaunchTriggerRef = useRef(launchTrigger);
 
   useEffect(() => {
     if (prevKeyRef.current !== resetTimerKey) {
       prevKeyRef.current = resetTimerKey;
-      setState(createInitialProjectileState(projectileParams));
+      const initial = createInitialProjectileState(projectileParams);
+      setState(autoLaunch ? { ...initial, phase: 'running' } : initial);
     }
-  }, [resetTimerKey, projectileParams]);
+  }, [resetTimerKey, projectileParams, autoLaunch]);
+
+  useEffect(() => {
+    if (
+      launchTrigger !== undefined &&
+      prevLaunchTriggerRef.current !== launchTrigger
+    ) {
+      prevLaunchTriggerRef.current = launchTrigger;
+      const initial = createInitialProjectileState(projectileParams);
+      setState({ ...initial, phase: 'running' });
+    }
+  }, [launchTrigger, projectileParams]);
 
   useEffect(() => {
     onSimulationStateChange?.({
@@ -79,10 +97,10 @@ export function ProjectileMotionScene({
         symbols,
         mode,
         targetDistance,
-        comparisonTolerance: COMPARISON_TOLERANCE_METERS,
+        comparisonTolerance,
       });
     },
-    [projectileParams, state, symbols, mode, targetDistance],
+    [projectileParams, state, symbols, mode, targetDistance, comparisonTolerance],
   );
 
   const handleLaunch = () => {
@@ -113,7 +131,7 @@ export function ProjectileMotionScene({
       ? compareTargetDistance(
           metrics.range,
           targetDistance,
-          COMPARISON_TOLERANCE_METERS,
+          comparisonTolerance,
         )
       : null;
 
@@ -162,30 +180,34 @@ export function ProjectileMotionScene({
         </span>
       </div>
 
-      {mode === 'compare_target_distance' ? (
+      {mode === 'compare_target_distance' && (!hideGuessInput || comparison) ? (
         <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-3">
-          <label
-            htmlFor="projectile-guess-input"
-            className="flex items-center justify-between gap-3 text-xs font-medium text-slate-200"
-          >
-            <span>Твоя оценка дальности L_guess (м)</span>
-            <span className="text-[11px] text-slate-400">флажок</span>
-          </label>
-          <input
-            id="projectile-guess-input"
-            type="text"
-            inputMode="decimal"
-            value={guessInput}
-            onChange={(event) => handleGuessChange(event.target.value)}
-            placeholder="Например: 35,3"
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm font-medium text-white outline-none transition placeholder:text-slate-500 focus:border-sky-400"
-          />
+          {!hideGuessInput ? (
+            <>
+              <label
+                htmlFor="projectile-guess-input"
+                className="flex items-center justify-between gap-3 text-xs font-medium text-slate-200"
+              >
+                <span>Твоя оценка дальности L_guess (м)</span>
+                <span className="text-[11px] text-slate-400">флажок</span>
+              </label>
+              <input
+                id="projectile-guess-input"
+                type="text"
+                inputMode="decimal"
+                value={guessInput}
+                onChange={(event) => handleGuessChange(event.target.value)}
+                placeholder="Например: 35,3"
+                className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm font-medium text-white outline-none transition placeholder:text-slate-500 focus:border-sky-400"
+              />
+            </>
+          ) : null}
 
           {comparison ? (
             <div
               role="status"
               aria-live="polite"
-              className={`mt-2.5 rounded-xl border px-3 py-2 text-xs leading-relaxed ${
+              className={`${hideGuessInput ? '' : 'mt-2.5 '}rounded-xl border px-3 py-2 text-xs leading-relaxed ${
                 comparison.status === 'hit'
                   ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-200'
                   : 'border-rose-400/40 bg-rose-500/10 text-rose-200'
