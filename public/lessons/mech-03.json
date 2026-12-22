@@ -1,0 +1,284 @@
+{
+  "id": "mech-03",
+  "title": "Сила тяжести, трение, вес и невесомость",
+  "subtitle": "F_тяж = mg, трение скольжения и вес тела при ускорении",
+  "topic": "Механика",
+  "durationMinutes": 5,
+  "difficulty": "basic",
+  "symbols": {
+    "m": {
+      "name": "Масса тела",
+      "unit": "кг",
+      "color": "#e2e8f0",
+      "hint": "Собственная мера инертности тела. Не меняется ни в лифте, ни в космосе.",
+      "latex": "m"
+    },
+    "g": {
+      "name": "Ускорение свободного падения",
+      "unit": "м/с²",
+      "color": "#60a5fa",
+      "hint": "У поверхности Земли g ≈ 9,81 м/с² (в задачах часто округляют до 10 м/с²).",
+      "latex": "g"
+    },
+    "mg": {
+      "name": "Сила тяжести",
+      "unit": "Н",
+      "color": "#fb7185",
+      "hint": "Сила притяжения тела к Земле: Fтяж = mg. Приложена к самому телу.",
+      "latex": "F_{\\text{тяж}}"
+    },
+    "P": {
+      "name": "Вес тела",
+      "unit": "Н",
+      "color": "#c084fc",
+      "hint": "Сила, с которой тело давит на опору или растягивает подвес. При ускорении вверх P = m(g + a), вниз P = m(g − a).",
+      "latex": "P"
+    },
+    "N": {
+      "name": "Сила реакции опоры",
+      "unit": "Н",
+      "color": "#38bdf8",
+      "hint": "Направлена перпендикулярно поверхности опоры. По 3-му закону Ньютона N = P.",
+      "latex": "N"
+    },
+    "mu": {
+      "name": "Коэффициент трения",
+      "unit": "безразм.",
+      "color": "#94a3b8",
+      "hint": "Зависит от пары материалов и шероховатости поверхностей.",
+      "latex": "\\mu"
+    },
+    "F_tr": {
+      "name": "Сила трения",
+      "unit": "Н",
+      "color": "#fbbf24",
+      "hint": "Препятствует относительному скольжению: Fтр = μN.",
+      "latex": "F_{\\text{тр}}"
+    },
+    "alpha": {
+      "name": "Угол наклона",
+      "unit": "°",
+      "color": "#c084fc",
+      "hint": "Угол склона к горизонту. Срыв тела происходит при tg α > μ.",
+      "latex": "\\alpha"
+    },
+    "a": {
+      "name": "Ускорение опоры",
+      "unit": "м/с²",
+      "color": "#34d399",
+      "hint": "Ускорение лифта или опоры по вертикали (либо ускорение скольжения на склоне).",
+      "latex": "a"
+    }
+  },
+  "cards": [
+    {
+      "id": "mech03-concept-1",
+      "type": "concept",
+      "title": "Масса, сила тяжести и вес",
+      "body": "Не путай три разные величины:\n• Масса m (кг) — мера инертности, постоянна везде.\n• Сила тяжести Fтяж = mg (Н) — притяжение Земли, приложена к самому телу.\n• Вес P (Н) — сила, с которой тело давит на опору или растягивает подвес (P = N).\n\nВ лифте с вертикальным ускорением a вес меняется: при разгоне вверх возникает перегрузка, при разгоне вниз — уменьшение веса, а при свободном падении (a = g вниз) наступает невесомость (P = 0).",
+      "formula": "\\htmlClass{sym-P}{P} = \\htmlClass{sym-m}{m}(\\htmlClass{sym-g}{g} \\pm \\htmlClass{sym-a}{a})",
+      "formulaCaption": "Знак «+» — ускорение направлено вверх, «−» — вниз",
+      "callout": "Сила тяжести в свободно падающем лифте не исчезает! Исчезает только вес P (давление на пол)."
+    },
+    {
+      "id": "mech03-concept-2",
+      "type": "concept",
+      "title": "Сила трения скольжения и срыв",
+      "body": "Сила трения скольжения пропорциональна силе нормальной реакции опоры N и не зависит от площади соприкосновения.\n\nНа горизонтальной опоре N = mg. На наклонной плоскости с углом α реакция меньше: N = mg·cos α. Брусок начинает скользить вниз, когда скатывающая сила mg·sin α превышает μN, то есть при tg α > μ.",
+      "formula": "\\htmlClass{sym-F_tr}{F_{\\text{тр}}} = \\htmlClass{sym-mu}{\\mu}\\htmlClass{sym-N}{N}",
+      "formulaCaption": "Закон Амонтона–Кулона для силы трения скольжения",
+      "callout": "Угол срыва α не зависит от массы бруска: масса сокращается в обеих частях неравенства mg·sin α > μmg·cos α."
+    },
+    {
+      "id": "mech03-quiz-1",
+      "type": "intuition_quiz",
+      "title": "Свободно падающий лифт",
+      "question": "Кабина лифта падает вниз с ускорением a = g = 9,81 м/с² (опора не удерживает тело). Что происходит с массой m и весом P пассажира?",
+      "formula": "\\htmlClass{sym-P}{P} = \\htmlClass{sym-m}{m}(\\htmlClass{sym-g}{g} - \\htmlClass{sym-a}{a})",
+      "options": [
+        {
+          "id": "weight-zero-mass-same",
+          "label": "Вес равен 0, масса не изменилась",
+          "feedback": "Верно! P = m(g − g) = 0 — это состояние невесомости. При этом масса и сила тяжести mg остаются прежними."
+        },
+        {
+          "id": "both-zero",
+          "label": "И вес, и масса стали равны нулю",
+          "feedback": "Масса — свойство самого тела, она не зависит от движения опоры. Обнуляется только вес P."
+        },
+        {
+          "id": "double-weight",
+          "label": "Вес удваивается",
+          "feedback": "Перегрузка P = 2mg возникла бы при разгоне лифта вверх с ускорением a = g, а не при падении вниз."
+        }
+      ],
+      "correctOptionId": "weight-zero-mass-same"
+    },
+    {
+      "id": "mech03-sim-1",
+      "type": "interactive_sim",
+      "title": "Найди угол срыва на склоне",
+      "description": "Коэффициент трения зафиксирован на μ = 0,5. Увеличивай угол наклона α и определи, при каком значении tg α впервые превысит μ и брусок сорвётся вниз.",
+      "sceneId": "inclined_plane",
+      "mode": "explore",
+      "initialParams": {
+        "m": 2,
+        "g": 9.81
+      },
+      "controls": [
+        {
+          "id": "alpha",
+          "label": "Угол наклона α",
+          "unit": "°",
+          "min": 10,
+          "max": 55,
+          "step": 5,
+          "default": 15,
+          "symbolKey": "alpha"
+        },
+        {
+          "id": "mu",
+          "label": "Коэффициент трения μ",
+          "min": 0.1,
+          "max": 0.8,
+          "step": 0.05,
+          "default": 0.5,
+          "locked": true,
+          "symbolKey": "mu"
+        }
+      ],
+      "liveOutputs": [
+        {
+          "id": "tan_a",
+          "label": "tg α",
+          "expr": "sin(alpha * PI / 180) / cos(alpha * PI / 180)",
+          "precision": 2,
+          "symbolKey": "alpha"
+        },
+        {
+          "id": "N",
+          "label": "Реакция N",
+          "unit": "Н",
+          "expr": "m * g * cos(alpha * PI / 180)",
+          "precision": 1,
+          "symbolKey": "N"
+        },
+        {
+          "id": "F_tr_max",
+          "label": "Макс. Fтр",
+          "unit": "Н",
+          "expr": "mu * m * g * cos(alpha * PI / 180)",
+          "precision": 1,
+          "symbolKey": "F_tr"
+        }
+      ],
+      "goal": {
+        "prompt": "Увеличивай угол α, пока не выполнится условие срыва tg α > μ (μ = 0,5).",
+        "expr": "tan_a > mu",
+        "successMessage": "Срыв достигнут! При α = 30° значение tg 30° ≈ 0,58 > 0,5 — нажми «Отпустить», чтобы увидеть скольжение."
+      }
+    },
+    {
+      "id": "mech03-builder-1",
+      "type": "formula_builder",
+      "title": "Собери формулы трения и веса",
+      "prompt": "Собери формулу силы трения скольжения через μ и N.",
+      "targetLeftLatex": "\\htmlClass{sym-F_tr}{F_{\\text{тр}}} =",
+      "tokens": [
+        { "id": "mu", "latex": "\\htmlClass{sym-mu}{\\mu}", "symbolKey": "mu" },
+        { "id": "mul", "latex": "\\cdot" },
+        { "id": "N", "latex": "\\htmlClass{sym-N}{N}", "symbolKey": "N" },
+        { "id": "div", "latex": "\\div" }
+      ],
+      "validTokenSequences": [
+        ["mu", "mul", "N"],
+        ["N", "mul", "mu"]
+      ],
+      "hint": "Сила трения прямо пропорциональна силе реакции опоры N.",
+      "successMessage": "Верно! Fтр = μ · N.",
+      "variants": [
+        {
+          "id": "build-ftr",
+          "prompt": "Собери формулу силы трения скольжения Fтр.",
+          "targetLeftLatex": "\\htmlClass{sym-F_tr}{F_{\\text{тр}}} =",
+          "tokens": [
+            { "id": "mu", "latex": "\\htmlClass{sym-mu}{\\mu}", "symbolKey": "mu" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "N", "latex": "\\htmlClass{sym-N}{N}", "symbolKey": "N" },
+            { "id": "div", "latex": "\\div" }
+          ],
+          "validTokenSequences": [
+            ["mu", "mul", "N"],
+            ["N", "mul", "mu"]
+          ],
+          "hint": "Умножь коэффициент трения μ на реакцию опоры N.",
+          "successMessage": "Верно! Fтр = μ · N."
+        },
+        {
+          "id": "build-weight-up",
+          "prompt": "Собери формулу веса тела P в лифте, разгоняющемся вверх с ускорением a.",
+          "targetLeftLatex": "\\htmlClass{sym-P}{P} =",
+          "tokens": [
+            { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "gpa", "latex": "(\\htmlClass{sym-g}{g} + \\htmlClass{sym-a}{a})" },
+            { "id": "gma", "latex": "(\\htmlClass{sym-g}{g} - \\htmlClass{sym-a}{a})" }
+          ],
+          "validTokenSequences": [
+            ["m", "mul", "gpa"],
+            ["gpa", "mul", "m"]
+          ],
+          "hint": "При разгоне вверх возникает перегрузка: ускорения g и a складываются.",
+          "successMessage": "Точно! P = m · (g + a)."
+        },
+        {
+          "id": "build-gravity",
+          "prompt": "Собери формулу силы тяжести Fтяж.",
+          "targetLeftLatex": "\\htmlClass{sym-mg}{F_{\\text{тяж}}} =",
+          "tokens": [
+            { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "g", "latex": "\\htmlClass{sym-g}{g}", "symbolKey": "g" },
+            { "id": "div", "latex": "\\div" }
+          ],
+          "validTokenSequences": [
+            ["m", "mul", "g"],
+            ["g", "mul", "m"]
+          ],
+          "hint": "Сила тяжести равна произведению массы тела на g.",
+          "successMessage": "Верно! Fтяж = m · g."
+        }
+      ]
+    },
+    {
+      "id": "mech03-task-1",
+      "type": "parametric_task",
+      "title": "Вес тела в разгоняющемся лифте",
+      "prompt": "Пассажир массой m = {{m}} кг стоит на весах в лифте, который разгоняется вверх с ускорением a = {{a}} м/с². Приняв g = {{g}} м/с², найди вес тела P.",
+      "params": [
+        { "name": "m", "values": [50, 60, 70, 80] },
+        { "name": "a", "values": [1, 2, 3, 4] }
+      ],
+      "constants": {
+        "g": 10
+      },
+      "intermediates": [
+        { "id": "gEff", "expr": "g + a", "precision": 0 }
+      ],
+      "answerExpr": "m * (g + a)",
+      "tolerance": 1,
+      "precision": 0,
+      "unit": "Н",
+      "solutionSteps": [
+        {
+          "text": "При ускорении опоры вверх возникает перегрузка, поэтому:",
+          "latex": "\\htmlClass{sym-P}{P} = \\htmlClass{sym-m}{m}(\\htmlClass{sym-g}{g} + \\htmlClass{sym-a}{a})"
+        },
+        {
+          "text": "Сложим ускорения: g + a = {{g}} + {{a}} = {{gEff}} м/с².",
+          "latex": "\\htmlClass{sym-P}{P} = {{m}} \\cdot {{gEff}} = {{answer}}\\text{ Н}"
+        }
+      ]
+    }
+  ]
+}

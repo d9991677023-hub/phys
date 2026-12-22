@@ -6,15 +6,29 @@ import {
   stepCollision1DState,
   type Collision1DParams,
   type Collision1DState,
+  type CollisionType,
 } from './collision1d';
 import type { SimSceneProps } from './registry';
 import { SimCanvas } from './SimCanvas';
 
+function resolveCollisionType(visualOptions?: Record<string, unknown>): CollisionType {
+  return visualOptions?.collisionType === 'elastic' ? 'elastic' : 'inelastic';
+}
+
 export function Collision1DScene({
   params,
   symbols,
+  visualOptions,
   onSimulationStateChange,
 }: SimSceneProps) {
+  const [collisionType, setCollisionType] = useState<CollisionType>(() =>
+    resolveCollisionType(visualOptions),
+  );
+
+  useEffect(() => {
+    setCollisionType(resolveCollisionType(visualOptions));
+  }, [visualOptions]);
+
   const colParams: Collision1DParams = useMemo(
     () => ({
       m1: params.m1 ?? 2,
@@ -22,8 +36,9 @@ export function Collision1DScene({
       m2: params.m2 ?? 4,
       v2: params.v2 ?? 0,
       trackLength: params.trackLength ?? 10,
+      collisionType,
     }),
-    [params.m1, params.v1, params.m2, params.v2, params.trackLength],
+    [params.m1, params.v1, params.m2, params.v2, params.trackLength, collisionType],
   );
 
   const [state, setState] = useState<Collision1DState>(() =>
@@ -32,7 +47,7 @@ export function Collision1DScene({
   const paramsRef = useRef(colParams);
   paramsRef.current = colParams;
 
-  const resetKey = `${colParams.m1}|${colParams.v1}|${colParams.m2}|${colParams.v2}`;
+  const resetKey = `${colParams.m1}|${colParams.v1}|${colParams.m2}|${colParams.v2}|${colParams.collisionType}`;
   const prevKeyRef = useRef(resetKey);
 
   useEffect(() => {
@@ -77,35 +92,64 @@ export function Collision1DScene({
   const colorU = symbols.u?.color ?? '#4ade80';
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2.5">
       <SimCanvas
-        height={195}
+        height={210}
         isRunning={state.phase === 'running'}
         onStep={handleStep}
         onDraw={handleDraw}
         drawDeps={[state, colParams, symbols]}
-        ariaLabel="Столкновение и сцепка двух тележек на горизонтальном рельсе"
+        ariaLabel="Столкновение двух тележек на горизонтальном рельсе"
       />
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
-        <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-1.5">
+        <div className="flex items-center gap-2.5">
+          <span className="inline-flex items-center gap-1">
             <span className="h-2 w-2 rounded-full" style={{ backgroundColor: colorM1 }} />
             m₁
           </span>
-          <span className="inline-flex items-center gap-1.5">
+          <span className="inline-flex items-center gap-1">
             <span className="h-2 w-2 rounded-full" style={{ backgroundColor: colorM2 }} />
             m₂
           </span>
-          <span className="inline-flex items-center gap-1.5">
+          <span className="inline-flex items-center gap-1">
             <span className="h-2 w-2 rounded-full" style={{ backgroundColor: colorU }} />
-            u = {metrics.u.toFixed(2).replace('.', ',')} м/с
+            {collisionType === 'inelastic'
+              ? `u = ${metrics.u.toFixed(1).replace('.', ',')}`
+              : `v₁'=${metrics.v1After.toFixed(1).replace('.', ',')} v₂'=${metrics.v2After.toFixed(1).replace('.', ',')}`}
           </span>
         </div>
 
-        <span className="font-mono text-slate-400">
-          {state.collided ? 'Сцеплены' : 'До удара'}
-        </span>
+        <div
+          className="inline-flex rounded-lg border border-slate-700 bg-slate-900 p-0.5"
+          role="group"
+          aria-label="Тип удара"
+        >
+          <button
+            type="button"
+            onClick={() => setCollisionType('inelastic')}
+            aria-pressed={collisionType === 'inelastic'}
+            className={`rounded-md px-2 py-0.5 text-[10.5px] font-semibold transition ${
+              collisionType === 'inelastic'
+                ? 'bg-emerald-500/20 text-emerald-300'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            Неупругий
+          </button>
+          <button
+            type="button"
+            onClick={() => setCollisionType('elastic')}
+            aria-pressed={collisionType === 'elastic'}
+            className={`rounded-md px-2 py-0.5 text-[10.5px] font-semibold transition ${
+              collisionType === 'elastic'
+                ? 'bg-sky-500/20 text-sky-300'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            Упругий
+          </button>
+        </div>
       </div>
 
       <button

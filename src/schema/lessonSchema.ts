@@ -118,6 +118,7 @@ export const InteractiveSimCardSchema = z.object({
   liveOutputs: z.array(SimLiveOutputSchema).optional(),
   goal: SimGoalSchema.optional(),
   simType: z.string().min(1).optional(),
+  visualOptions: z.record(z.string(), z.unknown()).optional(),
   config: z.record(z.string(), z.unknown()).optional(),
 });
 
@@ -258,20 +259,6 @@ export const LessonSchema = z.object({
   cards: z.array(LessonCardSchema).min(1),
 });
 
-export const LessonIndexItemSchema = z.object({
-  id: z.string().min(1),
-  title: z.string().min(1),
-  subtitle: z.string().min(1),
-  topic: z.string().min(1),
-  durationMinutes: z.number().int().positive(),
-  cardCount: z.number().int().positive(),
-  difficulty: LessonDifficultySchema.default('basic'),
-});
-
-export const LessonIndexSchema = z.object({
-  lessons: z.array(LessonIndexItemSchema),
-});
-
 export type SymbolDef = z.infer<typeof SymbolDefSchema>;
 export type ConceptIllustration = z.infer<typeof ConceptIllustrationSchema>;
 export type ConceptCardData = z.infer<typeof ConceptCardSchema>;
@@ -293,5 +280,3 @@ export type ParametricTaskCardData = z.infer<typeof ParametricTaskCardSchema>;
 export type LessonCard = z.infer<typeof LessonCardSchema>;
 export type LessonDifficulty = z.infer<typeof LessonDifficultySchema>;
 export type Lesson = z.infer<typeof LessonSchema>;
-export type LessonIndexItem = z.infer<typeof LessonIndexItemSchema>;
-export type LessonIndex = z.infer<typeof LessonIndexSchema>;

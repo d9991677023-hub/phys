@@ -55,6 +55,31 @@ export default defineConfig(({ command, mode }) => {
         },
       }),
     ],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (
+              id.includes('node_modules/react/') ||
+              id.includes('node_modules/react-dom/') ||
+              id.includes('node_modules/scheduler/')
+            ) {
+              return 'vendor-react';
+            }
+            if (id.includes('node_modules/katex/')) {
+              return 'vendor-katex';
+            }
+            if (
+              id.includes('node_modules/zod/') ||
+              id.includes('node_modules/expr-eval/') ||
+              id.includes('node_modules/idb-keyval/')
+            ) {
+              return 'vendor-utils';
+            }
+          },
+        },
+      },
+    },
     test: {
       environment: 'jsdom',
       setupFiles: ['./src/test/setup.ts'],

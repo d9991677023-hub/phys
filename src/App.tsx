@@ -1,37 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
+import { CourseCatalog } from './components/CourseCatalog';
 import { LessonPlayer } from './components/LessonPlayer';
 import { SettingsSheet } from './components/SettingsSheet';
 import { SrsReviewPlayer } from './components/SrsReviewPlayer';
-import { fetchLessonIndex } from './engine/lessonLoader';
+import { fetchCatalog } from './engine/lessonLoader';
 import {
   createEmptyProgress,
   getDueSrsCards,
-  getLessonProgress,
   loadProgress,
   type ProgressData,
 } from './engine/progressStore';
-import type { LessonDifficulty, LessonIndexItem } from './schema/lessonSchema';
-
-const DIFFICULTY_LABELS: Record<LessonDifficulty, string> = {
-  basic: 'Базовый',
-  intermediate: 'Средний',
-  advanced: 'Продвинутый',
-};
-
-function formatCardCount(count: number): string {
-  const mod10 = count % 10;
-  const mod100 = count % 100;
-  if (mod10 === 1 && mod100 !== 11) {
-    return `${count} карточка`;
-  }
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
-    return `${count} карточки`;
-  }
-  return `${count} карточек`;
-}
+import type { Catalog } from './schema/catalogSchema';
 
 export function App() {
-  const [lessons, setLessons] = useState<LessonIndexItem[]>([]);
+  const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [errorMessage, setErrorMessage] = useState('');
   const [reloadToken, setReloadToken] = useState(0);
@@ -59,12 +41,12 @@ export function App() {
     setStatus('loading');
     setErrorMessage('');
 
-    fetchLessonIndex(controller.signal)
+    fetchCatalog(controller.signal)
       .then((data) => {
         if (controller.signal.aborted) {
           return;
         }
-        setLessons(data.lessons);
+        setCatalog(data);
         setStatus('ready');
       })
       .catch((error: unknown) => {
@@ -160,14 +142,15 @@ export function App() {
 
               <section className="rounded-3xl border border-slate-800 bg-slate-900/70 p-5">
                 <p className="text-xs font-medium tracking-wider text-sky-400 uppercase">
-                  Выбери тему
+                  Курс физики
                 </p>
                 <h2 className="mt-1.5 text-xl font-semibold text-white">
                   Короткие уроки с живыми формулами
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                  Нажимай на переменные в формулах, проверяй интуицию и проходи
-                  карточки в своём темпе.
+                  Разделы идут по порядку: уроки, контрольные срезы и итоговый
+                  зачёт. Нажимай на переменные в формулах и проходи карточки в
+                  своём темпе.
                 </p>
               </section>
 
@@ -197,72 +180,16 @@ export function App() {
                     Повторить загрузку
                   </button>
                 </section>
-              ) : lessons.length === 0 ? (
+              ) : !catalog || catalog.lessons.length === 0 ? (
                 <section className="rounded-3xl border border-slate-800 bg-slate-900/50 p-5 text-center text-sm text-slate-400">
                   Список уроков пока пуст.
                 </section>
               ) : (
-                <section aria-label="Список уроков" className="flex flex-col gap-3">
-                  {lessons.map((lesson) => {
-                    const entry = getLessonProgress(progress, lesson.id);
-                    const isCompleted = entry.status === 'completed';
-
-                    return (
-                      <button
-                        key={lesson.id}
-                        type="button"
-                        onClick={() => setActiveLessonId(lesson.id)}
-                        className="group flex w-full flex-col gap-2.5 rounded-3xl border border-slate-800 bg-slate-900/75 p-5 text-left shadow-md transition hover:border-sky-400/50 hover:bg-slate-900 active:scale-[0.99]"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="rounded-full border border-slate-700 bg-slate-800/80 px-2.5 py-0.5 text-[11px] font-medium text-sky-300">
-                            {lesson.topic}
-                          </span>
-                          <div className="flex items-center gap-2">
-                            {isCompleted ? (
-                              <span
-                                data-testid={`lesson-status-${lesson.id}`}
-                                className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300"
-                              >
-                                Пройдено
-                                {entry.bestAccuracy !== undefined
-                                  ? ` • ${entry.bestAccuracy}%`
-                                  : ''}
-                              </span>
-                            ) : (
-                              <span
-                                data-testid={`lesson-status-${lesson.id}`}
-                                className="text-[11px] font-medium text-slate-400"
-                              >
-                                {DIFFICULTY_LABELS[lesson.difficulty]}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-
-                        <div>
-                          <h3 className="text-base font-semibold text-white transition group-hover:text-sky-200">
-                            {lesson.title}
-                          </h3>
-                          <p className="mt-1 text-xs leading-relaxed text-slate-300">
-                            {lesson.subtitle}
-                          </p>
-                        </div>
-
-                        <div className="mt-1 flex items-center justify-between border-t border-slate-800/80 pt-3 text-xs text-slate-400">
-                          <div className="flex items-center gap-3">
-                            <span>{lesson.durationMinutes} мин</span>
-                            <span aria-hidden="true">•</span>
-                            <span>{formatCardCount(lesson.cardCount)}</span>
-                          </div>
-                          <span className="font-semibold text-sky-400">
-                            {isCompleted ? 'Повторить →' : 'Открыть →'}
-                          </span>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </section>
+                <CourseCatalog
+                  catalog={catalog}
+                  progress={progress}
+                  onOpenLesson={setActiveLessonId}
+                />
               )}
             </main>
 

@@ -132,6 +132,7 @@ export function SimCard({
         params={params}
         symbols={symbols}
         mode={card.mode}
+        visualOptions={card.visualOptions}
         onParamsChange={handleParamsChange}
         onSimulationStateChange={handleSimulationStateChange}
       />

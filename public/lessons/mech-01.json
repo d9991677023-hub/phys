@@ -1,0 +1,292 @@
+{
+  "id": "mech-01",
+  "title": "Кинематика: скорость и ускорение",
+  "subtitle": "Уравнение движения x(t), скорость, ускорение и графики",
+  "topic": "Механика",
+  "durationMinutes": 4,
+  "difficulty": "basic",
+  "symbols": {
+    "x": {
+      "name": "Координата тела",
+      "unit": "м",
+      "color": "#38bdf8",
+      "hint": "Положение тела на числовой оси x в момент времени t.",
+      "latex": "x"
+    },
+    "x0": {
+      "name": "Начальная координата",
+      "unit": "м",
+      "color": "#60a5fa",
+      "hint": "Положение тела в начальный момент времени t = 0.",
+      "latex": "x_0"
+    },
+    "s": {
+      "name": "Путь",
+      "unit": "м",
+      "color": "#22d3ee",
+      "hint": "Длина траектории при движении без разворота совпадает с перемещением Δx.",
+      "latex": "s"
+    },
+    "v": {
+      "name": "Скорость",
+      "unit": "м/с",
+      "color": "#34d399",
+      "hint": "Быстрота изменения координаты: v = Δx / Δt.",
+      "latex": "v"
+    },
+    "v0": {
+      "name": "Начальная скорость",
+      "unit": "м/с",
+      "color": "#4ade80",
+      "hint": "Скорость тела в момент начала отсчёта времени t = 0.",
+      "latex": "v_0"
+    },
+    "a": {
+      "name": "Ускорение",
+      "unit": "м/с²",
+      "color": "#fb923c",
+      "hint": "Быстрота изменения скорости: на сколько м/с меняется скорость за каждую секунду.",
+      "latex": "a"
+    },
+    "t": {
+      "name": "Время",
+      "unit": "с",
+      "color": "#c084fc",
+      "hint": "Промежуток времени от начала движения.",
+      "latex": "t"
+    }
+  },
+  "cards": [
+    {
+      "id": "mech01-concept-1",
+      "type": "concept",
+      "title": "Скорость и ускорение",
+      "body": "Скорость показывает, на сколько метров меняется координата за одну секунду. Ускорение показывает, на сколько м/с меняется сама скорость за каждую секунду.\n\nЕсли ускорение постоянно (a = const), скорость растёт или убывает линейно — график v(t) представляет собой прямую линию.",
+      "formula": "\\htmlClass{sym-v}{v}(t) = \\htmlClass{sym-v0}{v_0} + \\htmlClass{sym-a}{a}\\htmlClass{sym-t}{t}",
+      "formulaCaption": "Зависимость проекции скорости от времени при постоянном ускорении",
+      "callout": "Знак a определяется не словом «торможение», а направлением оси: тело тормозит, когда знаки v и a противоположны."
+    },
+    {
+      "id": "mech01-concept-2",
+      "type": "concept",
+      "title": "Уравнение координаты x(t)",
+      "body": "Перемещение при движении вдоль оси равно площади под графиком v(t). Для линейного графика скорости эта фигура — трапеция с основаниями v₀ и v₀ + at и высотой t.\n\nПрибавляя начальную координату x₀, получаем главный закон равноускоренного движения:",
+      "formula": "\\htmlClass{sym-x}{x}(t) = \\htmlClass{sym-x0}{x_0} + \\htmlClass{sym-v0}{v_0}\\htmlClass{sym-t}{t} + \\frac{\\htmlClass{sym-a}{a}\\htmlClass{sym-t}{t}^2}{2}",
+      "formulaCaption": "Координата тела как функция времени при равноускоренном движении",
+      "callout": "График x(t) при a ≠ 0 — парабола. При a > 0 ветви направлены вверх, при a < 0 — вниз."
+    },
+    {
+      "id": "mech01-quiz-1",
+      "type": "intuition_quiz",
+      "title": "Знак ускорения при торможении",
+      "question": "Автомобиль едет вдоль положительного направления оси x со скоростью v₀ = 20 м/с и за 4 с тормозит до v = 8 м/с. Какова проекция его ускорения a?",
+      "formula": "\\htmlClass{sym-a}{a} = \\frac{\\htmlClass{sym-v}{v} - \\htmlClass{sym-v0}{v_0}}{\\htmlClass{sym-t}{t}}",
+      "options": [
+        {
+          "id": "neg-3",
+          "label": "−3 м/с² (отрицательное)",
+          "feedback": "Верно! a = (8 − 20) / 4 = −3 м/с². Скорость положительна и убывает, поэтому вектор ускорения направлен против оси x."
+        },
+        {
+          "id": "pos-3",
+          "label": "+3 м/с² (положительное)",
+          "feedback": "При a = +3 м/с² автомобиль разогнался бы до 32 м/с. Нужно вычитать начальную скорость из конечной: v − v₀."
+        },
+        {
+          "id": "zero",
+          "label": "0 м/с²",
+          "feedback": "Нулевое ускорение означает равномерное движение без изменения скорости."
+        }
+      ],
+      "correctOptionId": "neg-3"
+    },
+    {
+      "id": "mech01-sim-1",
+      "type": "interactive_sim",
+      "title": "Движение по оси и график v(t)",
+      "description": "Подбери ускорение a и нажми «Запустить». Следи одновременно за тележкой, векторами v и a и закрашенной площадью под графиком v(t). Кнопка v(t)/x(t) переключает график.",
+      "sceneId": "kinematics_1d",
+      "mode": "explore",
+      "visualOptions": {
+        "graph": "v"
+      },
+      "initialParams": {
+        "x0": 0
+      },
+      "controls": [
+        {
+          "id": "v0",
+          "label": "Начальная скорость v₀",
+          "unit": "м/с",
+          "min": 0,
+          "max": 6,
+          "step": 1,
+          "default": 2,
+          "locked": true,
+          "symbolKey": "v0"
+        },
+        {
+          "id": "a",
+          "label": "Ускорение a",
+          "unit": "м/с²",
+          "min": -3,
+          "max": 5,
+          "step": 0.5,
+          "default": 0.5,
+          "symbolKey": "a"
+        },
+        {
+          "id": "t_max",
+          "label": "Время движения t",
+          "unit": "с",
+          "min": 2,
+          "max": 6,
+          "step": 1,
+          "default": 4,
+          "locked": true,
+          "symbolKey": "t"
+        }
+      ],
+      "liveOutputs": [
+        {
+          "id": "v_end",
+          "label": "Скорость v(t)",
+          "unit": "м/с",
+          "expr": "v0 + a * t_max",
+          "precision": 1,
+          "symbolKey": "v"
+        },
+        {
+          "id": "x_end",
+          "label": "Координата x(t)",
+          "unit": "м",
+          "expr": "v0 * t_max + 0.5 * a * t_max * t_max",
+          "precision": 1,
+          "symbolKey": "x"
+        },
+        {
+          "id": "dv",
+          "label": "Изменение Δv",
+          "unit": "м/с",
+          "expr": "a * t_max",
+          "precision": 1
+        }
+      ],
+      "goal": {
+        "prompt": "Подбери ускорение a так, чтобы к моменту t = 4 с скорость стала ровно 10 м/с, и запусти движение.",
+        "expr": "abs(v_end - 10) < 0.05",
+        "requireLaunch": true,
+        "successMessage": "Отлично! При a = 2 м/с² скорость выросла с 2 до 10 м/с, а координата достигла 24 м."
+      }
+    },
+    {
+      "id": "mech01-builder-1",
+      "type": "formula_builder",
+      "title": "Собери формулы кинематики",
+      "prompt": "Собери формулу скорости v(t) при равноускоренном движении.",
+      "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
+      "tokens": [
+        { "id": "v0", "latex": "\\htmlClass{sym-v0}{v_0}", "symbolKey": "v0" },
+        { "id": "plus", "latex": "+" },
+        { "id": "a", "latex": "\\htmlClass{sym-a}{a}", "symbolKey": "a" },
+        { "id": "mul", "latex": "\\cdot" },
+        { "id": "t", "latex": "\\htmlClass{sym-t}{t}", "symbolKey": "t" },
+        { "id": "div", "latex": "\\div" }
+      ],
+      "validTokenSequences": [
+        ["v0", "plus", "a", "mul", "t"],
+        ["v0", "plus", "t", "mul", "a"]
+      ],
+      "hint": "К начальной скорости v₀ прибавь изменение скорости a·t.",
+      "successMessage": "Верно! v = v₀ + a · t.",
+      "variants": [
+        {
+          "id": "build-v",
+          "prompt": "Собери формулу скорости v(t) при равноускоренном движении.",
+          "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
+          "tokens": [
+            { "id": "v0", "latex": "\\htmlClass{sym-v0}{v_0}", "symbolKey": "v0" },
+            { "id": "plus", "latex": "+" },
+            { "id": "a", "latex": "\\htmlClass{sym-a}{a}", "symbolKey": "a" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "t", "latex": "\\htmlClass{sym-t}{t}", "symbolKey": "t" },
+            { "id": "div", "latex": "\\div" }
+          ],
+          "validTokenSequences": [
+            ["v0", "plus", "a", "mul", "t"],
+            ["v0", "plus", "t", "mul", "a"]
+          ],
+          "hint": "Начальная скорость плюс произведение ускорения на время.",
+          "successMessage": "Верно! v = v₀ + a · t."
+        },
+        {
+          "id": "build-a",
+          "prompt": "Вырази ускорение a через начальную, конечную скорость и время.",
+          "targetLeftLatex": "\\htmlClass{sym-a}{a} =",
+          "tokens": [
+            { "id": "dv", "latex": "(\\htmlClass{sym-v}{v} - \\htmlClass{sym-v0}{v_0})" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "t", "latex": "\\htmlClass{sym-t}{t}", "symbolKey": "t" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [
+            ["dv", "div", "t"]
+          ],
+          "hint": "Ускорение — это изменение скорости (v − v₀), делённое на время.",
+          "successMessage": "Точно! a = (v − v₀) ÷ t."
+        },
+        {
+          "id": "build-s-rest",
+          "prompt": "Собери формулу пути s при старте из покоя (v₀ = 0).",
+          "targetLeftLatex": "\\htmlClass{sym-s}{s} =",
+          "tokens": [
+            { "id": "a", "latex": "\\htmlClass{sym-a}{a}", "symbolKey": "a" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "t2", "latex": "\\htmlClass{sym-t}{t}^2", "symbolKey": "t" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "two", "latex": "2" }
+          ],
+          "validTokenSequences": [
+            ["a", "mul", "t2", "div", "two"],
+            ["t2", "mul", "a", "div", "two"]
+          ],
+          "hint": "При v₀ = 0 остаётся только квадратичное слагаемое at² / 2.",
+          "successMessage": "Отлично! s = a · t² ÷ 2."
+        }
+      ]
+    },
+    {
+      "id": "mech01-task-1",
+      "type": "parametric_task",
+      "title": "Путь при разгоне",
+      "prompt": "Тело движется вдоль оси x с начальной скоростью v₀ = {{v0}} м/с и постоянным ускорением a = {{a}} м/с². Какой путь s оно пройдёт за t = {{t}} с?",
+      "params": [
+        { "name": "v0", "values": [0, 2, 4, 6] },
+        { "name": "a", "values": [1, 2, 3, 4] },
+        { "name": "t", "values": [2, 4, 6] }
+      ],
+      "intermediates": [
+        { "id": "s1", "expr": "v0 * t", "precision": 0 },
+        { "id": "s2", "expr": "0.5 * a * t * t", "precision": 0 }
+      ],
+      "answerExpr": "v0 * t + 0.5 * a * t * t",
+      "tolerance": 0.1,
+      "precision": 0,
+      "unit": "м",
+      "solutionSteps": [
+        {
+          "text": "Используем формулу пути при равноускоренном движении (без смены направления):",
+          "latex": "\\htmlClass{sym-s}{s} = \\htmlClass{sym-v0}{v_0}\\htmlClass{sym-t}{t} + \\frac{\\htmlClass{sym-a}{a}\\htmlClass{sym-t}{t}^2}{2}"
+        },
+        {
+          "text": "Найдём оба слагаемых: v₀·t = {{s1}} м и a·t²/2 = {{s2}} м.",
+          "latex": "\\htmlClass{sym-s}{s} = {{s1}} + {{s2}}"
+        },
+        {
+          "text": "Складываем и получаем полный путь:",
+          "latex": "\\htmlClass{sym-s}{s} = {{answer}}\\text{ м}"
+        }
+      ]
+    }
+  ]
+}

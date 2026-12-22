@@ -1,0 +1,362 @@
+{
+  "id": "mech-exam",
+  "title": "Контрольный срез: Механика",
+  "subtitle": "Проверка по всем темам раздела 1",
+  "topic": "Механика",
+  "durationMinutes": 8,
+  "difficulty": "intermediate",
+  "symbols": {
+    "s": {
+      "name": "Путь",
+      "unit": "м",
+      "color": "#22d3ee",
+      "hint": "Длина траектории при движении без разворота.",
+      "latex": "s"
+    },
+    "v": {
+      "name": "Скорость",
+      "unit": "м/с",
+      "color": "#34d399",
+      "hint": "Быстрота изменения координаты.",
+      "latex": "v"
+    },
+    "v0": {
+      "name": "Начальная скорость",
+      "unit": "м/с",
+      "color": "#4ade80",
+      "hint": "Скорость тела в момент t = 0.",
+      "latex": "v_0"
+    },
+    "a": {
+      "name": "Ускорение",
+      "unit": "м/с²",
+      "color": "#fb923c",
+      "hint": "Быстрота изменения скорости.",
+      "latex": "a"
+    },
+    "t": {
+      "name": "Время",
+      "unit": "с",
+      "color": "#c084fc",
+      "hint": "Длительность процесса.",
+      "latex": "t"
+    },
+    "F": {
+      "name": "Равнодействующая сила",
+      "unit": "Н",
+      "color": "#fbbf24",
+      "hint": "Векторная сумма всех сил на тело.",
+      "latex": "F"
+    },
+    "F1": {
+      "name": "Сила вправо",
+      "unit": "Н",
+      "color": "#38bdf8",
+      "hint": "Горизонтальная сила по оси x.",
+      "latex": "F_1"
+    },
+    "F2": {
+      "name": "Сила влево",
+      "unit": "Н",
+      "color": "#fb7185",
+      "hint": "Встречная горизонтальная сила против оси x.",
+      "latex": "F_2"
+    },
+    "m": {
+      "name": "Масса",
+      "unit": "кг",
+      "color": "#e2e8f0",
+      "hint": "Мера инертности тела.",
+      "latex": "m"
+    },
+    "m1": {
+      "name": "Масса первой тележки",
+      "unit": "кг",
+      "color": "#f59e0b",
+      "hint": "Масса первого тела до удара.",
+      "latex": "m_1"
+    },
+    "m2": {
+      "name": "Масса второй тележки",
+      "unit": "кг",
+      "color": "#c084fc",
+      "hint": "Масса второго тела до удара.",
+      "latex": "m_2"
+    },
+    "v1": {
+      "name": "Скорость первой тележки",
+      "unit": "м/с",
+      "color": "#22d3ee",
+      "hint": "Проекция скорости первой тележки до удара.",
+      "latex": "v_1"
+    },
+    "v2": {
+      "name": "Скорость второй тележки",
+      "unit": "м/с",
+      "color": "#fb7185",
+      "hint": "Проекция скорости второй тележки до удара.",
+      "latex": "v_2"
+    },
+    "u": {
+      "name": "Скорость после сцепки",
+      "unit": "м/с",
+      "color": "#4ade80",
+      "hint": "Общая скорость после абсолютно неупругого удара.",
+      "latex": "u"
+    },
+    "g": {
+      "name": "Ускорение свободного падения",
+      "unit": "м/с²",
+      "color": "#60a5fa",
+      "hint": "В задачах среза принимаем g = 10 м/с².",
+      "latex": "g"
+    },
+    "h": {
+      "name": "Высота",
+      "unit": "м",
+      "color": "#c084fc",
+      "hint": "Высота старта над нулевым уровнем.",
+      "latex": "h"
+    },
+    "Ek": {
+      "name": "Кинетическая энергия",
+      "unit": "Дж",
+      "color": "#34d399",
+      "hint": "Энергия движения: mv²/2.",
+      "latex": "E_k"
+    }
+  },
+  "cards": [
+    {
+      "id": "mech-exam-intro",
+      "type": "concept",
+      "title": "Правила контрольного среза",
+      "body": "Впереди 7 коротких заданий по всем темам Раздела 1 (Механика): от кинематики и законов Ньютона до импульса и сохранения энергии.\n\n• 2 качественных вопроса на физическую интуицию.\n• 1 сборка ключевой формулы.\n• 4 расчётные задачи с автопроверкой (в дробях можно вводить запятую или точку).\n\nВ расчётах принимай g = 10 м/с². Успехов!",
+      "callout": "Подсказки и пошаговые разборы откроются после двух неудачных попыток."
+    },
+    {
+      "id": "mech-exam-quiz-1",
+      "type": "intuition_quiz",
+      "title": "Третий закон Ньютона",
+      "question": "Легковой автомобиль сталкивается с тяжёлым грузовиком. Как соотносятся модули сил, с которыми они действуют друг на друга в момент удара?",
+      "options": [
+        {
+          "id": "equal",
+          "label": "Модули сил строго равны",
+          "feedback": "Верно! По третьему закону Ньютона силы взаимодействия всегда равны по модулю. Ускорение легковушки больше лишь потому, что меньше её масса."
+        },
+        {
+          "id": "truck-bigger",
+          "label": "Грузовик действует сильнее, так как он тяжелее",
+          "feedback": "Масса влияет на получаемое ускорение, но не на величину самой силы взаимодействия — пары сил всегда равны."
+        },
+        {
+          "id": "depends-speed",
+          "label": "Сильнее действует тот, кто ехал быстрее",
+          "feedback": "Скорость и масса не нарушают третий закон Ньютона: F₁₂ = −F₂₁ всегда."
+        }
+      ],
+      "correctOptionId": "equal"
+    },
+    {
+      "id": "mech-exam-quiz-2",
+      "type": "intuition_quiz",
+      "title": "Невесомость и энергия",
+      "question": "Камень бросили вертикально вверх (сопротивлением воздуха пренебрегаем). В какой момент полёта камень находится в состоянии невесомости?",
+      "options": [
+        {
+          "id": "whole-flight",
+          "label": "На протяжении всего полёта (и вверх, и вниз)",
+          "feedback": "Верно! После отрыва от руки на камень действует только сила тяжести, он движется с ускорением g вниз — его вес равен нулю всё время полёта."
+        },
+        {
+          "id": "only-top",
+          "label": "Только в самой верхней точке траектории",
+          "feedback": "В верхней точке скорость равна нулю, но ускорение всё равно равно g вниз, как и в любой другой момент полёта."
+        },
+        {
+          "id": "only-down",
+          "label": "Только при падении вниз",
+          "feedback": "Опора отсутствует и ускорение равно g вниз уже с самого момента броска вверх."
+        }
+      ],
+      "correctOptionId": "whole-flight"
+    },
+    {
+      "id": "mech-exam-builder-1",
+      "type": "formula_builder",
+      "title": "Ключевые формулы механики",
+      "prompt": "Собери второй закон Ньютона для равнодействующей силы.",
+      "targetLeftLatex": "\\htmlClass{sym-F}{F} =",
+      "tokens": [
+        { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
+        { "id": "mul", "latex": "\\cdot" },
+        { "id": "a", "latex": "\\htmlClass{sym-a}{a}", "symbolKey": "a" },
+        { "id": "div", "latex": "\\div" }
+      ],
+      "validTokenSequences": [
+        ["m", "mul", "a"],
+        ["a", "mul", "m"]
+      ],
+      "hint": "Равнодействующая равна произведению массы на ускорение.",
+      "successMessage": "Верно! F = m · a.",
+      "variants": [
+        {
+          "id": "exam-f",
+          "prompt": "Собери второй закон Ньютона для равнодействующей силы.",
+          "targetLeftLatex": "\\htmlClass{sym-F}{F} =",
+          "tokens": [
+            { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "a", "latex": "\\htmlClass{sym-a}{a}", "symbolKey": "a" },
+            { "id": "div", "latex": "\\div" }
+          ],
+          "validTokenSequences": [
+            ["m", "mul", "a"],
+            ["a", "mul", "m"]
+          ],
+          "hint": "Произведение массы тела на его ускорение.",
+          "successMessage": "Верно! F = m · a."
+        },
+        {
+          "id": "exam-ek",
+          "prompt": "Собери формулу кинетической энергии тела Ek.",
+          "targetLeftLatex": "\\htmlClass{sym-Ek}{E_k} =",
+          "tokens": [
+            { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "v2", "latex": "\\htmlClass{sym-v}{v}^2", "symbolKey": "v" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "two", "latex": "2" }
+          ],
+          "validTokenSequences": [
+            ["m", "mul", "v2", "div", "two"],
+            ["v2", "mul", "m", "div", "two"]
+          ],
+          "hint": "Половина произведения массы на квадрат скорости.",
+          "successMessage": "Точно! Ek = m·v² ÷ 2."
+        },
+        {
+          "id": "exam-v",
+          "prompt": "Собери формулу скорости v(t) при равноускоренном движении.",
+          "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
+          "tokens": [
+            { "id": "v0", "latex": "\\htmlClass{sym-v0}{v_0}", "symbolKey": "v0" },
+            { "id": "plus", "latex": "+" },
+            { "id": "a", "latex": "\\htmlClass{sym-a}{a}", "symbolKey": "a" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "t", "latex": "\\htmlClass{sym-t}{t}", "symbolKey": "t" }
+          ],
+          "validTokenSequences": [
+            ["v0", "plus", "a", "mul", "t"],
+            ["v0", "plus", "t", "mul", "a"]
+          ],
+          "hint": "Начальная скорость плюс приращение a·t.",
+          "successMessage": "Отлично! v = v₀ + a · t."
+        }
+      ]
+    },
+    {
+      "id": "mech-exam-task-1",
+      "type": "parametric_task",
+      "title": "Задача 1. Кинематика",
+      "prompt": "Поезд трогается с начальной скоростью v₀ = {{v0}} м/с и разгоняется с постоянным ускорением a = {{a}} м/с². Какой путь s он пройдёт за t = {{t}} с?",
+      "params": [
+        { "name": "v0", "values": [2, 4, 6] },
+        { "name": "a", "values": [1, 2, 3] },
+        { "name": "t", "values": [4, 6] }
+      ],
+      "intermediates": [
+        { "id": "s1", "expr": "v0 * t", "precision": 0 },
+        { "id": "s2", "expr": "0.5 * a * t * t", "precision": 0 }
+      ],
+      "answerExpr": "v0 * t + 0.5 * a * t * t",
+      "tolerance": 0.1,
+      "precision": 0,
+      "unit": "м",
+      "solutionSteps": [
+        {
+          "text": "Путь при равноускоренном движении без разворота:",
+          "latex": "\\htmlClass{sym-s}{s} = \\htmlClass{sym-v0}{v_0}\\htmlClass{sym-t}{t} + \\frac{\\htmlClass{sym-a}{a}\\htmlClass{sym-t}{t}^2}{2} = {{s1}} + {{s2}} = {{answer}}\\text{ м}"
+        }
+      ]
+    },
+    {
+      "id": "mech-exam-task-2",
+      "type": "parametric_task",
+      "title": "Задача 2. Второй закон Ньютона",
+      "prompt": "На тело массой m = {{m}} кг на гладкой поверхности действуют силы F₁ = {{F1}} Н вправо и F₂ = {{F2}} Н влево. Найди ускорение a тела.",
+      "params": [
+        { "name": "F1", "values": [16, 20, 24, 28] },
+        { "name": "F2", "values": [4, 8] },
+        { "name": "m", "values": [2, 4] }
+      ],
+      "intermediates": [
+        { "id": "Fres", "expr": "F1 - F2", "precision": 0 }
+      ],
+      "answerExpr": "(F1 - F2) / m",
+      "tolerance": 0.1,
+      "precision": 0,
+      "unit": "м/с²",
+      "solutionSteps": [
+        {
+          "text": "Найдём равнодействующую и разделим на массу:",
+          "latex": "\\htmlClass{sym-a}{a} = \\frac{\\htmlClass{sym-F1}{F_1} - \\htmlClass{sym-F2}{F_2}}{\\htmlClass{sym-m}{m}} = \\frac{{{Fres}}}{{{m}}} = {{answer}}\\text{ м/с}^2"
+        }
+      ]
+    },
+    {
+      "id": "mech-exam-task-3",
+      "type": "parametric_task",
+      "title": "Задача 3. Неупругий удар",
+      "prompt": "Тележка массой m₁ = {{m1}} кг со скоростью v₁ = {{v1}} м/с сцепляется с покоящейся тележкой массой m₂ = {{m2}} кг (v₂ = 0). Найди общую скорость u после удара.",
+      "params": [
+        { "name": "m1", "values": [2, 4, 6] },
+        { "name": "m2", "values": [2, 4, 6] },
+        { "name": "v1", "values": [4, 6, 8] }
+      ],
+      "constants": {
+        "v2": 0
+      },
+      "intermediates": [
+        { "id": "pSum", "expr": "m1 * v1 + m2 * v2", "precision": 0 },
+        { "id": "mSum", "expr": "m1 + m2", "precision": 0 }
+      ],
+      "answerExpr": "(m1 * v1 + m2 * v2) / (m1 + m2)",
+      "tolerance": 0.1,
+      "precision": 2,
+      "unit": "м/с",
+      "solutionSteps": [
+        {
+          "text": "По закону сохранения импульса:",
+          "latex": "\\htmlClass{sym-u}{u} = \\frac{\\htmlClass{sym-m1}{m_1}\\htmlClass{sym-v1}{v_1}}{\\htmlClass{sym-m1}{m_1} + \\htmlClass{sym-m2}{m_2}} = \\frac{{{pSum}}}{{{mSum}}} \\approx {{answer}}\\text{ м/с}"
+        }
+      ]
+    },
+    {
+      "id": "mech-exam-task-4",
+      "type": "parametric_task",
+      "title": "Задача 4. Сохранение энергии",
+      "prompt": "Тележка скатывается без трения с горки высотой h = {{h}} м (начальная скорость равна 0, g = {{g}} м/с²). Найди её скорость v у основания.",
+      "params": [
+        { "name": "h", "values": [5, 7.2, 12.8, 20] }
+      ],
+      "constants": {
+        "g": 10
+      },
+      "intermediates": [
+        { "id": "twoGH", "expr": "2 * g * h", "precision": 0 }
+      ],
+      "answerExpr": "sqrt(2 * g * h)",
+      "tolerance": 0.1,
+      "precision": 0,
+      "unit": "м/с",
+      "solutionSteps": [
+        {
+          "text": "Приравняем потенциальную и кинетическую энергии (mgh = mv²/2):",
+          "latex": "\\htmlClass{sym-v}{v} = \\sqrt{2\\htmlClass{sym-g}{g}\\htmlClass{sym-h}{h}} = \\sqrt{{{twoGH}}} = {{answer}}\\text{ м/с}"
+        }
+      ]
+    }
+  ]
+}

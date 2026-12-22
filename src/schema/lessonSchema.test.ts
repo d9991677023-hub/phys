@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import dynamicsInclinedJson from '../../public/lessons/dynamics-inclined-01.json';
-import indexJson from '../../public/lessons/index.json';
 import kinematicsFreeFallJson from '../../public/lessons/kinematics-free-fall-01.json';
 import momentumJson from '../../public/lessons/momentum-conservation-01.json';
 import newtonsJson from '../../public/lessons/newtons-second-law.json';
@@ -9,34 +8,23 @@ import uniformMotionJson from '../../public/lessons/uniform-motion.json';
 import {
   FormulaBuilderCardSchema,
   IntuitionQuizCardSchema,
-  LessonIndexSchema,
   LessonSchema,
 } from './lessonSchema';
 
 describe('lessonSchema', () => {
-  it('validates public/lessons/index.json', () => {
-    const parsed = LessonIndexSchema.safeParse(indexJson);
-    expect(parsed.success).toBe(true);
-    if (parsed.success) {
-      expect(parsed.data.lessons.length).toBeGreaterThanOrEqual(2);
-    }
-  });
+  it('validates all existing lesson JSON files', () => {
+    const lessons = [
+      newtonsJson,
+      uniformMotionJson,
+      projectileJson,
+      kinematicsFreeFallJson,
+      dynamicsInclinedJson,
+      momentumJson,
+    ];
 
-  it('validates all lesson JSON files and matches index card counts', () => {
-    const indexParsed = LessonIndexSchema.parse(indexJson);
-    const lessonsById = new Map([
-      ['newtons-second-law', LessonSchema.parse(newtonsJson)],
-      ['uniform-motion', LessonSchema.parse(uniformMotionJson)],
-      ['projectile-motion', LessonSchema.parse(projectileJson)],
-      ['kinematics-free-fall-01', LessonSchema.parse(kinematicsFreeFallJson)],
-      ['dynamics-inclined-01', LessonSchema.parse(dynamicsInclinedJson)],
-      ['momentum-conservation-01', LessonSchema.parse(momentumJson)],
-    ]);
-
-    for (const item of indexParsed.lessons) {
-      const lesson = lessonsById.get(item.id);
-      expect(lesson).toBeDefined();
-      expect(lesson?.cards.length).toBe(item.cardCount);
+    for (const raw of lessons) {
+      const parsed = LessonSchema.safeParse(raw);
+      expect(parsed.success, `${raw.id} should match LessonSchema`).toBe(true);
     }
   });
 

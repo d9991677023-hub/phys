@@ -1,0 +1,304 @@
+{
+  "id": "mech-04",
+  "title": "Импульс и виды ударов",
+  "subtitle": "Закон сохранения импульса, упругий и неупругий удар",
+  "topic": "Механика",
+  "durationMinutes": 4,
+  "difficulty": "basic",
+  "symbols": {
+    "p": {
+      "name": "Импульс тела",
+      "unit": "кг·м/с",
+      "color": "#38bdf8",
+      "hint": "Произведение массы на скорость: p = m·v. Векторная величина, сонаправленная со скоростью.",
+      "latex": "p"
+    },
+    "m": {
+      "name": "Масса тела",
+      "unit": "кг",
+      "color": "#e2e8f0",
+      "hint": "Мера инертности тела в килограммах.",
+      "latex": "m"
+    },
+    "v": {
+      "name": "Скорость",
+      "unit": "м/с",
+      "color": "#22d3ee",
+      "hint": "Проекция скорости на выбранную ось (с учётом знака направления).",
+      "latex": "v"
+    },
+    "m1": {
+      "name": "Масса первой тележки",
+      "unit": "кг",
+      "color": "#f59e0b",
+      "hint": "Масса первого тела до столкновения.",
+      "latex": "m_1"
+    },
+    "m2": {
+      "name": "Масса второй тележки",
+      "unit": "кг",
+      "color": "#c084fc",
+      "hint": "Масса второго тела до столкновения.",
+      "latex": "m_2"
+    },
+    "v1": {
+      "name": "Скорость первой тележки",
+      "unit": "м/с",
+      "color": "#22d3ee",
+      "hint": "Проекция скорости первой тележки вдоль оси x перед ударом.",
+      "latex": "v_1"
+    },
+    "v2": {
+      "name": "Скорость второй тележки",
+      "unit": "м/с",
+      "color": "#fb7185",
+      "hint": "Проекция скорости второй тележки (отрицательна, если она едет навстречу).",
+      "latex": "v_2"
+    },
+    "u": {
+      "name": "Общая скорость после сцепки",
+      "unit": "м/с",
+      "color": "#4ade80",
+      "hint": "Скорость слипшихся тел после абсолютно неупругого удара.",
+      "latex": "u"
+    },
+    "Ek": {
+      "name": "Кинетическая энергия",
+      "unit": "Дж",
+      "color": "#fbbf24",
+      "hint": "Энергия движения системы. При упругом ударе сохраняется, при неупругом — частично переходит в тепло.",
+      "latex": "E_k"
+    }
+  },
+  "cards": [
+    {
+      "id": "mech04-concept-1",
+      "type": "concept",
+      "title": "Импульс и его сохранение",
+      "body": "Импульс тела равен произведению массы на скорость. В замкнутой системе (где сумма внешних сил равна нулю) полный векторный импульс всех тел до взаимодействия точно равен импульсу после него.\n\nПри выборе оси x обязательно учитывай знаки скоростей: встречное движение имеет противоположный знак.",
+      "formula": "\\htmlClass{sym-p}{p} = \\htmlClass{sym-m}{m}\\htmlClass{sym-v}{v}",
+      "formulaCaption": "Импульс тела в проекции на ось (единица СИ — кг·м/с = Н·с)",
+      "callout": "Закон сохранения импульса выполняется при любых внутренних силах — даже при взрыве или сцепке вагонов."
+    },
+    {
+      "id": "mech04-concept-2",
+      "type": "concept",
+      "title": "Упругий и неупругий удары",
+      "body": "Различают два предельных вида столкновений:\n• Абсолютно неупругий удар: тела слипаются и движутся вместе с общей скоростью u. Импульс сохраняется, но часть кинетической энергии Ek теряется (уходит в тепло и деформацию).\n• Абсолютно упругий удар: тела разлетаются без потерь — сохраняются и импульс, и суммарная кинетическая энергия.",
+      "formula": "\\htmlClass{sym-u}{u} = \\frac{\\htmlClass{sym-m1}{m_1}\\htmlClass{sym-v1}{v_1} + \\htmlClass{sym-m2}{m_2}\\htmlClass{sym-v2}{v_2}}{\\htmlClass{sym-m1}{m_1} + \\htmlClass{sym-m2}{m_2}}",
+      "formulaCaption": "Общая скорость двух тел после абсолютно неупругого удара",
+      "callout": "Если до неупругого удара m₁v₁ = −m₂v₂, то после сцепки оба тела полностью остановятся (u = 0)."
+    },
+    {
+      "id": "mech04-quiz-1",
+      "type": "intuition_quiz",
+      "title": "Что сохраняется при неупругом ударе?",
+      "question": "Две тележки сталкиваются на гладком рельсе и сцепляются. Как меняются суммарный импульс p и суммарная кинетическая энергия Ek системы?",
+      "formula": "\\htmlClass{sym-m1}{m_1}\\htmlClass{sym-v1}{v_1} + \\htmlClass{sym-m2}{m_2}\\htmlClass{sym-v2}{v_2} = (\\htmlClass{sym-m1}{m_1} + \\htmlClass{sym-m2}{m_2})\\htmlClass{sym-u}{u}",
+      "options": [
+        {
+          "id": "p-same-ek-less",
+          "label": "Импульс сохраняется, кинетическая энергия уменьшается",
+          "feedback": "Верно! Внешних горизонтальных сил нет, поэтому p = const. Часть Ek переходит в тепло, звук и энергию деформации сцепки."
+        },
+        {
+          "id": "both-same",
+          "label": "Сохраняются и импульс, и кинетическая энергия",
+          "feedback": "Обе величины сохраняются только при абсолютно упругом ударе без деформаций и нагрева."
+        },
+        {
+          "id": "both-less",
+          "label": "Обе величины уменьшаются",
+          "feedback": "Энергия движения действительно падает, но суммарный импульс замкнутой системы не может измениться."
+        }
+      ],
+      "correctOptionId": "p-same-ek-less"
+    },
+    {
+      "id": "mech04-sim-1",
+      "type": "interactive_sim",
+      "title": "Столкновение тележек: неупругий и упругий удар",
+      "description": "Сравни оба режима кнопкой «Неупругий / Упругий» и следи за строками p и Ek над треком. Для задания оставь неупругий режим и добейся полной остановки после удара.",
+      "sceneId": "collision_1d",
+      "mode": "explore",
+      "visualOptions": {
+        "collisionType": "inelastic"
+      },
+      "controls": [
+        {
+          "id": "m1",
+          "label": "Масса первой тележки m₁",
+          "unit": "кг",
+          "min": 2,
+          "max": 6,
+          "step": 1,
+          "default": 2,
+          "locked": true,
+          "symbolKey": "m1"
+        },
+        {
+          "id": "v1",
+          "label": "Скорость первой тележки v₁",
+          "unit": "м/с",
+          "min": 2,
+          "max": 8,
+          "step": 1,
+          "default": 6,
+          "locked": true,
+          "symbolKey": "v1"
+        },
+        {
+          "id": "m2",
+          "label": "Масса второй тележки m₂",
+          "unit": "кг",
+          "min": 2,
+          "max": 6,
+          "step": 1,
+          "default": 4,
+          "symbolKey": "m2"
+        },
+        {
+          "id": "v2",
+          "label": "Скорость второй тележки v₂",
+          "unit": "м/с",
+          "min": -6,
+          "max": 0,
+          "step": 1,
+          "default": -1,
+          "symbolKey": "v2"
+        }
+      ],
+      "liveOutputs": [
+        {
+          "id": "p_total",
+          "label": "Импульс p",
+          "unit": "кг·м/с",
+          "expr": "m1 * v1 + m2 * v2",
+          "precision": 1,
+          "symbolKey": "p"
+        },
+        {
+          "id": "u",
+          "label": "Скорость u",
+          "unit": "м/с",
+          "expr": "(m1 * v1 + m2 * v2) / (m1 + m2)",
+          "precision": 2,
+          "symbolKey": "u"
+        },
+        {
+          "id": "ek_before",
+          "label": "Ek до удара",
+          "unit": "Дж",
+          "expr": "0.5 * m1 * v1 * v1 + 0.5 * m2 * v2 * v2",
+          "precision": 1,
+          "symbolKey": "Ek"
+        }
+      ],
+      "goal": {
+        "prompt": "Подбери массу m₂ и/или встречную скорость v₂ так, чтобы при неупругом ударе тележки полностью остановились (u = 0).",
+        "expr": "abs(u) < 0.05",
+        "successMessage": "Точно! Импульсы полностью скомпенсировали друг друга (p = 0), поэтому после сцепки вся кинетическая энергия ушла в тепло."
+      }
+    },
+    {
+      "id": "mech04-builder-1",
+      "type": "formula_builder",
+      "title": "Собери формулы импульса и удара",
+      "prompt": "Собери формулу импульса тела p.",
+      "targetLeftLatex": "\\htmlClass{sym-p}{p} =",
+      "tokens": [
+        { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
+        { "id": "mul", "latex": "\\cdot" },
+        { "id": "v", "latex": "\\htmlClass{sym-v}{v}", "symbolKey": "v" },
+        { "id": "div", "latex": "\\div" }
+      ],
+      "validTokenSequences": [
+        ["m", "mul", "v"],
+        ["v", "mul", "m"]
+      ],
+      "hint": "Импульс — это произведение массы тела на его скорость.",
+      "successMessage": "Верно! p = m · v.",
+      "variants": [
+        {
+          "id": "build-p",
+          "prompt": "Собери формулу импульса тела p.",
+          "targetLeftLatex": "\\htmlClass{sym-p}{p} =",
+          "tokens": [
+            { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "v", "latex": "\\htmlClass{sym-v}{v}", "symbolKey": "v" },
+            { "id": "div", "latex": "\\div" }
+          ],
+          "validTokenSequences": [
+            ["m", "mul", "v"],
+            ["v", "mul", "m"]
+          ],
+          "hint": "Умножь массу m на скорость v.",
+          "successMessage": "Верно! p = m · v."
+        },
+        {
+          "id": "build-u",
+          "prompt": "Собери общую скорость u после абсолютно неупругого удара двух тел.",
+          "targetLeftLatex": "\\htmlClass{sym-u}{u} =",
+          "tokens": [
+            { "id": "p_sum", "latex": "(\\htmlClass{sym-m1}{m_1}\\htmlClass{sym-v1}{v_1} + \\htmlClass{sym-m2}{m_2}\\htmlClass{sym-v2}{v_2})" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "m_sum", "latex": "(\\htmlClass{sym-m1}{m_1} + \\htmlClass{sym-m2}{m_2})" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [
+            ["p_sum", "div", "m_sum"]
+          ],
+          "hint": "Раздели суммарный импульс до удара на суммарную массу тел.",
+          "successMessage": "Точно! u = (m₁v₁ + m₂v₂) ÷ (m₁ + m₂)."
+        },
+        {
+          "id": "build-v",
+          "prompt": "Вырази скорость тела v через импульс p и массу m.",
+          "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
+          "tokens": [
+            { "id": "p", "latex": "\\htmlClass{sym-p}{p}", "symbolKey": "p" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [
+            ["p", "div", "m"]
+          ],
+          "hint": "Из p = m · v вырази скорость делением на массу.",
+          "successMessage": "Отлично! v = p ÷ m."
+        }
+      ]
+    },
+    {
+      "id": "mech04-task-1",
+      "type": "parametric_task",
+      "title": "Общая скорость после сцепки",
+      "prompt": "Тележка массой m₁ = {{m1}} кг движется вправо со скоростью v₁ = {{v1}} м/с и неупруго сцепляется со второй тележкой массой m₂ = {{m2}} кг, скорость которой в проекции на ось x равна v₂ = {{v2}} м/с. Найди общую скорость u после удара.",
+      "params": [
+        { "name": "m1", "values": [2, 3, 4] },
+        { "name": "m2", "values": [2, 4, 6] },
+        { "name": "v1", "values": [4, 6, 8] },
+        { "name": "v2", "values": [-2, 0] }
+      ],
+      "intermediates": [
+        { "id": "pSum", "expr": "m1 * v1 + m2 * v2", "precision": 1 },
+        { "id": "mSum", "expr": "m1 + m2", "precision": 0 }
+      ],
+      "answerExpr": "(m1 * v1 + m2 * v2) / (m1 + m2)",
+      "tolerance": 0.12,
+      "precision": 2,
+      "unit": "м/с",
+      "solutionSteps": [
+        {
+          "text": "Найдём суммарный импульс системы до удара (с учётом знака v₂):",
+          "latex": "\\htmlClass{sym-p}{p} = \\htmlClass{sym-m1}{m_1}\\htmlClass{sym-v1}{v_1} + \\htmlClass{sym-m2}{m_2}\\htmlClass{sym-v2}{v_2} = {{pSum}}\\text{ кг}\\cdot\\text{м/с}"
+        },
+        {
+          "text": "Разделим импульс на общую массу сцепки m₁ + m₂ = {{mSum}} кг:",
+          "latex": "\\htmlClass{sym-u}{u} = \\frac{{{pSum}}}{{{mSum}}} \\approx {{answer}}\\text{ м/с}"
+        }
+      ]
+    }
+  ]
+}

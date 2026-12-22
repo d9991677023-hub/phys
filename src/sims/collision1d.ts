@@ -1,18 +1,27 @@
 import type { SymbolDef } from '../schema/lessonSchema';
 import { clampSimDt } from './SimCanvas';
 
+export type CollisionType = 'inelastic' | 'elastic';
+
 export interface Collision1DParams {
   m1: number;
   v1: number;
   m2: number;
   v2: number;
   trackLength?: number;
+  collisionType?: CollisionType;
 }
 
 export interface Collision1DMetrics {
   pBefore: number;
-  u: number;
   pAfter: number;
+  u: number;
+  v1After: number;
+  v2After: number;
+  ekBefore: number;
+  ekAfter: number;
+  ekLoss: number;
+  willCollide: boolean;
 }
 
 export interface Collision1DState {
@@ -30,29 +39,61 @@ export interface DrawCollision1DOptions {
 }
 
 const CART_HALF_WIDTH_M = 0.55;
-const START_X1 = 1.2;
-const START_X2 = 5.4;
+const START_X1 = 1.6;
+const START_X2 = 6.2;
+
+function formatRu(value: number, digits = 1): string {
+  const clean = Math.abs(value) < 0.005 ? 0 : value;
+  return clean.toFixed(digits).replace('.', ',');
+}
 
 function sanitizeParams(params: Collision1DParams): Required<Collision1DParams> {
   const m1 = Number.isFinite(params.m1) && params.m1 > 0 ? params.m1 : 2;
   const m2 = Number.isFinite(params.m2) && params.m2 > 0 ? params.m2 : 4;
-  const v1 = Number.isFinite(params.v1) ? Math.max(0, params.v1) : 6;
+  const v1 = Number.isFinite(params.v1) ? params.v1 : 6;
   const v2 = Number.isFinite(params.v2) ? params.v2 : 0;
   const trackLength =
     Number.isFinite(params.trackLength) && (params.trackLength ?? 0) > 4
       ? params.trackLength!
       : 10;
-  return { m1, v1, m2, v2, trackLength };
+  const collisionType: CollisionType =
+    params.collisionType === 'elastic' ? 'elastic' : 'inelastic';
+  return { m1, v1, m2, v2, trackLength, collisionType };
 }
 
 export function computeCollision1DMetrics(
   params: Collision1DParams,
 ): Collision1DMetrics {
-  const { m1, v1, m2, v2 } = sanitizeParams(params);
+  const { m1, v1, m2, v2, collisionType } = sanitizeParams(params);
+  const totalMass = m1 + m2;
   const pBefore = m1 * v1 + m2 * v2;
-  const u = pBefore / (m1 + m2);
-  const pAfter = (m1 + m2) * u;
-  return { pBefore, u, pAfter };
+  const u = pBefore / totalMass;
+
+  const v1After =
+    collisionType === 'elastic'
+      ? ((m1 - m2) * v1 + 2 * m2 * v2) / totalMass
+      : u;
+  const v2After =
+    collisionType === 'elastic'
+      ? ((m2 - m1) * v2 + 2 * m1 * v1) / totalMass
+      : u;
+
+  const pAfter = m1 * v1After + m2 * v2After;
+  const ekBefore = 0.5 * m1 * v1 * v1 + 0.5 * m2 * v2 * v2;
+  const ekAfter = 0.5 * m1 * v1After * v1After + 0.5 * m2 * v2After * v2After;
+  const ekLoss = Math.max(0, ekBefore - ekAfter);
+
+  return {
+    pBefore,
+    pAfter,
+    u,
+    v1After,
+    v2After,
+    ekBefore,
+    ekAfter,
+    ekLoss,
+    willCollide: v1 > v2 + 1e-6,
+  };
 }
 
 export function createInitialCollision1DState(): Collision1DState {
@@ -80,42 +121,61 @@ export function stepCollision1DState(
   }
 
   const safe = sanitizeParams(params);
-  const { u } = computeCollision1DMetrics(safe);
+  const metrics = computeCollision1DMetrics(safe);
   const nextT = state.t + dt;
+  const minDist = CART_HALF_WIDTH_M * 2;
 
   if (!state.collided) {
     const nextX1 = state.x1 + safe.v1 * dt;
     const nextX2 = state.x2 + safe.v2 * dt;
-    const minDist = CART_HALF_WIDTH_M * 2;
 
-    if (nextX2 - nextX1 <= minDist) {
-      const contactX1 = nextX2 - minDist;
+    if (metrics.willCollide && nextX2 - nextX1 <= minDist) {
+      const mid = (nextX1 + nextX2) / 2;
+      const contactX1 = mid - CART_HALF_WIDTH_M;
+      const contactX2 = mid + CART_HALF_WIDTH_M;
+      const stoppedAfter =
+        safe.collisionType === 'inelastic'
+          ? Math.abs(metrics.u) < 1e-6
+          : Math.abs(metrics.v1After) < 1e-6 && Math.abs(metrics.v2After) < 1e-6;
+
       return {
         t: nextT,
         x1: contactX1,
-        x2: nextX2,
+        x2: contactX2,
         collided: true,
-        phase: Math.abs(u) < 1e-6 ? 'stopped' : 'running',
+        phase: stoppedAfter ? 'stopped' : 'running',
       };
     }
 
+    const outOfBounds =
+      nextX1 - CART_HALF_WIDTH_M <= 0 ||
+      nextX2 + CART_HALF_WIDTH_M >= safe.trackLength ||
+      nextX1 + CART_HALF_WIDTH_M >= safe.trackLength ||
+      nextX2 - CART_HALF_WIDTH_M <= 0;
+
     return {
       t: nextT,
-      x1: nextX1,
-      x2: nextX2,
+      x1: Math.max(CART_HALF_WIDTH_M, Math.min(safe.trackLength - CART_HALF_WIDTH_M, nextX1)),
+      x2: Math.max(CART_HALF_WIDTH_M, Math.min(safe.trackLength - CART_HALF_WIDTH_M, nextX2)),
       collided: false,
-      phase: 'running',
+      phase: outOfBounds ? 'stopped' : 'running',
     };
   }
 
-  const nextX1 = state.x1 + u * dt;
-  const nextX2 = state.x2 + u * dt;
+  const nextX1 = state.x1 + metrics.v1After * dt;
+  const nextX2 = state.x2 + metrics.v2After * dt;
 
-  if (nextX2 + CART_HALF_WIDTH_M >= safe.trackLength || nextX1 <= 0.2) {
+  const hitWall =
+    nextX1 - CART_HALF_WIDTH_M <= 0 ||
+    nextX2 + CART_HALF_WIDTH_M >= safe.trackLength ||
+    nextX1 + CART_HALF_WIDTH_M >= safe.trackLength ||
+    nextX2 - CART_HALF_WIDTH_M <= 0;
+
+  if (hitWall) {
     return {
       t: nextT,
-      x1: Math.max(0.2, Math.min(safe.trackLength - CART_HALF_WIDTH_M * 3, nextX1)),
-      x2: Math.min(safe.trackLength - CART_HALF_WIDTH_M, nextX2),
+      x1: Math.max(CART_HALF_WIDTH_M, Math.min(safe.trackLength - CART_HALF_WIDTH_M * 3, nextX1)),
+      x2: Math.max(CART_HALF_WIDTH_M * 3, Math.min(safe.trackLength - CART_HALF_WIDTH_M, nextX2)),
       collided: true,
       phase: 'stopped',
     };
@@ -185,13 +245,14 @@ export function drawCollision1DScene(
   const colorV2 = symbols.v2?.color ?? '#fb7185';
   const colorU = symbols.u?.color ?? '#4ade80';
   const colorP = symbols.p?.color ?? '#38bdf8';
+  const colorEk = symbols.Ek?.color ?? '#fbbf24';
 
   ctx.clearRect(0, 0, width, height);
   ctx.fillStyle = '#091020';
   ctx.fillRect(0, 0, width, height);
 
   const padX = 20;
-  const trackY = height - 42;
+  const trackY = height - 40;
   const trackPx = Math.max(100, width - padX * 2);
   const toX = (xm: number) => padX + (xm / safe.trackLength) * trackPx;
 
@@ -206,7 +267,7 @@ export function drawCollision1DScene(
   for (let xm = 0; xm <= safe.trackLength; xm += 2) {
     const cx = toX(xm);
     ctx.beginPath();
-    ctx.moveTo(cx, 34);
+    ctx.moveTo(cx, 48);
     ctx.lineTo(cx, trackY + 6);
     ctx.stroke();
     ctx.fillText(`${xm}`, cx, trackY + 10);
@@ -265,50 +326,95 @@ export function drawCollision1DScene(
   const c1 = drawCart(state.x1, safe.m1, colorM1, 'm₁');
   const c2 = drawCart(state.x2, safe.m2, colorM2, 'm₂');
 
+  const velToPx = (v: number) => Math.min(54, Math.max(16, Math.abs(v) * 5));
+
   if (!state.collided) {
-    drawArrow(
-      ctx,
-      c1.cx,
-      c1.top - 10,
-      c1.cx + Math.min(54, Math.max(16, safe.v1 * 5)),
-      c1.top - 10,
-      colorV1,
-      `v₁ = ${safe.v1}`,
-    );
+    if (Math.abs(safe.v1) > 0.05) {
+      drawArrow(
+        ctx,
+        c1.cx,
+        c1.top - 10,
+        c1.cx + Math.sign(safe.v1) * velToPx(safe.v1),
+        c1.top - 10,
+        colorV1,
+        `v₁ = ${formatRu(safe.v1, 1)}`,
+      );
+    }
     if (Math.abs(safe.v2) > 0.05) {
       drawArrow(
         ctx,
         c2.cx,
         c2.top - 10,
-        c2.cx + Math.sign(safe.v2) * Math.min(50, Math.max(16, Math.abs(safe.v2) * 5)),
+        c2.cx + Math.sign(safe.v2) * velToPx(safe.v2),
         c2.top - 10,
         colorV2,
-        `v₂ = ${safe.v2}`,
+        `v₂ = ${formatRu(safe.v2, 1)}`,
+      );
+    }
+  } else if (safe.collisionType === 'inelastic') {
+    const midX = (c1.cx + c2.cx) / 2;
+    if (Math.abs(metrics.u) < 0.05) {
+      ctx.save();
+      ctx.fillStyle = colorU;
+      ctx.font = 'bold 11px system-ui, -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText('Стоп! u = 0', midX, c1.top - 12);
+      ctx.restore();
+    } else {
+      drawArrow(
+        ctx,
+        midX,
+        c1.top - 12,
+        midX + Math.sign(metrics.u) * Math.min(60, Math.max(18, Math.abs(metrics.u) * 6)),
+        c1.top - 12,
+        colorU,
+        `u = ${formatRu(metrics.u, 1)} м/с`,
       );
     }
   } else {
-    const midX = (c1.cx + c2.cx) / 2;
-    drawArrow(
-      ctx,
-      midX,
-      c1.top - 12,
-      midX + Math.sign(metrics.u || 1) * Math.min(60, Math.max(18, Math.abs(metrics.u) * 6)),
-      c1.top - 12,
-      colorU,
-      `u = ${metrics.u.toFixed(1).replace('.', ',')} м/с`,
-    );
+    if (Math.abs(metrics.v1After) > 0.05) {
+      drawArrow(
+        ctx,
+        c1.cx,
+        c1.top - 10,
+        c1.cx + Math.sign(metrics.v1After) * velToPx(metrics.v1After),
+        c1.top - 10,
+        colorV1,
+        `v₁' = ${formatRu(metrics.v1After, 1)}`,
+      );
+    }
+    if (Math.abs(metrics.v2After) > 0.05) {
+      drawArrow(
+        ctx,
+        c2.cx,
+        c2.top - 10,
+        c2.cx + Math.sign(metrics.v2After) * velToPx(metrics.v2After),
+        c2.top - 10,
+        colorV2,
+        `v₂' = ${formatRu(metrics.v2After, 1)}`,
+      );
+    }
   }
 
-  // Momentum conservation bar
+  // Momentum & Kinetic energy bars at top
   ctx.save();
-  ctx.fillStyle = colorP;
-  ctx.font = 'bold 11px system-ui, -apple-system, sans-serif';
+  ctx.font = 'bold 10.5px system-ui, -apple-system, sans-serif';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'top';
+  ctx.fillStyle = colorP;
   ctx.fillText(
-    `p до = ${metrics.pBefore.toFixed(1).replace('.', ',')}  •  p после = ${metrics.pAfter.toFixed(1).replace('.', ',')} кг·м/с`,
-    14,
-    10,
+    `p до = ${formatRu(metrics.pBefore, 1)} • p после = ${formatRu(metrics.pAfter, 1)} кг·м/с`,
+    12,
+    8,
+  );
+  ctx.fillStyle = colorEk;
+  ctx.fillText(
+    safe.collisionType === 'elastic'
+      ? `Ek до = ${formatRu(metrics.ekBefore, 1)} • Ek после = ${formatRu(metrics.ekAfter, 1)} Дж`
+      : `Ek: ${formatRu(metrics.ekBefore, 1)} → ${formatRu(metrics.ekAfter, 1)} Дж (−${formatRu(metrics.ekLoss, 1)})`,
+    12,
+    25,
   );
   ctx.restore();
 }

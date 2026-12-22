@@ -1,0 +1,252 @@
+{
+  "id": "intro-01",
+  "title": "Физические величины, СИ и векторы",
+  "subtitle": "Система СИ, приставки и проекции вектора на оси",
+  "topic": "Механика",
+  "durationMinutes": 3,
+  "difficulty": "basic",
+  "symbols": {
+    "A": {
+      "name": "Модуль вектора",
+      "unit": "усл. ед. / Н",
+      "color": "#38bdf8",
+      "hint": "Длина (числовое значение) вектора. Всегда неотрицательна.",
+      "latex": "A"
+    },
+    "Ax": {
+      "name": "Проекция на ось x",
+      "unit": "усл. ед. / Н",
+      "color": "#34d399",
+      "hint": "Отрезок на оси x от начала вектора до перпендикуляра из его конца: Aₓ = A·cos(α).",
+      "latex": "A_x"
+    },
+    "Ay": {
+      "name": "Проекция на ось y",
+      "unit": "усл. ед. / Н",
+      "color": "#fbbf24",
+      "hint": "Отрезок на оси y от начала вектора до перпендикуляра из его конца: Aᵧ = A·sin(α).",
+      "latex": "A_y"
+    },
+    "alpha": {
+      "name": "Угол к оси x",
+      "unit": "°",
+      "color": "#c084fc",
+      "hint": "Угол между положительным направлением оси x и вектором A.",
+      "latex": "\\alpha"
+    },
+    "v": {
+      "name": "Скорость в СИ",
+      "unit": "м/с",
+      "color": "#22d3ee",
+      "hint": "Основная единица скорости в системе СИ. Чтобы перевести км/ч в м/с, раздели на 3,6.",
+      "latex": "v"
+    },
+    "vkmh": {
+      "name": "Скорость в км/ч",
+      "unit": "км/ч",
+      "color": "#fb7185",
+      "hint": "Внесистемная единица скорости: 1 м/с = 3,6 км/ч.",
+      "latex": "v_{\\text{км/ч}}"
+    }
+  },
+  "cards": [
+    {
+      "id": "intro-concept-1",
+      "type": "concept",
+      "title": "Система СИ, приставки и проекции",
+      "body": "В расчётах используют единицы СИ: метр (м), килограмм (кг), секунда (с). Приставки переводят кратные значения в степени десятки:\n• кило- (к) = 10³ (1 км = 1000 м)\n• санти- (с) = 10⁻² (1 см = 0,01 м)\n• милли- (м) = 10⁻³ (1 мм = 0,001 м)\n\nСкорость из км/ч в м/с переводится делением на 3,6 (так как 1000 м / 3600 с = 1 / 3,6).\n\nВекторные величины (скорость, сила, ускорение) удобно заменять проекциями на оси координат x и y через косинус и синус угла к оси x.",
+      "formula": "\\htmlClass{sym-Ax}{A_x} = \\htmlClass{sym-A}{A}\\cos\\htmlClass{sym-alpha}{\\alpha}, \\quad \\htmlClass{sym-Ay}{A_y} = \\htmlClass{sym-A}{A}\\sin\\htmlClass{sym-alpha}{\\alpha}",
+      "formulaCaption": "Проекции вектора на оси x и y через угол α к оси x",
+      "callout": "Ориентир: 36 км/ч = 10 м/с, 72 км/ч = 20 м/с, 108 км/ч = 30 м/с."
+    },
+    {
+      "id": "intro-quiz-1",
+      "type": "intuition_quiz",
+      "title": "Сравнение проекций",
+      "question": "Вектор направлен под углом α = 30° к положительной оси x. Как соотносятся его проекции Ax и Ay?",
+      "formula": "\\htmlClass{sym-Ax}{A_x} = \\htmlClass{sym-A}{A}\\cos\\htmlClass{sym-alpha}{\\alpha}, \\quad \\htmlClass{sym-Ay}{A_y} = \\htmlClass{sym-A}{A}\\sin\\htmlClass{sym-alpha}{\\alpha}",
+      "options": [
+        {
+          "id": "ax-greater",
+          "label": "Ax > Ay",
+          "feedback": "Верно! При α = 30° вектор прижат ближе к оси x: cos 30° ≈ 0,87 > sin 30° = 0,5."
+        },
+        {
+          "id": "ay-greater",
+          "label": "Ay > Ax",
+          "feedback": "Наоборот: вертикальная проекция больше горизонтальной только при углах α > 45°."
+        },
+        {
+          "id": "equal",
+          "label": "Ax = Ay",
+          "feedback": "Проекции равны только при α = 45°, когда cos 45° = sin 45° ≈ 0,71."
+        }
+      ],
+      "correctOptionId": "ax-greater"
+    },
+    {
+      "id": "intro-sim-1",
+      "type": "interactive_sim",
+      "title": "Разложение вектора на проекции",
+      "description": "Меняй модуль A и угол α и наблюдай, как меняются цветные проекции вектора на оси x и y.",
+      "sceneId": "vector_proj",
+      "mode": "explore",
+      "initialParams": {
+        "maxA": 12
+      },
+      "controls": [
+        {
+          "id": "A",
+          "label": "Модуль вектора A",
+          "min": 4,
+          "max": 12,
+          "step": 1,
+          "default": 10,
+          "symbolKey": "A"
+        },
+        {
+          "id": "alpha",
+          "label": "Угол α к оси x",
+          "unit": "°",
+          "min": 0,
+          "max": 90,
+          "step": 5,
+          "default": 20,
+          "symbolKey": "alpha"
+        }
+      ],
+      "liveOutputs": [
+        {
+          "id": "Ax",
+          "label": "Проекция Ax",
+          "expr": "A * cos(alpha * PI / 180)",
+          "precision": 2,
+          "symbolKey": "Ax"
+        },
+        {
+          "id": "Ay",
+          "label": "Проекция Ay",
+          "expr": "A * sin(alpha * PI / 180)",
+          "precision": 2,
+          "symbolKey": "Ay"
+        },
+        {
+          "id": "diff",
+          "label": "|Ax − Ay|",
+          "expr": "abs(Ax - Ay)",
+          "precision": 2
+        }
+      ],
+      "goal": {
+        "prompt": "Подбери угол α так, чтобы проекции Ax и Ay стали равны.",
+        "expr": "abs(Ax - Ay) < 0.05",
+        "successMessage": "Точно! При α = 45° выполняется cos α = sin α, поэтому Ax = Ay при любом модуле A."
+      }
+    },
+    {
+      "id": "intro-builder-1",
+      "type": "formula_builder",
+      "title": "Собери формулу проекции и перевода в СИ",
+      "prompt": "Собери формулу проекции вектора A на горизонтальную ось x.",
+      "targetLeftLatex": "\\htmlClass{sym-Ax}{A_x} =",
+      "tokens": [
+        { "id": "A", "latex": "\\htmlClass{sym-A}{A}", "symbolKey": "A" },
+        { "id": "mul", "latex": "\\cdot" },
+        { "id": "cos", "latex": "\\cos\\htmlClass{sym-alpha}{\\alpha}", "symbolKey": "alpha" },
+        { "id": "sin", "latex": "\\sin\\htmlClass{sym-alpha}{\\alpha}", "symbolKey": "alpha" },
+        { "id": "div", "latex": "\\div" }
+      ],
+      "validTokenSequences": [
+        ["A", "mul", "cos"],
+        ["cos", "mul", "A"]
+      ],
+      "hint": "Прилежащий к углу α катет выражается через косинус.",
+      "successMessage": "Верно! Aₓ = A · cos(α).",
+      "variants": [
+        {
+          "id": "build-ax",
+          "prompt": "Собери формулу проекции вектора A на горизонтальную ось x.",
+          "targetLeftLatex": "\\htmlClass{sym-Ax}{A_x} =",
+          "tokens": [
+            { "id": "A", "latex": "\\htmlClass{sym-A}{A}", "symbolKey": "A" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "cos", "latex": "\\cos\\htmlClass{sym-alpha}{\\alpha}", "symbolKey": "alpha" },
+            { "id": "sin", "latex": "\\sin\\htmlClass{sym-alpha}{\\alpha}", "symbolKey": "alpha" },
+            { "id": "div", "latex": "\\div" }
+          ],
+          "validTokenSequences": [
+            ["A", "mul", "cos"],
+            ["cos", "mul", "A"]
+          ],
+          "hint": "Ось x прилежит к углу α — нужен косинус.",
+          "successMessage": "Отлично! Aₓ = A · cos(α)."
+        },
+        {
+          "id": "build-ay",
+          "prompt": "Собери формулу проекции вектора A на вертикальную ось y.",
+          "targetLeftLatex": "\\htmlClass{sym-Ay}{A_y} =",
+          "tokens": [
+            { "id": "A", "latex": "\\htmlClass{sym-A}{A}", "symbolKey": "A" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "sin", "latex": "\\sin\\htmlClass{sym-alpha}{\\alpha}", "symbolKey": "alpha" },
+            { "id": "cos", "latex": "\\cos\\htmlClass{sym-alpha}{\\alpha}", "symbolKey": "alpha" },
+            { "id": "div", "latex": "\\div" }
+          ],
+          "validTokenSequences": [
+            ["A", "mul", "sin"],
+            ["sin", "mul", "A"]
+          ],
+          "hint": "Противолежащий углу α катет выражается через синус.",
+          "successMessage": "Верно! Aᵧ = A · sin(α)."
+        },
+        {
+          "id": "build-si-speed",
+          "prompt": "Собери правило перевода скорости из км/ч в м/с.",
+          "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
+          "tokens": [
+            { "id": "vkmh", "latex": "\\htmlClass{sym-vkmh}{v_{\\text{км/ч}}}", "symbolKey": "vkmh" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "k36", "latex": "3{,}6" }
+          ],
+          "validTokenSequences": [
+            ["vkmh", "div", "k36"]
+          ],
+          "hint": "В часе 3600 с, а в километре 1000 м — скорость в м/с численно меньше.",
+          "successMessage": "Точно! v (м/с) = v (км/ч) ÷ 3,6."
+        }
+      ]
+    },
+    {
+      "id": "intro-task-1",
+      "type": "parametric_task",
+      "title": "Проекция вектора на ось x",
+      "prompt": "Вектор имеет модуль A = {{A}} и направлен под углом α = {{alpha}}° к оси x. Найди его проекцию Ax (с точностью до 0,1).",
+      "params": [
+        { "name": "A", "values": [10, 12, 16, 20] },
+        { "name": "alpha", "values": [30, 45, 60] }
+      ],
+      "intermediates": [
+        { "id": "cosVal", "expr": "cos(alpha * PI / 180)", "precision": 3 }
+      ],
+      "answerExpr": "A * cos(alpha * PI / 180)",
+      "tolerance": 0.15,
+      "precision": 2,
+      "unit": "ед.",
+      "solutionSteps": [
+        {
+          "text": "Запишем формулу проекции вектора на ось x:",
+          "latex": "\\htmlClass{sym-Ax}{A_x} = \\htmlClass{sym-A}{A}\\cos\\htmlClass{sym-alpha}{\\alpha}"
+        },
+        {
+          "text": "Вычислим cos({{alpha}}°) ≈ {{cosVal}} и подставим модуль A = {{A}}:",
+          "latex": "\\htmlClass{sym-Ax}{A_x} = {{A}} \\cdot {{cosVal}}"
+        },
+        {
+          "text": "Получаем проекцию:",
+          "latex": "\\htmlClass{sym-Ax}{A_x} \\approx {{answer}}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,10 +1,10 @@
-import {
-  LessonIndexSchema,
-  LessonSchema,
-  type Lesson,
-  type LessonIndex,
-} from '../schema/lessonSchema';
+import { CatalogSchema, type Catalog } from '../schema/catalogSchema';
+import { LessonSchema, type Lesson } from '../schema/lessonSchema';
 
+/**
+ * Строит URL относительно `import.meta.env.BASE_URL`, чтобы запросы
+ * работали и в корне (`/`), и при деплое в подкаталог (`/phys/`).
+ */
 export function buildLessonUrl(path: string): string {
   const base = import.meta.env.BASE_URL || '/';
   const normalizedBase = base.endsWith('/') ? base : `${base}/`;
@@ -12,23 +12,21 @@ export function buildLessonUrl(path: string): string {
   return `${normalizedBase}${normalizedPath}`;
 }
 
-export async function fetchLessonIndex(
-  signal?: AbortSignal,
-): Promise<LessonIndex> {
+export async function fetchCatalog(signal?: AbortSignal): Promise<Catalog> {
   const url = buildLessonUrl('lessons/index.json');
   const response = await fetch(url, { signal });
 
   if (!response.ok) {
     throw new Error(
-      `Не удалось загрузить список уроков (HTTP ${response.status})`,
+      `Не удалось загрузить каталог курса (HTTP ${response.status})`,
     );
   }
 
   const raw: unknown = await response.json();
-  const parsed = LessonIndexSchema.safeParse(raw);
+  const parsed = CatalogSchema.safeParse(raw);
 
   if (!parsed.success) {
-    throw new Error('Некорректный формат файла списка уроков index.json');
+    throw new Error('Некорректный формат каталога курса index.json');
   }
 
   return parsed.data;
