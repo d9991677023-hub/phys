@@ -22,9 +22,9 @@ export function OscillatorResonanceScene({
       m: params.m ?? 1,
       k: params.k ?? 40,
       f_ext: params.f_ext ?? 0.4,
-      gamma: params.gamma ?? 0.25,
+      gamma: params.gamma_val ?? params.gamma ?? 0.25,
     }),
-    [params.m, params.k, params.f_ext, params.gamma],
+    [params.m, params.k, params.f_ext, params.gamma_val, params.gamma],
   );
 
   const [state, setState] = useState<OscillatorState>(() =>

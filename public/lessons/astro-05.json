@@ -9,35 +9,35 @@
     "Gamma": {
       "name": "Угловое увеличение",
       "unit": "×",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Показывает, во сколько раз телескоп увеличивает угловые размеры объекта: Γ = F_об / F_ок.",
       "latex": "\\Gamma"
     },
     "F_obj": {
       "name": "Фокусное расстояние объектива",
       "unit": "мм",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Фокусное расстояние главной линзы или зеркала телескопа.",
       "latex": "F_{\\text{об}}"
     },
     "F_eye": {
       "name": "Фокусное расстояние окуляра",
       "unit": "мм",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Фокусное расстояние линзы, через которую наблюдатель смотрит на изображение.",
       "latex": "F_{\\text{ок}}"
     },
     "D": {
       "name": "Диаметр объектива",
       "unit": "м (или мм)",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Апертура телескопа. Количество собираемого света пропорционально площади объектива (D²).",
       "latex": "D"
     },
     "L": {
       "name": "Длина трубы",
       "unit": "мм",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "В рефракторе Кеплера расстояние между объективом и окуляром равно L = F_об + F_ок.",
       "latex": "L"
     }
@@ -147,13 +147,31 @@
       "prompt": "Собери формулу углового увеличения телескопа Γ через F_об и F_ок.",
       "targetLeftLatex": "\\htmlClass{sym-Gamma}{\\Gamma} =",
       "tokens": [
-        { "id": "fobj", "latex": "\\htmlClass{sym-F_obj}{F_{\\text{об}}}", "symbolKey": "F_obj" },
-        { "id": "div", "latex": "\\div" },
-        { "id": "feye", "latex": "\\htmlClass{sym-F_eye}{F_{\\text{ок}}}", "symbolKey": "F_eye" },
-        { "id": "mul", "latex": "\\cdot" }
+        {
+          "id": "fobj",
+          "latex": "\\htmlClass{sym-F_obj}{F_{\\text{об}}}",
+          "symbolKey": "F_obj"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        },
+        {
+          "id": "feye",
+          "latex": "\\htmlClass{sym-F_eye}{F_{\\text{ок}}}",
+          "symbolKey": "F_eye"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        }
       ],
       "validTokenSequences": [
-        ["fobj", "div", "feye"]
+        [
+          "fobj",
+          "div",
+          "feye"
+        ]
       ],
       "hint": "Раздели фокусное расстояние объектива на фокусное расстояние окуляра.",
       "successMessage": "Верно! Γ = F_об ÷ F_ок.",
@@ -163,13 +181,31 @@
           "prompt": "Вырази увеличение телескопа Γ через F_об и F_ок.",
           "targetLeftLatex": "\\htmlClass{sym-Gamma}{\\Gamma} =",
           "tokens": [
-            { "id": "fobj", "latex": "\\htmlClass{sym-F_obj}{F_{\\text{об}}}", "symbolKey": "F_obj" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "feye", "latex": "\\htmlClass{sym-F_eye}{F_{\\text{ок}}}", "symbolKey": "F_eye" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "fobj",
+              "latex": "\\htmlClass{sym-F_obj}{F_{\\text{об}}}",
+              "symbolKey": "F_obj"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "feye",
+              "latex": "\\htmlClass{sym-F_eye}{F_{\\text{ок}}}",
+              "symbolKey": "F_eye"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["fobj", "div", "feye"]
+            [
+              "fobj",
+              "div",
+              "feye"
+            ]
           ],
           "hint": "Раздели F_об на F_ок.",
           "successMessage": "Верно! Γ = F_об ÷ F_ок."
@@ -179,14 +215,36 @@
           "prompt": "Вырази фокусное расстояние объектива F_об через Γ и F_ок.",
           "targetLeftLatex": "\\htmlClass{sym-F_obj}{F_{\\text{об}}} =",
           "tokens": [
-            { "id": "G", "latex": "\\htmlClass{sym-Gamma}{\\Gamma}", "symbolKey": "Gamma" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "feye", "latex": "\\htmlClass{sym-F_eye}{F_{\\text{ок}}}", "symbolKey": "F_eye" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "G",
+              "latex": "\\htmlClass{sym-Gamma}{\\Gamma}",
+              "symbolKey": "Gamma"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "feye",
+              "latex": "\\htmlClass{sym-F_eye}{F_{\\text{ок}}}",
+              "symbolKey": "F_eye"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["G", "mul", "feye"],
-            ["feye", "mul", "G"]
+            [
+              "G",
+              "mul",
+              "feye"
+            ],
+            [
+              "feye",
+              "mul",
+              "G"
+            ]
           ],
           "hint": "Умножь увеличение Γ на фокусное расстояние окуляра F_ок.",
           "successMessage": "Точно! F_об = Γ · F_ок."
@@ -199,8 +257,24 @@
       "title": "Увеличение телескопа",
       "prompt": "Фокусное расстояние объектива телескопа F_об = {{F_obj}} мм, а окуляра — F_ок = {{F_eye}} мм. Найди угловое увеличение телескопа Γ (во сколько раз).",
       "params": [
-        { "name": "F_obj", "values": [600, 800, 1000, 1200] },
-        { "name": "F_eye", "values": [10, 20, 25, 40] }
+        {
+          "name": "F_obj",
+          "values": [
+            600,
+            800,
+            1000,
+            1200
+          ]
+        },
+        {
+          "name": "F_eye",
+          "values": [
+            10,
+            20,
+            25,
+            40
+          ]
+        }
       ],
       "answerExpr": "F_obj / F_eye",
       "tolerance": 0.2,

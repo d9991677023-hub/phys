@@ -9,63 +9,63 @@
     "m": {
       "name": "Масса тела",
       "unit": "кг",
-      "color": "#e2e8f0",
+      "color": "#64748b",
       "hint": "Собственная мера инертности тела. Не меняется ни в лифте, ни в космосе.",
       "latex": "m"
     },
     "g": {
       "name": "Ускорение свободного падения",
       "unit": "м/с²",
-      "color": "#60a5fa",
+      "color": "#3b82f6",
       "hint": "У поверхности Земли g ≈ 9,81 м/с² (в задачах часто округляют до 10 м/с²).",
       "latex": "g"
     },
     "mg": {
       "name": "Сила тяжести",
       "unit": "Н",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Сила притяжения тела к Земле: Fтяж = mg. Приложена к самому телу.",
       "latex": "F_{\\text{тяж}}"
     },
     "P": {
       "name": "Вес тела",
       "unit": "Н",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Сила, с которой тело давит на опору или растягивает подвес. При ускорении вверх P = m(g + a), вниз P = m(g − a).",
       "latex": "P"
     },
     "N": {
       "name": "Сила реакции опоры",
       "unit": "Н",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Направлена перпендикулярно поверхности опоры. По 3-му закону Ньютона N = P.",
       "latex": "N"
     },
     "mu": {
       "name": "Коэффициент трения",
       "unit": "безразм.",
-      "color": "#94a3b8",
+      "color": "#64748b",
       "hint": "Зависит от пары материалов и шероховатости поверхностей.",
       "latex": "\\mu"
     },
     "F_tr": {
       "name": "Сила трения",
       "unit": "Н",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Препятствует относительному скольжению: Fтр = μN.",
       "latex": "F_{\\text{тр}}"
     },
     "alpha": {
       "name": "Угол наклона",
       "unit": "°",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Угол склона к горизонту. Срыв тела происходит при tg α > μ.",
       "latex": "\\alpha"
     },
     "a": {
       "name": "Ускорение опоры",
       "unit": "м/с²",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Ускорение лифта или опоры по вертикали (либо ускорение скольжения на склоне).",
       "latex": "a"
     }
@@ -185,14 +185,36 @@
       "prompt": "Собери формулу силы трения скольжения через μ и N.",
       "targetLeftLatex": "\\htmlClass{sym-F_tr}{F_{\\text{тр}}} =",
       "tokens": [
-        { "id": "mu", "latex": "\\htmlClass{sym-mu}{\\mu}", "symbolKey": "mu" },
-        { "id": "mul", "latex": "\\cdot" },
-        { "id": "N", "latex": "\\htmlClass{sym-N}{N}", "symbolKey": "N" },
-        { "id": "div", "latex": "\\div" }
+        {
+          "id": "mu",
+          "latex": "\\htmlClass{sym-mu}{\\mu}",
+          "symbolKey": "mu"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        },
+        {
+          "id": "N",
+          "latex": "\\htmlClass{sym-N}{N}",
+          "symbolKey": "N"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        }
       ],
       "validTokenSequences": [
-        ["mu", "mul", "N"],
-        ["N", "mul", "mu"]
+        [
+          "mu",
+          "mul",
+          "N"
+        ],
+        [
+          "N",
+          "mul",
+          "mu"
+        ]
       ],
       "hint": "Сила трения прямо пропорциональна силе реакции опоры N.",
       "successMessage": "Верно! Fтр = μ · N.",
@@ -202,14 +224,36 @@
           "prompt": "Собери формулу силы трения скольжения Fтр.",
           "targetLeftLatex": "\\htmlClass{sym-F_tr}{F_{\\text{тр}}} =",
           "tokens": [
-            { "id": "mu", "latex": "\\htmlClass{sym-mu}{\\mu}", "symbolKey": "mu" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "N", "latex": "\\htmlClass{sym-N}{N}", "symbolKey": "N" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "mu",
+              "latex": "\\htmlClass{sym-mu}{\\mu}",
+              "symbolKey": "mu"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "N",
+              "latex": "\\htmlClass{sym-N}{N}",
+              "symbolKey": "N"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["mu", "mul", "N"],
-            ["N", "mul", "mu"]
+            [
+              "mu",
+              "mul",
+              "N"
+            ],
+            [
+              "N",
+              "mul",
+              "mu"
+            ]
           ],
           "hint": "Умножь коэффициент трения μ на реакцию опоры N.",
           "successMessage": "Верно! Fтр = μ · N."
@@ -219,14 +263,35 @@
           "prompt": "Собери формулу веса тела P в лифте, разгоняющемся вверх с ускорением a.",
           "targetLeftLatex": "\\htmlClass{sym-P}{P} =",
           "tokens": [
-            { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "gpa", "latex": "(\\htmlClass{sym-g}{g} + \\htmlClass{sym-a}{a})" },
-            { "id": "gma", "latex": "(\\htmlClass{sym-g}{g} - \\htmlClass{sym-a}{a})" }
+            {
+              "id": "m",
+              "latex": "\\htmlClass{sym-m}{m}",
+              "symbolKey": "m"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "gpa",
+              "latex": "(\\htmlClass{sym-g}{g} + \\htmlClass{sym-a}{a})"
+            },
+            {
+              "id": "gma",
+              "latex": "(\\htmlClass{sym-g}{g} - \\htmlClass{sym-a}{a})"
+            }
           ],
           "validTokenSequences": [
-            ["m", "mul", "gpa"],
-            ["gpa", "mul", "m"]
+            [
+              "m",
+              "mul",
+              "gpa"
+            ],
+            [
+              "gpa",
+              "mul",
+              "m"
+            ]
           ],
           "hint": "При разгоне вверх возникает перегрузка: ускорения g и a складываются.",
           "successMessage": "Точно! P = m · (g + a)."
@@ -236,14 +301,36 @@
           "prompt": "Собери формулу силы тяжести Fтяж.",
           "targetLeftLatex": "\\htmlClass{sym-mg}{F_{\\text{тяж}}} =",
           "tokens": [
-            { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "g", "latex": "\\htmlClass{sym-g}{g}", "symbolKey": "g" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "m",
+              "latex": "\\htmlClass{sym-m}{m}",
+              "symbolKey": "m"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "g",
+              "latex": "\\htmlClass{sym-g}{g}",
+              "symbolKey": "g"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["m", "mul", "g"],
-            ["g", "mul", "m"]
+            [
+              "m",
+              "mul",
+              "g"
+            ],
+            [
+              "g",
+              "mul",
+              "m"
+            ]
           ],
           "hint": "Сила тяжести равна произведению массы тела на g.",
           "successMessage": "Верно! Fтяж = m · g."
@@ -256,14 +343,34 @@
       "title": "Вес тела в разгоняющемся лифте",
       "prompt": "Пассажир массой m = {{m}} кг стоит на весах в лифте, который разгоняется вверх с ускорением a = {{a}} м/с². Приняв g = {{g}} м/с², найди вес тела P.",
       "params": [
-        { "name": "m", "values": [50, 60, 70, 80] },
-        { "name": "a", "values": [1, 2, 3, 4] }
+        {
+          "name": "m",
+          "values": [
+            50,
+            60,
+            70,
+            80
+          ]
+        },
+        {
+          "name": "a",
+          "values": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
       ],
       "constants": {
         "g": 10
       },
       "intermediates": [
-        { "id": "gEff", "expr": "g + a", "precision": 0 }
+        {
+          "id": "gEff",
+          "expr": "g + a",
+          "precision": 0
+        }
       ],
       "answerExpr": "m * (g + a)",
       "tolerance": 1,

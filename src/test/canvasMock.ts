@@ -47,6 +47,7 @@ export function createCanvasContextMock(): MockCanvasContext {
     setLineDash,
     save: vi.fn(),
     restore: vi.fn(),
+    clip: vi.fn(),
     fillText: vi.fn((text: string) => {
       texts.push(text);
     }),

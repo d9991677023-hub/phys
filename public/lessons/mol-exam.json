@@ -9,161 +9,161 @@
     "nu": {
       "name": "Количество вещества",
       "unit": "моль",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Число порций по 6,02·10²³ частиц.",
       "latex": "\\nu"
     },
     "m": {
       "name": "Масса вещества",
       "unit": "г",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Масса порции вещества.",
       "latex": "m"
     },
     "M": {
       "name": "Молярная масса",
       "unit": "г/моль",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Масса одного моля вещества.",
       "latex": "M"
     },
     "p": {
       "name": "Давление",
       "unit": "кПа (или Па)",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Давление газа или парциальное давление пара.",
       "latex": "p"
     },
     "p0": {
       "name": "Давление насыщенного пара",
       "unit": "кПа",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Максимально возможное давление пара при данной температуре.",
       "latex": "p_0"
     },
     "phi": {
       "name": "Относительная влажность",
       "unit": "%",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Степень насыщения воздуха водяным паром.",
       "latex": "\\varphi"
     },
     "V": {
       "name": "Объём",
       "unit": "м³",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Объём сосуда с газом.",
       "latex": "V"
     },
     "R": {
       "name": "Газовая постоянная",
       "unit": "Дж/(моль·К)",
-      "color": "#94a3b8",
+      "color": "#64748b",
       "hint": "Универсальная газовая постоянная: R = 8,31 Дж/(моль·К).",
       "latex": "R"
     },
     "T": {
       "name": "Абсолютная температура",
       "unit": "К",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Температура по шкале Кельвина.",
       "latex": "T"
     },
     "T1": {
       "name": "Температура нагревателя",
       "unit": "К",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Температура горячего источника двигателя.",
       "latex": "T_1"
     },
     "T2": {
       "name": "Температура холодильника",
       "unit": "К",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Температура холодной среды двигателя.",
       "latex": "T_2"
     },
     "eta": {
       "name": "КПД двигателя",
       "unit": "%",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Максимальный КПД цикла Карно.",
       "latex": "\\eta"
     },
     "Q": {
       "name": "Количество теплоты",
       "unit": "Дж",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Энергия, переданная телу путём теплообмена.",
       "latex": "Q"
     },
     "dU": {
       "name": "Изменение внутренней энергии",
       "unit": "Дж",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Зависит от изменения температуры газа.",
       "latex": "\\Delta U"
     },
     "A": {
       "name": "Работа газа",
       "unit": "Дж",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Работа, совершённая газом при расширении.",
       "latex": "A"
     },
     "F": {
       "name": "Сила",
       "unit": "Н",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Сила, деформирующая пружину.",
       "latex": "F"
     },
     "k": {
       "name": "Жёсткость пружины",
       "unit": "Н/м",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Коэффициент жёсткости в законе Гука.",
       "latex": "k"
     },
     "dx": {
       "name": "Удлинение",
       "unit": "см (или м)",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Изменение длины деформированной пружины.",
       "latex": "\\Delta x"
     },
     "h": {
       "name": "Высота подъёма в капилляре",
       "unit": "м",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Высота столба смачивающей жидкости.",
       "latex": "h"
     },
     "sigma": {
       "name": "Поверхностное натяжение",
       "unit": "Н/м",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Коэффициент поверхностного натяжения жидкости.",
       "latex": "\\sigma"
     },
     "rho": {
       "name": "Плотность жидкости",
       "unit": "кг/м³",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Масса единицы объёма жидкости.",
       "latex": "\\rho"
     },
     "g": {
       "name": "Ускорение свободного падения",
       "unit": "м/с²",
-      "color": "#94a3b8",
+      "color": "#64748b",
       "hint": "Постоянная свободного падения.",
       "latex": "g"
     },
     "r": {
       "name": "Радиус капилляра",
       "unit": "м",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Внутренний радиус трубки.",
       "latex": "r"
     }
@@ -231,14 +231,36 @@
       "prompt": "Собери первый закон термодинамики для подведённого тепла Q.",
       "targetLeftLatex": "\\htmlClass{sym-Q}{Q} =",
       "tokens": [
-        { "id": "dU", "latex": "\\htmlClass{sym-dU}{\\Delta U}", "symbolKey": "dU" },
-        { "id": "plus", "latex": "+" },
-        { "id": "minus", "latex": "-" },
-        { "id": "A", "latex": "\\htmlClass{sym-A}{A}", "symbolKey": "A" }
+        {
+          "id": "dU",
+          "latex": "\\htmlClass{sym-dU}{\\Delta U}",
+          "symbolKey": "dU"
+        },
+        {
+          "id": "plus",
+          "latex": "+"
+        },
+        {
+          "id": "minus",
+          "latex": "-"
+        },
+        {
+          "id": "A",
+          "latex": "\\htmlClass{sym-A}{A}",
+          "symbolKey": "A"
+        }
       ],
       "validTokenSequences": [
-        ["dU", "plus", "A"],
-        ["A", "plus", "dU"]
+        [
+          "dU",
+          "plus",
+          "A"
+        ],
+        [
+          "A",
+          "plus",
+          "dU"
+        ]
       ],
       "hint": "Подведённое тепло идёт на изменение внутренней энергии и работу газа.",
       "successMessage": "Верно! Q = ΔU + A.",
@@ -248,14 +270,36 @@
           "prompt": "Собери первый закон термодинамики для подведённого тепла Q.",
           "targetLeftLatex": "\\htmlClass{sym-Q}{Q} =",
           "tokens": [
-            { "id": "dU", "latex": "\\htmlClass{sym-dU}{\\Delta U}", "symbolKey": "dU" },
-            { "id": "plus", "latex": "+" },
-            { "id": "minus", "latex": "-" },
-            { "id": "A", "latex": "\\htmlClass{sym-A}{A}", "symbolKey": "A" }
+            {
+              "id": "dU",
+              "latex": "\\htmlClass{sym-dU}{\\Delta U}",
+              "symbolKey": "dU"
+            },
+            {
+              "id": "plus",
+              "latex": "+"
+            },
+            {
+              "id": "minus",
+              "latex": "-"
+            },
+            {
+              "id": "A",
+              "latex": "\\htmlClass{sym-A}{A}",
+              "symbolKey": "A"
+            }
           ],
           "validTokenSequences": [
-            ["dU", "plus", "A"],
-            ["A", "plus", "dU"]
+            [
+              "dU",
+              "plus",
+              "A"
+            ],
+            [
+              "A",
+              "plus",
+              "dU"
+            ]
           ],
           "hint": "Сложи ΔU и работу газа A.",
           "successMessage": "Верно! Q = ΔU + A."
@@ -265,13 +309,30 @@
           "prompt": "Вырази давление идеального газа p из уравнения Менделеева–Клапейрона.",
           "targetLeftLatex": "\\htmlClass{sym-p}{p} =",
           "tokens": [
-            { "id": "nrt", "latex": "\\htmlClass{sym-nu}{\\nu}\\htmlClass{sym-R}{R}\\htmlClass{sym-T}{T}" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "V", "latex": "\\htmlClass{sym-V}{V}", "symbolKey": "V" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "nrt",
+              "latex": "\\htmlClass{sym-nu}{\\nu}\\htmlClass{sym-R}{R}\\htmlClass{sym-T}{T}"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "V",
+              "latex": "\\htmlClass{sym-V}{V}",
+              "symbolKey": "V"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["nrt", "div", "V"]
+            [
+              "nrt",
+              "div",
+              "V"
+            ]
           ],
           "hint": "Из pV = νRT раздели обе части на объём V.",
           "successMessage": "Точно! p = νRT ÷ V."
@@ -281,13 +342,29 @@
           "prompt": "Собери формулу высоты подъёма смачивающей жидкости в капилляре h.",
           "targetLeftLatex": "\\htmlClass{sym-h}{h} =",
           "tokens": [
-            { "id": "top", "latex": "2\\htmlClass{sym-sigma}{\\sigma}" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "bot", "latex": "(\\htmlClass{sym-rho}{\\rho}\\htmlClass{sym-g}{g}\\htmlClass{sym-r}{r})" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "top",
+              "latex": "2\\htmlClass{sym-sigma}{\\sigma}"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "bot",
+              "latex": "(\\htmlClass{sym-rho}{\\rho}\\htmlClass{sym-g}{g}\\htmlClass{sym-r}{r})"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["top", "div", "bot"]
+            [
+              "top",
+              "div",
+              "bot"
+            ]
           ],
           "hint": "Раздели 2σ на произведение плотности ρ, g и радиуса r.",
           "successMessage": "Отлично! h = 2σ ÷ (ρgr)."
@@ -300,8 +377,24 @@
       "title": "Задача 1. Количество вещества",
       "prompt": "В герметичном баллоне находится ν = {{nu}} моль газа с молярной массой M = {{M}} г/моль. Найди массу газа m в граммах (г).",
       "params": [
-        { "name": "nu", "values": [2, 3, 4, 5] },
-        { "name": "M", "values": [18, 28, 32, 44] }
+        {
+          "name": "nu",
+          "values": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "M",
+          "values": [
+            18,
+            28,
+            32,
+            44
+          ]
+        }
       ],
       "answerExpr": "nu * M",
       "tolerance": 0.5,
@@ -320,18 +413,41 @@
       "title": "Задача 2. Уравнение Менделеева–Клапейрона",
       "prompt": "В сосуде объёмом V = {{V}} м³ находится ν = {{nu}} моль идеального газа при температуре T = {{T}} К (R = 8,31 Дж/(моль·К)). Найди давление газа p в килопаскалях (кПа).",
       "params": [
-        { "name": "nu", "values": [1, 2, 4] },
-        { "name": "T", "values": [300, 400] },
-        { "name": "V", "values": [0.01, 0.02] }
+        {
+          "name": "nu",
+          "values": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "name": "T",
+          "values": [
+            300,
+            400
+          ]
+        },
+        {
+          "name": "V",
+          "values": [
+            0.01,
+            0.02
+          ]
+        }
       ],
       "constants": {
         "R": 8.31
       },
       "intermediates": [
-        { "id": "p_pa", "expr": "(nu * R * T) / V", "precision": 0 }
+        {
+          "id": "p_pa",
+          "expr": "(nu * R * T) / V",
+          "precision": 0
+        }
       ],
       "answerExpr": "((nu * R * T) / V) / 1000",
-      "tolerance": 1.0,
+      "tolerance": 1,
       "precision": 1,
       "unit": "кПа",
       "solutionSteps": [
@@ -351,11 +467,29 @@
       "title": "Задача 3. КПД цикла Карно",
       "prompt": "Идеальная тепловая машина работает с нагревателем при T₁ = {{T1}} К и холодильником при T₂ = {{T2}} К. Найди КПД машины η в процентах (%).",
       "params": [
-        { "name": "T1", "values": [600, 800, 1000] },
-        { "name": "T2", "values": [200, 300, 400] }
+        {
+          "name": "T1",
+          "values": [
+            600,
+            800,
+            1000
+          ]
+        },
+        {
+          "name": "T2",
+          "values": [
+            200,
+            300,
+            400
+          ]
+        }
       ],
       "intermediates": [
-        { "id": "dT", "expr": "T1 - T2", "precision": 0 }
+        {
+          "id": "dT",
+          "expr": "T1 - T2",
+          "precision": 0
+        }
       ],
       "answerExpr": "((T1 - T2) / T1) * 100",
       "tolerance": 0.6,
@@ -374,8 +508,23 @@
       "title": "Задача 4. Относительная влажность",
       "prompt": "Парциальное давление водяного пара p = {{p}} кПа, а давление насыщенного пара при той же температуре p₀ = {{p0}} кПа. Найди относительную влажность φ в процентах (%).",
       "params": [
-        { "name": "p", "values": [0.6, 0.9, 1.2] },
-        { "name": "p0", "values": [1.5, 2.0, 2.4, 3.0] }
+        {
+          "name": "p",
+          "values": [
+            0.6,
+            0.9,
+            1.2
+          ]
+        },
+        {
+          "name": "p0",
+          "values": [
+            1.5,
+            2,
+            2.4,
+            3
+          ]
+        }
       ],
       "answerExpr": "(p / p0) * 100",
       "tolerance": 0.6,
@@ -394,11 +543,31 @@
       "title": "Задача 5. Закон Гука",
       "prompt": "К пружине жёсткостью k = {{k}} Н/м приложили силу F = {{F}} Н. Найди удлинение пружины Δx в сантиметрах (см).",
       "params": [
-        { "name": "k", "values": [100, 200, 250, 400] },
-        { "name": "F", "values": [10, 20, 30, 40] }
+        {
+          "name": "k",
+          "values": [
+            100,
+            200,
+            250,
+            400
+          ]
+        },
+        {
+          "name": "F",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ]
+        }
       ],
       "intermediates": [
-        { "id": "dx_m", "expr": "F / k", "precision": 3 }
+        {
+          "id": "dx_m",
+          "expr": "F / k",
+          "precision": 3
+        }
       ],
       "answerExpr": "(F / k) * 100",
       "tolerance": 0.3,

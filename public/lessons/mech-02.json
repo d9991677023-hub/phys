@@ -9,56 +9,56 @@
     "F": {
       "name": "Равнодействующая сила",
       "unit": "Н",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Векторная сумма всех сил, действующих на тело. Именно она задаёт ускорение.",
       "latex": "\\vec{F}"
     },
     "F1": {
       "name": "Сила вправо",
       "unit": "Н",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Сила тяги или толчка, направленная вдоль положительного направления оси x.",
       "latex": "F_1"
     },
     "F2": {
       "name": "Сила влево",
       "unit": "Н",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Сила сопротивления или встречного толчка, направленная против оси x.",
       "latex": "F_2"
     },
     "F_res": {
       "name": "Проекция равнодействующей",
       "unit": "Н",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Для двух противоположных горизонтальных сил Fрез = F₁ − F₂.",
       "latex": "F_{\\text{рез}}"
     },
     "F12": {
       "name": "Сила действия первого тела на второе",
       "unit": "Н",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Приложена ко второму телу. Равна по модулю силе F₂₁ и противоположна ей по направлению.",
       "latex": "\\vec{F}_{12}"
     },
     "F21": {
       "name": "Сила действия второго тела на первое",
       "unit": "Н",
-      "color": "#f472b6",
+      "color": "#ec4899",
       "hint": "Приложена к первому телу. Возникает всегда в паре с F₁₂.",
       "latex": "\\vec{F}_{21}"
     },
     "m": {
       "name": "Масса тела",
       "unit": "кг",
-      "color": "#e2e8f0",
+      "color": "#64748b",
       "hint": "Мера инертности: чем больше масса, тем меньше ускорение при той же силе.",
       "latex": "m"
     },
     "a": {
       "name": "Ускорение",
       "unit": "м/с²",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Сонаправлено с равнодействующей силой: a = Fрез / m.",
       "latex": "\\vec{a}"
     }
@@ -185,14 +185,36 @@
       "prompt": "Собери второй закон Ньютона для модуля равнодействующей силы.",
       "targetLeftLatex": "\\htmlClass{sym-F_res}{F_{\\text{рез}}} =",
       "tokens": [
-        { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
-        { "id": "mul", "latex": "\\cdot" },
-        { "id": "a", "latex": "\\htmlClass{sym-a}{a}", "symbolKey": "a" },
-        { "id": "div", "latex": "\\div" }
+        {
+          "id": "m",
+          "latex": "\\htmlClass{sym-m}{m}",
+          "symbolKey": "m"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        },
+        {
+          "id": "a",
+          "latex": "\\htmlClass{sym-a}{a}",
+          "symbolKey": "a"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        }
       ],
       "validTokenSequences": [
-        ["m", "mul", "a"],
-        ["a", "mul", "m"]
+        [
+          "m",
+          "mul",
+          "a"
+        ],
+        [
+          "a",
+          "mul",
+          "m"
+        ]
       ],
       "hint": "Равнодействующая равна произведению массы тела на его ускорение.",
       "successMessage": "Верно! Fрез = m · a.",
@@ -202,14 +224,36 @@
           "prompt": "Собери второй закон Ньютона для равнодействующей силы.",
           "targetLeftLatex": "\\htmlClass{sym-F_res}{F_{\\text{рез}}} =",
           "tokens": [
-            { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "a", "latex": "\\htmlClass{sym-a}{a}", "symbolKey": "a" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "m",
+              "latex": "\\htmlClass{sym-m}{m}",
+              "symbolKey": "m"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "a",
+              "latex": "\\htmlClass{sym-a}{a}",
+              "symbolKey": "a"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["m", "mul", "a"],
-            ["a", "mul", "m"]
+            [
+              "m",
+              "mul",
+              "a"
+            ],
+            [
+              "a",
+              "mul",
+              "m"
+            ]
           ],
           "hint": "Сила равна произведению массы на ускорение.",
           "successMessage": "Верно! Fрез = m · a."
@@ -219,13 +263,30 @@
           "prompt": "Вырази ускорение a бруска, на который вправо действует F₁, а влево — F₂.",
           "targetLeftLatex": "\\htmlClass{sym-a}{a} =",
           "tokens": [
-            { "id": "diff", "latex": "(\\htmlClass{sym-F1}{F_1} - \\htmlClass{sym-F2}{F_2})" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "diff",
+              "latex": "(\\htmlClass{sym-F1}{F_1} - \\htmlClass{sym-F2}{F_2})"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "m",
+              "latex": "\\htmlClass{sym-m}{m}",
+              "symbolKey": "m"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["diff", "div", "m"]
+            [
+              "diff",
+              "div",
+              "m"
+            ]
           ],
           "hint": "Раздели проекцию равнодействующей (F₁ − F₂) на массу m.",
           "successMessage": "Точно! a = (F₁ − F₂) ÷ m."
@@ -235,13 +296,31 @@
           "prompt": "Вырази массу m через равнодействующую силу и ускорение.",
           "targetLeftLatex": "\\htmlClass{sym-m}{m} =",
           "tokens": [
-            { "id": "Fres", "latex": "\\htmlClass{sym-F_res}{F_{\\text{рез}}}", "symbolKey": "F_res" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "a", "latex": "\\htmlClass{sym-a}{a}", "symbolKey": "a" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "Fres",
+              "latex": "\\htmlClass{sym-F_res}{F_{\\text{рез}}}",
+              "symbolKey": "F_res"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "a",
+              "latex": "\\htmlClass{sym-a}{a}",
+              "symbolKey": "a"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["Fres", "div", "a"]
+            [
+              "Fres",
+              "div",
+              "a"
+            ]
           ],
           "hint": "Из Fрез = m · a вырази массу делением на ускорение.",
           "successMessage": "Отлично! m = Fрез ÷ a."
@@ -254,12 +333,37 @@
       "title": "Ускорение под действием двух сил",
       "prompt": "На брусок массой m = {{m}} кг на гладкой поверхности действуют две противоположные горизонтальные силы: F₁ = {{F1}} Н вправо и F₂ = {{F2}} Н влево. Найди проекцию ускорения a.",
       "params": [
-        { "name": "F1", "values": [14, 18, 22, 26] },
-        { "name": "F2", "values": [2, 6, 10] },
-        { "name": "m", "values": [2, 4] }
+        {
+          "name": "F1",
+          "values": [
+            14,
+            18,
+            22,
+            26
+          ]
+        },
+        {
+          "name": "F2",
+          "values": [
+            2,
+            6,
+            10
+          ]
+        },
+        {
+          "name": "m",
+          "values": [
+            2,
+            4
+          ]
+        }
       ],
       "intermediates": [
-        { "id": "Fres", "expr": "F1 - F2", "precision": 0 }
+        {
+          "id": "Fres",
+          "expr": "F1 - F2",
+          "precision": 0
+        }
       ],
       "answerExpr": "(F1 - F2) / m",
       "tolerance": 0.1,

@@ -9,56 +9,56 @@
     "q": {
       "name": "Электрический заряд",
       "unit": "Кл (или мкКл)",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Фундаментальное свойство частиц, определяющее силу их электромагнитного взаимодействия.",
       "latex": "q"
     },
     "q1": {
       "name": "Первый заряд",
       "unit": "мкКл",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Величина и знак первого точечного заряда (1 мкКл = 10⁻⁶ Кл).",
       "latex": "q_1"
     },
     "q2": {
       "name": "Второй заряд",
       "unit": "мкКл",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Величина и знак второго точечного заряда.",
       "latex": "q_2"
     },
     "n": {
       "name": "Число элементарных зарядов",
       "unit": "шт.",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Целое число избыточных или недостающих электронов.",
       "latex": "n"
     },
     "e": {
       "name": "Элементарный заряд",
       "unit": "Кл",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Минимальный свободный заряд в природе: e ≈ 1,6·10⁻¹⁹ Кл.",
       "latex": "e"
     },
     "k": {
       "name": "Коэффициент Кулона",
       "unit": "Н·м²/Кл²",
-      "color": "#94a3b8",
+      "color": "#64748b",
       "hint": "Электрическая постоянная закона Кулона в вакууме: k = 9·10⁹ Н·м²/Кл².",
       "latex": "k"
     },
     "r": {
       "name": "Расстояние между зарядами",
       "unit": "м",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Расстояние между центрами двух точечных зарядов.",
       "latex": "r"
     },
     "F": {
       "name": "Сила Кулона",
       "unit": "Н",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Сила электростатического притяжения или отталкивания между зарядами.",
       "latex": "F"
     }
@@ -181,15 +181,44 @@
       "prompt": "Собери формулу силы Кулона F через k, произведение зарядов |q₁q₂| и r².",
       "targetLeftLatex": "\\htmlClass{sym-F}{F} =",
       "tokens": [
-        { "id": "k", "latex": "\\htmlClass{sym-k}{k}", "symbolKey": "k" },
-        { "id": "mul", "latex": "\\cdot" },
-        { "id": "qq", "latex": "|\\htmlClass{sym-q1}{q_1}\\htmlClass{sym-q2}{q_2}|" },
-        { "id": "div", "latex": "\\div" },
-        { "id": "r2", "latex": "\\htmlClass{sym-r}{r}^2", "symbolKey": "r" }
+        {
+          "id": "k",
+          "latex": "\\htmlClass{sym-k}{k}",
+          "symbolKey": "k"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        },
+        {
+          "id": "qq",
+          "latex": "|\\htmlClass{sym-q1}{q_1}\\htmlClass{sym-q2}{q_2}|"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        },
+        {
+          "id": "r2",
+          "latex": "\\htmlClass{sym-r}{r}^2",
+          "symbolKey": "r"
+        }
       ],
       "validTokenSequences": [
-        ["k", "mul", "qq", "div", "r2"],
-        ["qq", "mul", "k", "div", "r2"]
+        [
+          "k",
+          "mul",
+          "qq",
+          "div",
+          "r2"
+        ],
+        [
+          "qq",
+          "mul",
+          "k",
+          "div",
+          "r2"
+        ]
       ],
       "hint": "Умножь k на |q₁q₂| и раздели на квадрат расстояния r².",
       "successMessage": "Верно! F = k · |q₁q₂| ÷ r².",
@@ -199,15 +228,44 @@
           "prompt": "Собери формулу силы Кулона F.",
           "targetLeftLatex": "\\htmlClass{sym-F}{F} =",
           "tokens": [
-            { "id": "k", "latex": "\\htmlClass{sym-k}{k}", "symbolKey": "k" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "qq", "latex": "|\\htmlClass{sym-q1}{q_1}\\htmlClass{sym-q2}{q_2}|" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "r2", "latex": "\\htmlClass{sym-r}{r}^2", "symbolKey": "r" }
+            {
+              "id": "k",
+              "latex": "\\htmlClass{sym-k}{k}",
+              "symbolKey": "k"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "qq",
+              "latex": "|\\htmlClass{sym-q1}{q_1}\\htmlClass{sym-q2}{q_2}|"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "r2",
+              "latex": "\\htmlClass{sym-r}{r}^2",
+              "symbolKey": "r"
+            }
           ],
           "validTokenSequences": [
-            ["k", "mul", "qq", "div", "r2"],
-            ["qq", "mul", "k", "div", "r2"]
+            [
+              "k",
+              "mul",
+              "qq",
+              "div",
+              "r2"
+            ],
+            [
+              "qq",
+              "mul",
+              "k",
+              "div",
+              "r2"
+            ]
           ],
           "hint": "Сила пропорциональна k и |q₁q₂| и обратно пропорциональна r².",
           "successMessage": "Верно! F = k · |q₁q₂| ÷ r²."
@@ -217,14 +275,36 @@
           "prompt": "Собери формулу квантования электрического заряда q.",
           "targetLeftLatex": "\\htmlClass{sym-q}{q} =",
           "tokens": [
-            { "id": "n", "latex": "\\htmlClass{sym-n}{n}", "symbolKey": "n" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "e", "latex": "\\htmlClass{sym-e}{e}", "symbolKey": "e" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "n",
+              "latex": "\\htmlClass{sym-n}{n}",
+              "symbolKey": "n"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "e",
+              "latex": "\\htmlClass{sym-e}{e}",
+              "symbolKey": "e"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["n", "mul", "e"],
-            ["e", "mul", "n"]
+            [
+              "n",
+              "mul",
+              "e"
+            ],
+            [
+              "e",
+              "mul",
+              "n"
+            ]
           ],
           "hint": "Умножь число электронов n на элементарный заряд e.",
           "successMessage": "Точно! q = n · e."
@@ -234,15 +314,44 @@
           "prompt": "Вырази квадрат расстояния r² из закона Кулона.",
           "targetLeftLatex": "\\htmlClass{sym-r}{r}^2 =",
           "tokens": [
-            { "id": "k", "latex": "\\htmlClass{sym-k}{k}", "symbolKey": "k" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "qq", "latex": "|\\htmlClass{sym-q1}{q_1}\\htmlClass{sym-q2}{q_2}|" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "F", "latex": "\\htmlClass{sym-F}{F}", "symbolKey": "F" }
+            {
+              "id": "k",
+              "latex": "\\htmlClass{sym-k}{k}",
+              "symbolKey": "k"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "qq",
+              "latex": "|\\htmlClass{sym-q1}{q_1}\\htmlClass{sym-q2}{q_2}|"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "F",
+              "latex": "\\htmlClass{sym-F}{F}",
+              "symbolKey": "F"
+            }
           ],
           "validTokenSequences": [
-            ["k", "mul", "qq", "div", "F"],
-            ["qq", "mul", "k", "div", "F"]
+            [
+              "k",
+              "mul",
+              "qq",
+              "div",
+              "F"
+            ],
+            [
+              "qq",
+              "mul",
+              "k",
+              "div",
+              "F"
+            ]
           ],
           "hint": "Поменяй местами F и r² в формуле закона Кулона.",
           "successMessage": "Отлично! r² = k · |q₁q₂| ÷ F."
@@ -255,15 +364,39 @@
       "title": "Расчёт силы Кулона",
       "prompt": "Два точечных заряда q₁ = {{q1}} мкКл и q₂ = {{q2}} мкКл находятся в вакууме на расстоянии r = {{r}} м. Найди силу их взаимодействия F в ньютонах (k = 9·10⁹ Н·м²/Кл²).",
       "params": [
-        { "name": "q1", "values": [2, 4, 6] },
-        { "name": "q2", "values": [3, 5] },
-        { "name": "r", "values": [0.1, 0.2, 0.3] }
+        {
+          "name": "q1",
+          "values": [
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "name": "q2",
+          "values": [
+            3,
+            5
+          ]
+        },
+        {
+          "name": "r",
+          "values": [
+            0.1,
+            0.2,
+            0.3
+          ]
+        }
       ],
       "constants": {
         "k": 9000000000
       },
       "intermediates": [
-        { "id": "r_sq", "expr": "r * r", "precision": 2 }
+        {
+          "id": "r_sq",
+          "expr": "r * r",
+          "precision": 2
+        }
       ],
       "answerExpr": "(0.009 * q1 * q2) / (r * r)",
       "tolerance": 0.15,

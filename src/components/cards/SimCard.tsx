@@ -85,8 +85,13 @@ export function SimCard({
   }, []);
 
   const { scope, items: computedOutputs } = useMemo(
-    () => computeLiveOutputs(card.liveOutputs ?? [], params),
-    [card.liveOutputs, params],
+    () =>
+      computeLiveOutputs(card.liveOutputs ?? [], {
+        ...(card.initialParams ?? {}),
+        ...params,
+        PI: Math.PI,
+      }),
+    [card.initialParams, card.liveOutputs, params],
   );
 
   const triggerShake = () => {
@@ -106,7 +111,13 @@ export function SimCard({
       return;
     }
 
-    const exprPassed = evaluateBooleanExpr(card.goal.expr, scope);
+    const goalScope: Record<string, number> = {
+      ...(card.initialParams ?? {}),
+      ...params,
+      ...scope,
+      PI: Math.PI,
+    };
+    const exprPassed = evaluateBooleanExpr(card.goal.expr, goalScope);
     if (exprPassed) {
       setCheckStatus('correct');
       setIsShaking(false);

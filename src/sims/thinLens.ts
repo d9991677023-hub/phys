@@ -305,7 +305,7 @@ export function drawThinLensScene(
     ctx.moveTo(tx, axisY - 3);
     ctx.lineTo(tx, axisY + 3);
     ctx.stroke();
-    ctx.fillText(`${Math.abs(cm)}`, tx, axisY + 5);
+    ctx.fillText(`${Math.abs(cm)}`, tx, axisY + 9);
   }
   ctx.restore();
 
@@ -347,8 +347,15 @@ export function drawThinLensScene(
   ctx.stroke();
   ctx.restore();
 
-  // Principal rays & image
+  // Principal rays & image (clipped strictly inside the plot region so rays never overlap captions)
   if (metrics.f !== null && metrics.gamma !== null) {
+    const clipTop = 28;
+    const clipBottom = height - 22;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(8, clipTop, width - 16, Math.max(40, clipBottom - clipTop));
+    ctx.clip();
+
     const imgX = toX(metrics.f);
     const imgH = Math.min(74, hObjPx * metrics.gamma);
     const imgTipY =
@@ -426,6 +433,7 @@ export function drawThinLensScene(
       ctx.stroke();
       ctx.restore();
     }
+    ctx.restore();
   }
 
   // Footer image description

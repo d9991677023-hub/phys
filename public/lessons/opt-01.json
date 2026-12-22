@@ -9,28 +9,28 @@
     "H": {
       "name": "Высота тени",
       "unit": "м",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Размер полной тени предмета на экране: H = h · (L / l).",
       "latex": "H"
     },
     "h": {
       "name": "Высота препятствия",
       "unit": "м",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Высота непрозрачного предмета, отбрасывающего тень.",
       "latex": "h"
     },
     "L": {
       "name": "Расстояние до экрана",
       "unit": "м",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Полное расстояние от точечного источника света до экрана.",
       "latex": "L"
     },
     "l": {
       "name": "Расстояние до предмета",
       "unit": "м",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Расстояние от источника света до непрозрачного препятствия.",
       "latex": "l"
     }
@@ -77,8 +77,8 @@
       "sceneId": "shadow_optics",
       "mode": "explore",
       "initialParams": {
-        "h_obj": 1.0,
-        "L": 4.0
+        "h_obj": 1,
+        "L": 4
       },
       "controls": [
         {
@@ -86,7 +86,7 @@
           "label": "Размер источника",
           "unit": "м",
           "min": 0,
-          "max": 1.0,
+          "max": 1,
           "step": 0.2,
           "default": 0.4,
           "symbolKey": "L"
@@ -95,8 +95,8 @@
           "id": "x_obj",
           "label": "Расстояние до предмета l",
           "unit": "м",
-          "min": 1.0,
-          "max": 3.0,
+          "min": 1,
+          "max": 3,
           "step": 0.25,
           "default": 1.5,
           "symbolKey": "l"
@@ -141,15 +141,45 @@
       "prompt": "Собери формулу высоты тени H от точечного источника света.",
       "targetLeftLatex": "\\htmlClass{sym-H}{H} =",
       "tokens": [
-        { "id": "h", "latex": "\\htmlClass{sym-h}{h}", "symbolKey": "h" },
-        { "id": "mul", "latex": "\\cdot" },
-        { "id": "L", "latex": "\\htmlClass{sym-L}{L}", "symbolKey": "L" },
-        { "id": "div", "latex": "\\div" },
-        { "id": "l", "latex": "\\htmlClass{sym-l}{l}", "symbolKey": "l" }
+        {
+          "id": "h",
+          "latex": "\\htmlClass{sym-h}{h}",
+          "symbolKey": "h"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        },
+        {
+          "id": "L",
+          "latex": "\\htmlClass{sym-L}{L}",
+          "symbolKey": "L"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        },
+        {
+          "id": "l",
+          "latex": "\\htmlClass{sym-l}{l}",
+          "symbolKey": "l"
+        }
       ],
       "validTokenSequences": [
-        ["h", "mul", "L", "div", "l"],
-        ["L", "mul", "h", "div", "l"]
+        [
+          "h",
+          "mul",
+          "L",
+          "div",
+          "l"
+        ],
+        [
+          "L",
+          "mul",
+          "h",
+          "div",
+          "l"
+        ]
       ],
       "hint": "Умножь высоту предмета h на отношение L / l.",
       "successMessage": "Верно! H = h · L ÷ l.",
@@ -159,15 +189,45 @@
           "prompt": "Вырази высоту тени H через h, L и l.",
           "targetLeftLatex": "\\htmlClass{sym-H}{H} =",
           "tokens": [
-            { "id": "h", "latex": "\\htmlClass{sym-h}{h}", "symbolKey": "h" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "L", "latex": "\\htmlClass{sym-L}{L}", "symbolKey": "L" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "l", "latex": "\\htmlClass{sym-l}{l}", "symbolKey": "l" }
+            {
+              "id": "h",
+              "latex": "\\htmlClass{sym-h}{h}",
+              "symbolKey": "h"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "L",
+              "latex": "\\htmlClass{sym-L}{L}",
+              "symbolKey": "L"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "l",
+              "latex": "\\htmlClass{sym-l}{l}",
+              "symbolKey": "l"
+            }
           ],
           "validTokenSequences": [
-            ["h", "mul", "L", "div", "l"],
-            ["L", "mul", "h", "div", "l"]
+            [
+              "h",
+              "mul",
+              "L",
+              "div",
+              "l"
+            ],
+            [
+              "L",
+              "mul",
+              "h",
+              "div",
+              "l"
+            ]
           ],
           "hint": "Во сколько раз экран дальше предмета (L/l), во столько раз тень выше h.",
           "successMessage": "Верно! H = h · L ÷ l."
@@ -177,15 +237,45 @@
           "prompt": "Вырази высоту предмета h через высоту тени H, l и L.",
           "targetLeftLatex": "\\htmlClass{sym-h}{h} =",
           "tokens": [
-            { "id": "H", "latex": "\\htmlClass{sym-H}{H}", "symbolKey": "H" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "l", "latex": "\\htmlClass{sym-l}{l}", "symbolKey": "l" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "L", "latex": "\\htmlClass{sym-L}{L}", "symbolKey": "L" }
+            {
+              "id": "H",
+              "latex": "\\htmlClass{sym-H}{H}",
+              "symbolKey": "H"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "l",
+              "latex": "\\htmlClass{sym-l}{l}",
+              "symbolKey": "l"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "L",
+              "latex": "\\htmlClass{sym-L}{L}",
+              "symbolKey": "L"
+            }
           ],
           "validTokenSequences": [
-            ["H", "mul", "l", "div", "L"],
-            ["l", "mul", "H", "div", "L"]
+            [
+              "H",
+              "mul",
+              "l",
+              "div",
+              "L"
+            ],
+            [
+              "l",
+              "mul",
+              "H",
+              "div",
+              "L"
+            ]
           ],
           "hint": "Умножь высоту тени H на отношение l / L.",
           "successMessage": "Точно! h = H · l ÷ L."
@@ -198,12 +288,36 @@
       "title": "Высота тени по подобию треугольников",
       "prompt": "Точечный фонарь освещает щит высотой h = {{h}} м, стоящий на расстоянии l = {{l}} м от него. Экран находится на расстоянии L = {{L}} м от фонаря. Найди высоту тени H на экране в метрах (м).",
       "params": [
-        { "name": "h", "values": [1.5, 2, 3] },
-        { "name": "l", "values": [1, 2] },
-        { "name": "L", "values": [4, 6, 8] }
+        {
+          "name": "h",
+          "values": [
+            1.5,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "l",
+          "values": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "L",
+          "values": [
+            4,
+            6,
+            8
+          ]
+        }
       ],
       "intermediates": [
-        { "id": "ratio", "expr": "L / l", "precision": 1 }
+        {
+          "id": "ratio",
+          "expr": "L / l",
+          "precision": 1
+        }
       ],
       "answerExpr": "h * (L / l)",
       "tolerance": 0.1,

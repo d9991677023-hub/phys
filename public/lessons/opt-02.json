@@ -9,42 +9,42 @@
     "Phi": {
       "name": "Световой поток",
       "unit": "лм",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Мощность светового излучения, оцениваемая по зрительному ощущению человека (люмен).",
       "latex": "\\Phi"
     },
     "I": {
       "name": "Сила света",
       "unit": "кд",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Световой поток, приходящийся на единицу телесного угла: I = Φ / Ω (кандела).",
       "latex": "I"
     },
     "Omega": {
       "name": "Телесный угол",
       "unit": "ср",
-      "color": "#94a3b8",
+      "color": "#64748b",
       "hint": "Пространственный угол (стерадиан). Полная сфера вокруг источника равна 4π ср.",
       "latex": "\\Omega"
     },
     "E": {
       "name": "Освещённость",
       "unit": "лк",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Световой поток на единицу освещаемой площади: E = Φ / S = I·cos(α) / r² (люкс).",
       "latex": "E"
     },
     "alpha": {
       "name": "Угол падения лучей",
       "unit": "°",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Угол между световым лучом и нормалью (перпендикуляром) к поверхности.",
       "latex": "\\alpha"
     },
     "r": {
       "name": "Расстояние от источника",
       "unit": "м",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Расстояние от точечной лампы до освещаемой площадки.",
       "latex": "r"
     }
@@ -108,10 +108,10 @@
           "id": "r",
           "label": "Расстояние r",
           "unit": "м",
-          "min": 1.0,
-          "max": 4.0,
+          "min": 1,
+          "max": 4,
           "step": 0.5,
-          "default": 2.0,
+          "default": 2,
           "symbolKey": "r"
         },
         {
@@ -127,7 +127,7 @@
       ],
       "liveOutputs": [
         {
-          "id": "E",
+          "id": "illum",
           "label": "Освещённость E",
           "unit": "лк",
           "expr": "(I * cos(alpha * PI / 180)) / (r * r)",
@@ -153,7 +153,7 @@
       ],
       "goal": {
         "prompt": "Подбери расстояние r и угол α так, чтобы освещённость площадки стала E = 50 лк (±5 лк).",
-        "expr": "abs(E - 50) <= 5",
+        "expr": "abs(illum - 50) <= 5",
         "successMessage": "Точно! Например, при r = 2,0 м и α = 60° (cos 60° = 0,5) освещённость составляет ровно 50 лк."
       }
     },
@@ -164,15 +164,44 @@
       "prompt": "Собери формулу освещённости E через силу света I, cos(α) и расстояние r.",
       "targetLeftLatex": "\\htmlClass{sym-E}{E} =",
       "tokens": [
-        { "id": "I", "latex": "\\htmlClass{sym-I}{I}", "symbolKey": "I" },
-        { "id": "mul", "latex": "\\cdot" },
-        { "id": "cosa", "latex": "\\cos\\htmlClass{sym-alpha}{\\alpha}" },
-        { "id": "div", "latex": "\\div" },
-        { "id": "r2", "latex": "\\htmlClass{sym-r}{r}^2", "symbolKey": "r" }
+        {
+          "id": "I",
+          "latex": "\\htmlClass{sym-I}{I}",
+          "symbolKey": "I"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        },
+        {
+          "id": "cosa",
+          "latex": "\\cos\\htmlClass{sym-alpha}{\\alpha}"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        },
+        {
+          "id": "r2",
+          "latex": "\\htmlClass{sym-r}{r}^2",
+          "symbolKey": "r"
+        }
       ],
       "validTokenSequences": [
-        ["I", "mul", "cosa", "div", "r2"],
-        ["cosa", "mul", "I", "div", "r2"]
+        [
+          "I",
+          "mul",
+          "cosa",
+          "div",
+          "r2"
+        ],
+        [
+          "cosa",
+          "mul",
+          "I",
+          "div",
+          "r2"
+        ]
       ],
       "hint": "Умножь силу света I на cos(α) и раздели на квадрат расстояния r².",
       "successMessage": "Верно! E = I · cos(α) ÷ r².",
@@ -182,15 +211,44 @@
           "prompt": "Собери закон освещённости E через I, cos(α) и r².",
           "targetLeftLatex": "\\htmlClass{sym-E}{E} =",
           "tokens": [
-            { "id": "I", "latex": "\\htmlClass{sym-I}{I}", "symbolKey": "I" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "cosa", "latex": "\\cos\\htmlClass{sym-alpha}{\\alpha}" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "r2", "latex": "\\htmlClass{sym-r}{r}^2", "symbolKey": "r" }
+            {
+              "id": "I",
+              "latex": "\\htmlClass{sym-I}{I}",
+              "symbolKey": "I"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "cosa",
+              "latex": "\\cos\\htmlClass{sym-alpha}{\\alpha}"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "r2",
+              "latex": "\\htmlClass{sym-r}{r}^2",
+              "symbolKey": "r"
+            }
           ],
           "validTokenSequences": [
-            ["I", "mul", "cosa", "div", "r2"],
-            ["cosa", "mul", "I", "div", "r2"]
+            [
+              "I",
+              "mul",
+              "cosa",
+              "div",
+              "r2"
+            ],
+            [
+              "cosa",
+              "mul",
+              "I",
+              "div",
+              "r2"
+            ]
           ],
           "hint": "Умножь I на cos(α) и раздели на r².",
           "successMessage": "Верно! E = I · cos(α) ÷ r²."
@@ -200,13 +258,31 @@
           "prompt": "Собери определение силы света I через световой поток Φ и телесный угол Ω.",
           "targetLeftLatex": "\\htmlClass{sym-I}{I} =",
           "tokens": [
-            { "id": "Phi", "latex": "\\htmlClass{sym-Phi}{\\Phi}", "symbolKey": "Phi" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "Omega", "latex": "\\htmlClass{sym-Omega}{\\Omega}", "symbolKey": "Omega" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "Phi",
+              "latex": "\\htmlClass{sym-Phi}{\\Phi}",
+              "symbolKey": "Phi"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "Omega",
+              "latex": "\\htmlClass{sym-Omega}{\\Omega}",
+              "symbolKey": "Omega"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["Phi", "div", "Omega"]
+            [
+              "Phi",
+              "div",
+              "Omega"
+            ]
           ],
           "hint": "Раздели световой поток Φ на телесный угол Ω.",
           "successMessage": "Точно! I = Φ ÷ Ω."
@@ -219,16 +295,47 @@
       "title": "Расчёт освещённости площадки",
       "prompt": "Точечный источник силой света I = {{I}} кд освещает площадку на расстоянии r = {{r}} м. Лучи падают под углом α = {{alpha}}° к нормали. Найди освещённость площадки E в люксах (лк).",
       "params": [
-        { "name": "I", "values": [200, 400, 600, 800] },
-        { "name": "r", "values": [1, 2, 4] },
-        { "name": "alpha", "values": [0, 30, 45, 60] }
+        {
+          "name": "I",
+          "values": [
+            200,
+            400,
+            600,
+            800
+          ]
+        },
+        {
+          "name": "r",
+          "values": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "name": "alpha",
+          "values": [
+            0,
+            30,
+            45,
+            60
+          ]
+        }
       ],
       "intermediates": [
-        { "id": "r_sq", "expr": "r * r", "precision": 0 },
-        { "id": "cos_a", "expr": "cos(alpha * PI / 180)", "precision": 2 }
+        {
+          "id": "r_sq",
+          "expr": "r * r",
+          "precision": 0
+        },
+        {
+          "id": "cos_a",
+          "expr": "cos(alpha * PI / 180)",
+          "precision": 2
+        }
       ],
       "answerExpr": "(I * cos(alpha * PI / 180)) / (r * r)",
-      "tolerance": 1.0,
+      "tolerance": 1,
       "precision": 1,
       "unit": "лк",
       "solutionSteps": [

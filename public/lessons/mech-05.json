@@ -9,91 +9,91 @@
     "A": {
       "name": "Механическая работа",
       "unit": "Дж",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Скалярное произведение силы и перемещения: A = F·s·cos α.",
       "latex": "A"
     },
     "N": {
       "name": "Мощность",
       "unit": "Вт",
-      "color": "#f472b6",
+      "color": "#ec4899",
       "hint": "Скорость выполнения работы: N = A / t (1 Вт = 1 Дж/с).",
       "latex": "N"
     },
     "F": {
       "name": "Сила",
       "unit": "Н",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Модуль силы, совершающей работу над телом.",
       "latex": "F"
     },
     "s": {
       "name": "Перемещение",
       "unit": "м",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Длина вектора перемещения тела за рассматриваемое время.",
       "latex": "s"
     },
     "alpha": {
       "name": "Угол между силой и перемещением",
       "unit": "°",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "При α < 90° работа положительна, при α = 90° равна 0, при α > 90° отрицательна.",
       "latex": "\\alpha"
     },
     "t": {
       "name": "Время",
       "unit": "с",
-      "color": "#a78bfa",
+      "color": "#8b5cf6",
       "hint": "Время, за которое совершена работа.",
       "latex": "t"
     },
     "m": {
       "name": "Масса тела",
       "unit": "кг",
-      "color": "#e2e8f0",
+      "color": "#64748b",
       "hint": "Масса движущейся тележки.",
       "latex": "m"
     },
     "g": {
       "name": "Ускорение свободного падения",
       "unit": "м/с²",
-      "color": "#60a5fa",
+      "color": "#3b82f6",
       "hint": "У поверхности Земли принимаем g ≈ 10 м/с² (точное значение 9,81 м/с²).",
       "latex": "g"
     },
     "h": {
       "name": "Высота",
       "unit": "м",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Высота тела над выбранным нулевым уровнем потенциальной энергии.",
       "latex": "h"
     },
     "v": {
       "name": "Скорость",
       "unit": "м/с",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Скорость тела: у основания гладкой горки v = √(2gh).",
       "latex": "v"
     },
     "Ek": {
       "name": "Кинетическая энергия",
       "unit": "Дж",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Энергия движения: Ek = mv² / 2.",
       "latex": "E_k"
     },
     "Ep": {
       "name": "Потенциальная энергия",
       "unit": "Дж",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Энергия положения в поле тяжести: Ep = mgh.",
       "latex": "E_p"
     },
     "Q": {
       "name": "Потери на трение (тепло)",
       "unit": "Дж",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Часть механической энергии, перешедшая во внутреннюю энергию из-за трения.",
       "latex": "Q"
     }
@@ -224,13 +224,31 @@
       "prompt": "Собери формулу механической мощности N.",
       "targetLeftLatex": "\\htmlClass{sym-N}{N} =",
       "tokens": [
-        { "id": "A", "latex": "\\htmlClass{sym-A}{A}", "symbolKey": "A" },
-        { "id": "div", "latex": "\\div" },
-        { "id": "t", "latex": "\\htmlClass{sym-t}{t}", "symbolKey": "t" },
-        { "id": "mul", "latex": "\\cdot" }
+        {
+          "id": "A",
+          "latex": "\\htmlClass{sym-A}{A}",
+          "symbolKey": "A"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        },
+        {
+          "id": "t",
+          "latex": "\\htmlClass{sym-t}{t}",
+          "symbolKey": "t"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        }
       ],
       "validTokenSequences": [
-        ["A", "div", "t"]
+        [
+          "A",
+          "div",
+          "t"
+        ]
       ],
       "hint": "Мощность — это работа, выполненная за единицу времени.",
       "successMessage": "Верно! N = A ÷ t.",
@@ -240,13 +258,31 @@
           "prompt": "Собери формулу мощности N через работу и время.",
           "targetLeftLatex": "\\htmlClass{sym-N}{N} =",
           "tokens": [
-            { "id": "A", "latex": "\\htmlClass{sym-A}{A}", "symbolKey": "A" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "t", "latex": "\\htmlClass{sym-t}{t}", "symbolKey": "t" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "A",
+              "latex": "\\htmlClass{sym-A}{A}",
+              "symbolKey": "A"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "t",
+              "latex": "\\htmlClass{sym-t}{t}",
+              "symbolKey": "t"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["A", "div", "t"]
+            [
+              "A",
+              "div",
+              "t"
+            ]
           ],
           "hint": "Раздели работу A на время t.",
           "successMessage": "Верно! N = A ÷ t."
@@ -256,15 +292,44 @@
           "prompt": "Собери формулу кинетической энергии Ek.",
           "targetLeftLatex": "\\htmlClass{sym-Ek}{E_k} =",
           "tokens": [
-            { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "v2", "latex": "\\htmlClass{sym-v}{v}^2", "symbolKey": "v" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "two", "latex": "2" }
+            {
+              "id": "m",
+              "latex": "\\htmlClass{sym-m}{m}",
+              "symbolKey": "m"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "v2",
+              "latex": "\\htmlClass{sym-v}{v}^2",
+              "symbolKey": "v"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "two",
+              "latex": "2"
+            }
           ],
           "validTokenSequences": [
-            ["m", "mul", "v2", "div", "two"],
-            ["v2", "mul", "m", "div", "two"]
+            [
+              "m",
+              "mul",
+              "v2",
+              "div",
+              "two"
+            ],
+            [
+              "v2",
+              "mul",
+              "m",
+              "div",
+              "two"
+            ]
           ],
           "hint": "Произведение массы на квадрат скорости, делённое пополам.",
           "successMessage": "Точно! Ek = m·v² ÷ 2."
@@ -274,16 +339,49 @@
           "prompt": "Собери формулу механической работы A постоянной силы под углом α.",
           "targetLeftLatex": "\\htmlClass{sym-A}{A} =",
           "tokens": [
-            { "id": "F", "latex": "\\htmlClass{sym-F}{F}", "symbolKey": "F" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "s", "latex": "\\htmlClass{sym-s}{s}", "symbolKey": "s" },
-            { "id": "cos", "latex": "\\cos\\htmlClass{sym-alpha}{\\alpha}", "symbolKey": "alpha" },
-            { "id": "sin", "latex": "\\sin\\htmlClass{sym-alpha}{\\alpha}", "symbolKey": "alpha" }
+            {
+              "id": "F",
+              "latex": "\\htmlClass{sym-F}{F}",
+              "symbolKey": "F"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "s",
+              "latex": "\\htmlClass{sym-s}{s}",
+              "symbolKey": "s"
+            },
+            {
+              "id": "cos",
+              "latex": "\\cos\\htmlClass{sym-alpha}{\\alpha}",
+              "symbolKey": "alpha"
+            },
+            {
+              "id": "sin",
+              "latex": "\\sin\\htmlClass{sym-alpha}{\\alpha}",
+              "symbolKey": "alpha"
+            }
           ],
           "validTokenSequences": [
-            ["F", "mul", "s", "cos"],
-            ["F", "s", "cos"],
-            ["F", "mul", "cos", "s"]
+            [
+              "F",
+              "mul",
+              "s",
+              "cos"
+            ],
+            [
+              "F",
+              "s",
+              "cos"
+            ],
+            [
+              "F",
+              "mul",
+              "cos",
+              "s"
+            ]
           ],
           "hint": "Нужна составляющая силы вдоль перемещения — это косинус угла.",
           "successMessage": "Отлично! A = F·s·cos α."
@@ -296,13 +394,26 @@
       "title": "Скорость у основания горки",
       "prompt": "Тележка стартует из состояния покоя с гладкой горки (без трения) высотой h = {{h}} м. Приняв g = {{g}} м/с², найди её скорость v у основания горки.",
       "params": [
-        { "name": "h", "values": [5, 7.2, 12.8, 20, 45] }
+        {
+          "name": "h",
+          "values": [
+            5,
+            7.2,
+            12.8,
+            20,
+            45
+          ]
+        }
       ],
       "constants": {
         "g": 10
       },
       "intermediates": [
-        { "id": "twoGH", "expr": "2 * g * h", "precision": 0 }
+        {
+          "id": "twoGH",
+          "expr": "2 * g * h",
+          "precision": 0
+        }
       ],
       "answerExpr": "sqrt(2 * g * h)",
       "tolerance": 0.1,

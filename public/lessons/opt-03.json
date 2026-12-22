@@ -9,63 +9,63 @@
     "alpha": {
       "name": "Угол падения",
       "unit": "°",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Угол между падающим лучом и перпендикуляром (нормалью) к границе сред.",
       "latex": "\\alpha"
     },
     "gamma": {
       "name": "Угол отражения",
       "unit": "°",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Всегда равен углу падения: γ = α.",
       "latex": "\\gamma"
     },
     "beta": {
       "name": "Угол преломления",
       "unit": "°",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Угол между преломлённым лучом и нормалью во второй среде.",
       "latex": "\\beta"
     },
     "n1": {
       "name": "Показатель преломления среды 1",
       "unit": "б/р",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Отношение скорости света в вакууме к скорости в первой среде: n₁ = c / v₁.",
       "latex": "n_1"
     },
     "n2": {
       "name": "Показатель преломления среды 2",
       "unit": "б/р",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Оптическая плотность второй среды (воздух ≈ 1,0, вода ≈ 1,33, стекло ≈ 1,5).",
       "latex": "n_2"
     },
     "n": {
       "name": "Показатель преломления",
       "unit": "б/р",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Показывает, во сколько раз скорость света в среде меньше скорости в вакууме.",
       "latex": "n"
     },
     "c": {
       "name": "Скорость света в вакууме",
       "unit": "км/с",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "c ≈ 300 000 км/с = 3·10⁸ м/с.",
       "latex": "c"
     },
     "v": {
       "name": "Скорость света в среде",
       "unit": "км/с",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "В любой прозрачной среде свет распространяется медленнее: v = c / n.",
       "latex": "v"
     },
     "alpha0": {
       "name": "Предельный угол ПВО",
       "unit": "°",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Минимальный угол падения, при котором наступает полное внутреннее отражение: sin(α₀) = n₂ / n₁.",
       "latex": "\\alpha_0"
     }
@@ -123,7 +123,7 @@
       "mode": "explore",
       "initialParams": {
         "n1": 1.5,
-        "n2": 1.0
+        "n2": 1
       },
       "controls": [
         {
@@ -155,7 +155,7 @@
           "symbolKey": "alpha0"
         },
         {
-          "id": "gamma",
+          "id": "gamma_deg",
           "label": "Отражение γ",
           "unit": "°",
           "expr": "alpha",
@@ -176,13 +176,30 @@
       "prompt": "Собери синус предельного угла полного внутреннего отражения на границе среда → воздух.",
       "targetLeftLatex": "\\sin\\htmlClass{sym-alpha0}{\\alpha_0} =",
       "tokens": [
-        { "id": "one", "latex": "1" },
-        { "id": "div", "latex": "\\div" },
-        { "id": "n", "latex": "\\htmlClass{sym-n}{n}", "symbolKey": "n" },
-        { "id": "mul", "latex": "\\cdot" }
+        {
+          "id": "one",
+          "latex": "1"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        },
+        {
+          "id": "n",
+          "latex": "\\htmlClass{sym-n}{n}",
+          "symbolKey": "n"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        }
       ],
       "validTokenSequences": [
-        ["one", "div", "n"]
+        [
+          "one",
+          "div",
+          "n"
+        ]
       ],
       "hint": "Поскольку для воздуха n₂ = 1, sin(α₀) = 1 / n.",
       "successMessage": "Верно! sin(α₀) = 1 ÷ n.",
@@ -192,13 +209,30 @@
           "prompt": "Собери формулу синуса предельного угла α₀ на границе среда → воздух.",
           "targetLeftLatex": "\\sin\\htmlClass{sym-alpha0}{\\alpha_0} =",
           "tokens": [
-            { "id": "one", "latex": "1" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "n", "latex": "\\htmlClass{sym-n}{n}", "symbolKey": "n" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "one",
+              "latex": "1"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "n",
+              "latex": "\\htmlClass{sym-n}{n}",
+              "symbolKey": "n"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["one", "div", "n"]
+            [
+              "one",
+              "div",
+              "n"
+            ]
           ],
           "hint": "Раздели показатель преломления воздуха (1) на n среды.",
           "successMessage": "Верно! sin(α₀) = 1 ÷ n."
@@ -208,13 +242,31 @@
           "prompt": "Собери определение показателя преломления n через c и v.",
           "targetLeftLatex": "\\htmlClass{sym-n}{n} =",
           "tokens": [
-            { "id": "c", "latex": "\\htmlClass{sym-c}{c}", "symbolKey": "c" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "v", "latex": "\\htmlClass{sym-v}{v}", "symbolKey": "v" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "c",
+              "latex": "\\htmlClass{sym-c}{c}",
+              "symbolKey": "c"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "v",
+              "latex": "\\htmlClass{sym-v}{v}",
+              "symbolKey": "v"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["c", "div", "v"]
+            [
+              "c",
+              "div",
+              "v"
+            ]
           ],
           "hint": "Раздели скорость света в вакууме c на скорость в среде v.",
           "successMessage": "Точно! n = c ÷ v."
@@ -224,13 +276,31 @@
           "prompt": "Собери отношение sin(α) ÷ sin(β) через показатели преломления n₂ и n₁.",
           "targetLeftLatex": "\\frac{\\sin\\htmlClass{sym-alpha}{\\alpha}}{\\sin\\htmlClass{sym-beta}{\\beta}} =",
           "tokens": [
-            { "id": "n2", "latex": "\\htmlClass{sym-n2}{n_2}", "symbolKey": "n2" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "n1", "latex": "\\htmlClass{sym-n1}{n_1}", "symbolKey": "n1" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "n2",
+              "latex": "\\htmlClass{sym-n2}{n_2}",
+              "symbolKey": "n2"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "n1",
+              "latex": "\\htmlClass{sym-n1}{n_1}",
+              "symbolKey": "n1"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["n2", "div", "n1"]
+            [
+              "n2",
+              "div",
+              "n1"
+            ]
           ],
           "hint": "Из n₁·sin(α) = n₂·sin(β) раздели обе части на n₁·sin(β).",
           "successMessage": "Отлично! sin(α)/sin(β) = n₂ ÷ n₁."
@@ -243,10 +313,22 @@
       "title": "Предельный угол полного отражения",
       "prompt": "Луч света выходит из прозрачной среды с показателем преломления n = {{n}} в воздух (n₂ = 1,0). Найди предельный угол полного внутреннего отражения α₀ в градусах (°).",
       "params": [
-        { "name": "n", "values": [1.25, 1.5, 2.0, 2.4] }
+        {
+          "name": "n",
+          "values": [
+            1.25,
+            1.5,
+            2,
+            2.4
+          ]
+        }
       ],
       "intermediates": [
-        { "id": "invN", "expr": "1 / n", "precision": 3 }
+        {
+          "id": "invN",
+          "expr": "1 / n",
+          "precision": 3
+        }
       ],
       "answerExpr": "asin(1 / n) * (180 / PI)",
       "tolerance": 0.8,

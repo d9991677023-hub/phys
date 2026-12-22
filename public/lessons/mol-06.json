@@ -9,56 +9,56 @@
     "F": {
       "name": "Сила поверхностного натяжения",
       "unit": "Н",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Действует по касательной к поверхности жидкости вдоль границы длиной l и стремится сжать площадь плёнки.",
       "latex": "F"
     },
     "sigma": {
       "name": "Коэффициент поверхностного натяжения",
       "unit": "Н/м",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Зависит от природы жидкости и температуры. Для воды при 20 °C σ ≈ 0,073 Н/м.",
       "latex": "\\sigma"
     },
     "l": {
       "name": "Длина границы поверхности",
       "unit": "м",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Для круглой трубки радиуса r длина линии соприкосновения l = 2πr.",
       "latex": "l"
     },
     "h": {
       "name": "Высота столба жидкости",
       "unit": "мм (или м)",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Высота подъёма (или опускания при несмачивании) жидкости в тонком капилляре.",
       "latex": "h"
     },
     "rho": {
       "name": "Плотность жидкости",
       "unit": "кг/м³",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Для воды ρ = 1000 кг/м³.",
       "latex": "\\rho"
     },
     "g": {
       "name": "Ускорение свободного падения",
       "unit": "м/с²",
-      "color": "#94a3b8",
+      "color": "#64748b",
       "hint": "В задачах используем g = 9,81 м/с².",
       "latex": "g"
     },
     "r": {
       "name": "Радиус капилляра",
       "unit": "мм (или м)",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Чем тоньше капилляр (меньше r), тем выше поднимается в нём смачивающая жидкость.",
       "latex": "r"
     },
     "theta": {
       "name": "Краевой угол смачивания",
       "unit": "°",
-      "color": "#f472b6",
+      "color": "#ec4899",
       "hint": "При θ < 90° жидкость смачивает стенки (мениск вогнутый), при θ > 90° — не смачивает (мениск выпуклый).",
       "latex": "\\theta"
     }
@@ -126,7 +126,7 @@
           "label": "Радиус капилляра r",
           "unit": "мм",
           "min": 0.2,
-          "max": 2.0,
+          "max": 2,
           "step": 0.05,
           "default": 1.2,
           "symbolKey": "r"
@@ -171,13 +171,29 @@
       "prompt": "Собери формулу высоты подъёма смачивающей жидкости в капилляре h.",
       "targetLeftLatex": "\\htmlClass{sym-h}{h} =",
       "tokens": [
-        { "id": "top", "latex": "2\\htmlClass{sym-sigma}{\\sigma}" },
-        { "id": "div", "latex": "\\div" },
-        { "id": "bot", "latex": "(\\htmlClass{sym-rho}{\\rho}\\htmlClass{sym-g}{g}\\htmlClass{sym-r}{r})" },
-        { "id": "mul", "latex": "\\cdot" }
+        {
+          "id": "top",
+          "latex": "2\\htmlClass{sym-sigma}{\\sigma}"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        },
+        {
+          "id": "bot",
+          "latex": "(\\htmlClass{sym-rho}{\\rho}\\htmlClass{sym-g}{g}\\htmlClass{sym-r}{r})"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        }
       ],
       "validTokenSequences": [
-        ["top", "div", "bot"]
+        [
+          "top",
+          "div",
+          "bot"
+        ]
       ],
       "hint": "Раздели 2σ на произведение плотности ρ, g и радиуса капилляра r.",
       "successMessage": "Верно! h = 2σ ÷ (ρgr).",
@@ -187,13 +203,29 @@
           "prompt": "Собери формулу высоты подъёма смачивающей жидкости в капилляре h.",
           "targetLeftLatex": "\\htmlClass{sym-h}{h} =",
           "tokens": [
-            { "id": "top", "latex": "2\\htmlClass{sym-sigma}{\\sigma}" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "bot", "latex": "(\\htmlClass{sym-rho}{\\rho}\\htmlClass{sym-g}{g}\\htmlClass{sym-r}{r})" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "top",
+              "latex": "2\\htmlClass{sym-sigma}{\\sigma}"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "bot",
+              "latex": "(\\htmlClass{sym-rho}{\\rho}\\htmlClass{sym-g}{g}\\htmlClass{sym-r}{r})"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["top", "div", "bot"]
+            [
+              "top",
+              "div",
+              "bot"
+            ]
           ],
           "hint": "Высота прямо пропорциональна σ и обратно пропорциональна ρ, g и r.",
           "successMessage": "Верно! h = 2σ ÷ (ρgr)."
@@ -203,14 +235,36 @@
           "prompt": "Собери формулу силы поверхностного натяжения F.",
           "targetLeftLatex": "\\htmlClass{sym-F}{F} =",
           "tokens": [
-            { "id": "sigma", "latex": "\\htmlClass{sym-sigma}{\\sigma}", "symbolKey": "sigma" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "l", "latex": "\\htmlClass{sym-l}{l}", "symbolKey": "l" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "sigma",
+              "latex": "\\htmlClass{sym-sigma}{\\sigma}",
+              "symbolKey": "sigma"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "l",
+              "latex": "\\htmlClass{sym-l}{l}",
+              "symbolKey": "l"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["sigma", "mul", "l"],
-            ["l", "mul", "sigma"]
+            [
+              "sigma",
+              "mul",
+              "l"
+            ],
+            [
+              "l",
+              "mul",
+              "sigma"
+            ]
           ],
           "hint": "Умножь коэффициент поверхностного натяжения σ на длину границы l.",
           "successMessage": "Точно! F = σ · l."
@@ -220,13 +274,31 @@
           "prompt": "Вырази коэффициент поверхностного натяжения σ через силу F и длину границы l.",
           "targetLeftLatex": "\\htmlClass{sym-sigma}{\\sigma} =",
           "tokens": [
-            { "id": "F", "latex": "\\htmlClass{sym-F}{F}", "symbolKey": "F" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "l", "latex": "\\htmlClass{sym-l}{l}", "symbolKey": "l" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "F",
+              "latex": "\\htmlClass{sym-F}{F}",
+              "symbolKey": "F"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "l",
+              "latex": "\\htmlClass{sym-l}{l}",
+              "symbolKey": "l"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["F", "div", "l"]
+            [
+              "F",
+              "div",
+              "l"
+            ]
           ],
           "hint": "Раздели силу натяжения F на длину границы l.",
           "successMessage": "Отлично! σ = F ÷ l."
@@ -239,7 +311,20 @@
       "title": "Высота подъёма воды в капилляре",
       "prompt": "Стеклянный капилляр внутренним радиусом r = {{r}} мм опустили в воду (σ = 0,073 Н/м, ρ = 1000 кг/м³, g = 9,81 м/с², полное смачивание θ = 0°). На какую высоту h поднимется вода? Ответ дай в миллиметрах (мм).",
       "params": [
-        { "name": "r", "values": [0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0, 1.2] }
+        {
+          "name": "r",
+          "values": [
+            0.2,
+            0.25,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.8,
+            1,
+            1.2
+          ]
+        }
       ],
       "constants": {
         "sigma": 0.073,
@@ -247,7 +332,11 @@
         "g": 9.81
       },
       "intermediates": [
-        { "id": "r_m", "expr": "r / 1000", "precision": 4 }
+        {
+          "id": "r_m",
+          "expr": "r / 1000",
+          "precision": 4
+        }
       ],
       "answerExpr": "((2 * sigma) / (rho * g * (r / 1000))) * 1000",
       "tolerance": 0.8,

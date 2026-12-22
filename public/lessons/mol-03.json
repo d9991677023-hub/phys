@@ -9,35 +9,35 @@
     "p": {
       "name": "Давление газа",
       "unit": "Па (или кПа)",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Сила давления газа на единицу площади стенок сосуда.",
       "latex": "p"
     },
     "V": {
       "name": "Объём газа",
       "unit": "м³ (или л)",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "В системе СИ объём измеряется в кубических метрах: 1 л = 10⁻³ м³ = 0,001 м³.",
       "latex": "V"
     },
     "nu": {
       "name": "Количество вещества",
       "unit": "моль",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Число молей идеального газа в замкнутом сосуде.",
       "latex": "\\nu"
     },
     "R": {
       "name": "Универсальная газовая постоянная",
       "unit": "Дж/(моль·К)",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Фундаментальная константа: R = 8,31 Дж/(моль·К).",
       "latex": "R"
     },
     "T": {
       "name": "Абсолютная температура",
       "unit": "К",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Температура по шкале Кельвина: T = t + 273.",
       "latex": "T"
     }
@@ -160,13 +160,30 @@
       "prompt": "Вырази давление газа p из уравнения Менделеева–Клапейрона.",
       "targetLeftLatex": "\\htmlClass{sym-p}{p} =",
       "tokens": [
-        { "id": "nuRT", "latex": "\\htmlClass{sym-nu}{\\nu}\\htmlClass{sym-R}{R}\\htmlClass{sym-T}{T}" },
-        { "id": "div", "latex": "\\div" },
-        { "id": "V", "latex": "\\htmlClass{sym-V}{V}", "symbolKey": "V" },
-        { "id": "mul", "latex": "\\cdot" }
+        {
+          "id": "nuRT",
+          "latex": "\\htmlClass{sym-nu}{\\nu}\\htmlClass{sym-R}{R}\\htmlClass{sym-T}{T}"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        },
+        {
+          "id": "V",
+          "latex": "\\htmlClass{sym-V}{V}",
+          "symbolKey": "V"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        }
       ],
       "validTokenSequences": [
-        ["nuRT", "div", "V"]
+        [
+          "nuRT",
+          "div",
+          "V"
+        ]
       ],
       "hint": "Из pV = νRT вырази p делением правой части на объём V.",
       "successMessage": "Верно! p = νRT ÷ V.",
@@ -176,13 +193,30 @@
           "prompt": "Вырази давление газа p из уравнения Менделеева–Клапейрона.",
           "targetLeftLatex": "\\htmlClass{sym-p}{p} =",
           "tokens": [
-            { "id": "nuRT", "latex": "\\htmlClass{sym-nu}{\\nu}\\htmlClass{sym-R}{R}\\htmlClass{sym-T}{T}" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "V", "latex": "\\htmlClass{sym-V}{V}", "symbolKey": "V" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "nuRT",
+              "latex": "\\htmlClass{sym-nu}{\\nu}\\htmlClass{sym-R}{R}\\htmlClass{sym-T}{T}"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "V",
+              "latex": "\\htmlClass{sym-V}{V}",
+              "symbolKey": "V"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["nuRT", "div", "V"]
+            [
+              "nuRT",
+              "div",
+              "V"
+            ]
           ],
           "hint": "Раздели произведение νRT на объём V.",
           "successMessage": "Верно! p = νRT ÷ V."
@@ -192,13 +226,30 @@
           "prompt": "Вырази объём газа V через ν, R, T и давление p.",
           "targetLeftLatex": "\\htmlClass{sym-V}{V} =",
           "tokens": [
-            { "id": "nuRT", "latex": "\\htmlClass{sym-nu}{\\nu}\\htmlClass{sym-R}{R}\\htmlClass{sym-T}{T}" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "p", "latex": "\\htmlClass{sym-p}{p}", "symbolKey": "p" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "nuRT",
+              "latex": "\\htmlClass{sym-nu}{\\nu}\\htmlClass{sym-R}{R}\\htmlClass{sym-T}{T}"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "p",
+              "latex": "\\htmlClass{sym-p}{p}",
+              "symbolKey": "p"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["nuRT", "div", "p"]
+            [
+              "nuRT",
+              "div",
+              "p"
+            ]
           ],
           "hint": "Раздели νRT на давление p.",
           "successMessage": "Точно! V = νRT ÷ p."
@@ -208,13 +259,29 @@
           "prompt": "Вырази абсолютную температуру T через p, V, ν и R.",
           "targetLeftLatex": "\\htmlClass{sym-T}{T} =",
           "tokens": [
-            { "id": "pV", "latex": "\\htmlClass{sym-p}{p}\\htmlClass{sym-V}{V}" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "nuR", "latex": "(\\htmlClass{sym-nu}{\\nu}\\htmlClass{sym-R}{R})" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "pV",
+              "latex": "\\htmlClass{sym-p}{p}\\htmlClass{sym-V}{V}"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "nuR",
+              "latex": "(\\htmlClass{sym-nu}{\\nu}\\htmlClass{sym-R}{R})"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["pV", "div", "nuR"]
+            [
+              "pV",
+              "div",
+              "nuR"
+            ]
           ],
           "hint": "Раздели произведение pV на νR.",
           "successMessage": "Отлично! T = pV ÷ (νR)."
@@ -227,16 +294,43 @@
       "title": "Давление по уравнению состояния",
       "prompt": "В сосуде объёмом V = {{V}} м³ находится ν = {{nu}} моль идеального газа при температуре T = {{T}} К (R = {{R}} Дж/(моль·К)). Найди давление p в килопаскалях (кПа).",
       "params": [
-        { "name": "nu", "values": [1, 2, 4] },
-        { "name": "T", "values": [300, 400] },
-        { "name": "V", "values": [0.01, 0.02] }
+        {
+          "name": "nu",
+          "values": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "name": "T",
+          "values": [
+            300,
+            400
+          ]
+        },
+        {
+          "name": "V",
+          "values": [
+            0.01,
+            0.02
+          ]
+        }
       ],
       "constants": {
         "R": 8.31
       },
       "intermediates": [
-        { "id": "num", "expr": "nu * R * T", "precision": 1 },
-        { "id": "pPa", "expr": "nu * R * T / V", "precision": 0 }
+        {
+          "id": "num",
+          "expr": "nu * R * T",
+          "precision": 1
+        },
+        {
+          "id": "pPa",
+          "expr": "nu * R * T / V",
+          "precision": 0
+        }
       ],
       "answerExpr": "(nu * R * T / V) / 1000",
       "tolerance": 1.5,

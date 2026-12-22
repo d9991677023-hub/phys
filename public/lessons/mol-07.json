@@ -9,56 +9,56 @@
     "F": {
       "name": "Внешняя сила",
       "unit": "Н",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Сила, растягивающая или сжимающая пружину или стержень.",
       "latex": "F"
     },
     "F_el": {
       "name": "Сила упругости",
       "unit": "Н",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Возникает при деформации и всегда направлена против смещения: F_упр = −k·Δx.",
       "latex": "F_{\\text{упр}}"
     },
     "k": {
       "name": "Жёсткость пружины",
       "unit": "Н/м",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Показывает, какую силу нужно приложить, чтобы растянуть пружину на 1 метр.",
       "latex": "k"
     },
     "dx": {
       "name": "Удлинение",
       "unit": "м (или см)",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Изменение длины тела относительно его недеформированного состояния: Δx = l − l₀.",
       "latex": "\\Delta x"
     },
     "sigma": {
       "name": "Механическое напряжение",
       "unit": "Па",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Отношение силы упругости к площади поперечного сечения стержня: σ = F / S.",
       "latex": "\\sigma"
     },
     "S": {
       "name": "Площадь сечения",
       "unit": "м²",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Площадь поперечного среза деформируемого стержня или проволоки.",
       "latex": "S"
     },
     "E": {
       "name": "Модуль Юнга",
       "unit": "Па",
-      "color": "#f472b6",
+      "color": "#ec4899",
       "hint": "Характеризует упругие свойства самого материала (для стали ≈ 2·10¹¹ Па).",
       "latex": "E"
     },
     "eps": {
       "name": "Относительное удлинение",
       "unit": "б/р",
-      "color": "#94a3b8",
+      "color": "#64748b",
       "hint": "Показывает долю изменения длины: ε = Δx / l₀.",
       "latex": "\\varepsilon"
     }
@@ -173,14 +173,36 @@
       "prompt": "Собери формулу модуля силы упругости F через жёсткость k и удлинение Δx.",
       "targetLeftLatex": "\\htmlClass{sym-F}{F} =",
       "tokens": [
-        { "id": "k", "latex": "\\htmlClass{sym-k}{k}", "symbolKey": "k" },
-        { "id": "mul", "latex": "\\cdot" },
-        { "id": "dx", "latex": "\\htmlClass{sym-dx}{\\Delta x}", "symbolKey": "dx" },
-        { "id": "div", "latex": "\\div" }
+        {
+          "id": "k",
+          "latex": "\\htmlClass{sym-k}{k}",
+          "symbolKey": "k"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        },
+        {
+          "id": "dx",
+          "latex": "\\htmlClass{sym-dx}{\\Delta x}",
+          "symbolKey": "dx"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        }
       ],
       "validTokenSequences": [
-        ["k", "mul", "dx"],
-        ["dx", "mul", "k"]
+        [
+          "k",
+          "mul",
+          "dx"
+        ],
+        [
+          "dx",
+          "mul",
+          "k"
+        ]
       ],
       "hint": "Умножь жёсткость пружины k на удлинение Δx.",
       "successMessage": "Верно! F = k · Δx.",
@@ -190,14 +212,36 @@
           "prompt": "Собери формулу модуля силы упругости F через жёсткость k и удлинение Δx.",
           "targetLeftLatex": "\\htmlClass{sym-F}{F} =",
           "tokens": [
-            { "id": "k", "latex": "\\htmlClass{sym-k}{k}", "symbolKey": "k" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "dx", "latex": "\\htmlClass{sym-dx}{\\Delta x}", "symbolKey": "dx" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "k",
+              "latex": "\\htmlClass{sym-k}{k}",
+              "symbolKey": "k"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "dx",
+              "latex": "\\htmlClass{sym-dx}{\\Delta x}",
+              "symbolKey": "dx"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["k", "mul", "dx"],
-            ["dx", "mul", "k"]
+            [
+              "k",
+              "mul",
+              "dx"
+            ],
+            [
+              "dx",
+              "mul",
+              "k"
+            ]
           ],
           "hint": "Умножь жёсткость k на удлинение Δx.",
           "successMessage": "Верно! F = k · Δx."
@@ -207,13 +251,31 @@
           "prompt": "Вырази жёсткость пружины k через силу F и удлинение Δx.",
           "targetLeftLatex": "\\htmlClass{sym-k}{k} =",
           "tokens": [
-            { "id": "F", "latex": "\\htmlClass{sym-F}{F}", "symbolKey": "F" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "dx", "latex": "\\htmlClass{sym-dx}{\\Delta x}", "symbolKey": "dx" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "F",
+              "latex": "\\htmlClass{sym-F}{F}",
+              "symbolKey": "F"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "dx",
+              "latex": "\\htmlClass{sym-dx}{\\Delta x}",
+              "symbolKey": "dx"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["F", "div", "dx"]
+            [
+              "F",
+              "div",
+              "dx"
+            ]
           ],
           "hint": "Раздели приложенную силу F на удлинение Δx.",
           "successMessage": "Точно! k = F ÷ Δx."
@@ -223,13 +285,31 @@
           "prompt": "Вырази механическое напряжение σ через силу F и площадь сечения S.",
           "targetLeftLatex": "\\htmlClass{sym-sigma}{\\sigma} =",
           "tokens": [
-            { "id": "F", "latex": "\\htmlClass{sym-F}{F}", "symbolKey": "F" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "S", "latex": "\\htmlClass{sym-S}{S}", "symbolKey": "S" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "F",
+              "latex": "\\htmlClass{sym-F}{F}",
+              "symbolKey": "F"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "S",
+              "latex": "\\htmlClass{sym-S}{S}",
+              "symbolKey": "S"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["F", "div", "S"]
+            [
+              "F",
+              "div",
+              "S"
+            ]
           ],
           "hint": "Напряжение равно силе, приходящейся на единицу площади сечения.",
           "successMessage": "Отлично! σ = F ÷ S."
@@ -242,11 +322,31 @@
       "title": "Удлинение пружины по закону Гука",
       "prompt": "К пружине жёсткостью k = {{k}} Н/м приложили силу F = {{F}} Н. Найди удлинение пружины Δx в сантиметрах (см).",
       "params": [
-        { "name": "k", "values": [100, 200, 250, 400] },
-        { "name": "F", "values": [10, 20, 30, 40] }
+        {
+          "name": "k",
+          "values": [
+            100,
+            200,
+            250,
+            400
+          ]
+        },
+        {
+          "name": "F",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ]
+        }
       ],
       "intermediates": [
-        { "id": "dx_m", "expr": "F / k", "precision": 3 }
+        {
+          "id": "dx_m",
+          "expr": "F / k",
+          "precision": 3
+        }
       ],
       "answerExpr": "(F / k) * 100",
       "tolerance": 0.3,

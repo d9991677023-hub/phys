@@ -18,6 +18,7 @@
 4. Мобильный UX: ввод чисел через `type="text" inputmode="decimal"` с нормализацией `,` -> `.`. Интерфейс проектировать mobile-first (ширина 375–430 px).
 5. Надёжность: каждая задача или изменение схемы сопровождается unit-тестами.
 6. Темы и Canvas: все новые Canvas-сцены обязаны использовать `getCanvasPalette(theme)` (и `getReadableColor` для акцентных цветов из `lesson.symbols`) из `src/sims/canvasTheme.ts` и не хардкодить цвета фона, текста, осей или сетки.
+7. Безопасные имена переменных `expr-eval`: запрещено использовать зарезервированные имена `expr-eval` (`E`, `PI`, `gamma`, `min`, `max`, `log`, `abs`, `length` и др.) как ключи в `params`, `constants`, `intermediates`, `initialParams` / `initialState`, `controls` и `liveOutputs`.
 
 ## Протокол завершения шага
 Перед отчётом обязательно выполни (в Windows PowerShell используется `npm.cmd`, так как выполнение `npm.ps1` может быть заблокировано политикой):

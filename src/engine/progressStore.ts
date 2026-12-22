@@ -205,25 +205,32 @@ export async function markLessonCompleted(
   });
 }
 
+export function makeSrsKey(lessonId: string, cardId: string): string {
+  return `${lessonId}::${cardId}`;
+}
+
 export async function recordCardReview(
   input: CardReviewInput,
 ): Promise<ProgressData> {
   const now = input.now ?? new Date();
   const current = await loadProgress();
-  const existing = current.srsQueue[input.cardId];
+  const key = makeSrsKey(input.lessonId, input.cardId);
+  const existing = current.srsQueue[key] ?? current.srsQueue[input.cardId];
   const nextEntry = computeNextLeitnerState(existing, { ...input, now });
 
   if (!nextEntry) {
     return current;
   }
 
+  const nextQueue = { ...current.srsQueue, [key]: nextEntry };
+  if (key !== input.cardId && input.cardId in nextQueue) {
+    delete nextQueue[input.cardId];
+  }
+
   return saveProgress({
     ...current,
     updatedAt: now.toISOString(),
-    srsQueue: {
-      ...current.srsQueue,
-      [input.cardId]: nextEntry,
-    },
+    srsQueue: nextQueue,
   });
 }
 

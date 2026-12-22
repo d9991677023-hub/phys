@@ -9,42 +9,42 @@
     "mg": {
       "name": "Сила тяжести",
       "unit": "Н (ньютон)",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Всегда направлена строго вертикально вниз. На склоне её раскладывают на mg·sin α вдоль плоскости и mg·cos α перпендикулярно.",
       "latex": "mg"
     },
     "N": {
       "name": "Сила реакции опоры",
       "unit": "Н (ньютон)",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Направлена перпендикулярно поверхности вверх и уравновешивает нормальную составляющую тяжести: N = mg·cos α.",
       "latex": "N"
     },
     "F_tr": {
       "name": "Сила трения",
       "unit": "Н (ньютон)",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Препятствует скольжению вдоль склона. Максимальное трение покоя и трение скольжения равны μ·N.",
       "latex": "F_{\\text{тр}}"
     },
     "alpha": {
       "name": "Угол наклона",
       "unit": "° (градусы)",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Чем круче склон, тем больше скатывающая сила mg·sin α и меньше реакция опоры N.",
       "latex": "\\alpha"
     },
     "mu": {
       "name": "Коэффициент трения",
       "unit": "безразм.",
-      "color": "#94a3b8",
+      "color": "#64748b",
       "hint": "Характеризует шероховатость контакта между телом и плоскостью.",
       "latex": "\\mu"
     },
     "a": {
       "name": "Ускорение",
       "unit": "м/с²",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Если скатывающая сила больше максимальной силы трения, тело скользит вниз с ускорением a = g(sin α − μ·cos α).",
       "latex": "a"
     }
@@ -130,14 +130,36 @@
       "prompt": "Вырази силу трения скольжения через коэффициент трения и реакцию опоры.",
       "targetLeftLatex": "F_{\\text{тр}} =",
       "tokens": [
-        { "id": "mu", "latex": "\\mu", "symbolKey": "mu" },
-        { "id": "mul", "latex": "\\cdot" },
-        { "id": "N", "latex": "N", "symbolKey": "N" },
-        { "id": "div", "latex": "\\div" }
+        {
+          "id": "mu",
+          "latex": "\\mu",
+          "symbolKey": "mu"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        },
+        {
+          "id": "N",
+          "latex": "N",
+          "symbolKey": "N"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        }
       ],
       "validTokenSequences": [
-        ["mu", "mul", "N"],
-        ["N", "mul", "mu"]
+        [
+          "mu",
+          "mul",
+          "N"
+        ],
+        [
+          "N",
+          "mul",
+          "mu"
+        ]
       ],
       "hint": "Сила трения прямо пропорциональна реакции опоры с коэффициентом пропорциональности μ.",
       "successMessage": "Верно! Fтр = μ · N.",
@@ -147,14 +169,36 @@
           "prompt": "Вырази силу трения скольжения Fтр через коэффициент трения и реакцию опоры.",
           "targetLeftLatex": "\\htmlClass{sym-F_tr}{F_{\\text{тр}}} =",
           "tokens": [
-            { "id": "mu", "latex": "\\mu", "symbolKey": "mu" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "N", "latex": "N", "symbolKey": "N" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "mu",
+              "latex": "\\mu",
+              "symbolKey": "mu"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "N",
+              "latex": "N",
+              "symbolKey": "N"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["mu", "mul", "N"],
-            ["N", "mul", "mu"]
+            [
+              "mu",
+              "mul",
+              "N"
+            ],
+            [
+              "N",
+              "mul",
+              "mu"
+            ]
           ],
           "hint": "Сила трения прямо пропорциональна реакции опоры с коэффициентом μ.",
           "successMessage": "Верно! Fтр = μ · N."
@@ -164,12 +208,32 @@
           "prompt": "Вырази коэффициент трения μ через силу трения и реакцию опоры.",
           "targetLeftLatex": "\\htmlClass{sym-mu}{\\mu} =",
           "tokens": [
-            { "id": "Ftr", "latex": "F_{\\text{тр}}", "symbolKey": "F_tr" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "N", "latex": "N", "symbolKey": "N" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "Ftr",
+              "latex": "F_{\\text{тр}}",
+              "symbolKey": "F_tr"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "N",
+              "latex": "N",
+              "symbolKey": "N"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
-          "validTokenSequences": [["Ftr", "div", "N"]],
+          "validTokenSequences": [
+            [
+              "Ftr",
+              "div",
+              "N"
+            ]
+          ],
           "hint": "Раздели силу трения Fтр на силу реакции опоры N.",
           "successMessage": "Точно! μ = Fтр / N."
         },
@@ -178,12 +242,32 @@
           "prompt": "Вырази реакцию опоры N через силу трения и коэффициент трения.",
           "targetLeftLatex": "\\htmlClass{sym-N}{N} =",
           "tokens": [
-            { "id": "Ftr", "latex": "F_{\\text{тр}}", "symbolKey": "F_tr" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "mu", "latex": "\\mu", "symbolKey": "mu" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "Ftr",
+              "latex": "F_{\\text{тр}}",
+              "symbolKey": "F_tr"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "mu",
+              "latex": "\\mu",
+              "symbolKey": "mu"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
-          "validTokenSequences": [["Ftr", "div", "mu"]],
+          "validTokenSequences": [
+            [
+              "Ftr",
+              "div",
+              "mu"
+            ]
+          ],
           "hint": "Из Fтр = μ · N вырази N делением на μ.",
           "successMessage": "Отлично! N = Fтр / μ."
         },
@@ -192,14 +276,37 @@
           "prompt": "Вырази реакцию опоры N на наклонной плоскости через mg и угол α.",
           "targetLeftLatex": "\\htmlClass{sym-N}{N} =",
           "tokens": [
-            { "id": "mg", "latex": "mg", "symbolKey": "mg" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "cosa", "latex": "\\cos\\alpha", "symbolKey": "alpha" },
-            { "id": "sina", "latex": "\\sin\\alpha", "symbolKey": "alpha" }
+            {
+              "id": "mg",
+              "latex": "mg",
+              "symbolKey": "mg"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "cosa",
+              "latex": "\\cos\\alpha",
+              "symbolKey": "alpha"
+            },
+            {
+              "id": "sina",
+              "latex": "\\sin\\alpha",
+              "symbolKey": "alpha"
+            }
           ],
           "validTokenSequences": [
-            ["mg", "mul", "cosa"],
-            ["cosa", "mul", "mg"]
+            [
+              "mg",
+              "mul",
+              "cosa"
+            ],
+            [
+              "cosa",
+              "mul",
+              "mg"
+            ]
           ],
           "hint": "Реакция опоры уравновешивает перпендикулярную составляющую силы тяжести — это косинус угла.",
           "successMessage": "Верно! N = mg · cos α."
@@ -212,14 +319,32 @@
       "title": "Найди реакцию опоры на склоне",
       "prompt": "Брусок массой m = {{m}} кг лежит на наклонной плоскости с углом α = {{alpha}}° (g = {{g}} м/с²). Найди модуль силы реакции опоры N.",
       "params": [
-        { "name": "m", "values": [2, 4, 5] },
-        { "name": "alpha", "values": [30, 45, 60] }
+        {
+          "name": "m",
+          "values": [
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "alpha",
+          "values": [
+            30,
+            45,
+            60
+          ]
+        }
       ],
       "constants": {
         "g": 10
       },
       "intermediates": [
-        { "id": "cosA", "expr": "cos(alpha * PI / 180)", "precision": 3 }
+        {
+          "id": "cosA",
+          "expr": "cos(alpha * PI / 180)",
+          "precision": 3
+        }
       ],
       "answerExpr": "m * g * cos(alpha * PI / 180)",
       "relativeTolerance": 0.04,

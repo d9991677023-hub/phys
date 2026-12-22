@@ -9,77 +9,77 @@
     "h": {
       "name": "Высота светила",
       "unit": "°",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Высота Солнца в верхней кульминации.",
       "latex": "h"
     },
     "phi": {
       "name": "Географическая широта",
       "unit": "°",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Широта места наблюдения.",
       "latex": "\\varphi"
     },
     "delta": {
       "name": "Склонение Солнца",
       "unit": "°",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Склонение светила от небесного экватора.",
       "latex": "\\delta"
     },
     "P": {
       "name": "Вес тела",
       "unit": "Н",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Сила давления тела на опору на планете.",
       "latex": "P"
     },
     "m": {
       "name": "Масса тела",
       "unit": "кг",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Масса не зависит от планеты.",
       "latex": "m"
     },
     "g": {
       "name": "Ускорение свободного падения",
       "unit": "м/с²",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Ускорение на поверхности планеты.",
       "latex": "g"
     },
     "D": {
       "name": "Расстояние до звезды",
       "unit": "пк",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Расстояние в парсеках.",
       "latex": "D"
     },
     "p": {
       "name": "Годичный параллакс",
       "unit": "″",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Параллакс в угловых секундах.",
       "latex": "p''"
     },
     "v": {
       "name": "Скорость удаления",
       "unit": "км/с",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Скорость удаления галактики.",
       "latex": "v"
     },
     "H": {
       "name": "Постоянная Хаббла",
       "unit": "км/(с·Мпк)",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "H = 70 км/(с·Мпк).",
       "latex": "H"
     },
     "r": {
       "name": "Расстояние до галактики",
       "unit": "Мпк",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Расстояние в мегапарсеках.",
       "latex": "r"
     }
@@ -147,14 +147,36 @@
       "prompt": "Собери закон Хаббла для скорости удаления галактики v.",
       "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
       "tokens": [
-        { "id": "H", "latex": "\\htmlClass{sym-H}{H}", "symbolKey": "H" },
-        { "id": "mul", "latex": "\\cdot" },
-        { "id": "r", "latex": "\\htmlClass{sym-r}{r}", "symbolKey": "r" },
-        { "id": "div", "latex": "\\div" }
+        {
+          "id": "H",
+          "latex": "\\htmlClass{sym-H}{H}",
+          "symbolKey": "H"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        },
+        {
+          "id": "r",
+          "latex": "\\htmlClass{sym-r}{r}",
+          "symbolKey": "r"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        }
       ],
       "validTokenSequences": [
-        ["H", "mul", "r"],
-        ["r", "mul", "H"]
+        [
+          "H",
+          "mul",
+          "r"
+        ],
+        [
+          "r",
+          "mul",
+          "H"
+        ]
       ],
       "hint": "Умножь постоянную Хаббла H на расстояние r.",
       "successMessage": "Верно! v = H · r.",
@@ -164,14 +186,36 @@
           "prompt": "Собери закон Хаббла для скорости удаления v.",
           "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
           "tokens": [
-            { "id": "H", "latex": "\\htmlClass{sym-H}{H}", "symbolKey": "H" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "r", "latex": "\\htmlClass{sym-r}{r}", "symbolKey": "r" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "H",
+              "latex": "\\htmlClass{sym-H}{H}",
+              "symbolKey": "H"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "r",
+              "latex": "\\htmlClass{sym-r}{r}",
+              "symbolKey": "r"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["H", "mul", "r"],
-            ["r", "mul", "H"]
+            [
+              "H",
+              "mul",
+              "r"
+            ],
+            [
+              "r",
+              "mul",
+              "H"
+            ]
           ],
           "hint": "Умножь H на расстояние r.",
           "successMessage": "Верно! v = H · r."
@@ -181,13 +225,30 @@
           "prompt": "Собери формулу расстояния до звезды D (в пк) через параллакс p″.",
           "targetLeftLatex": "\\htmlClass{sym-D}{D} =",
           "tokens": [
-            { "id": "one", "latex": "1" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "p", "latex": "\\htmlClass{sym-p}{p''}", "symbolKey": "p" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "one",
+              "latex": "1"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "p",
+              "latex": "\\htmlClass{sym-p}{p''}",
+              "symbolKey": "p"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["one", "div", "p"]
+            [
+              "one",
+              "div",
+              "p"
+            ]
           ],
           "hint": "Раздели 1 на параллакс p″.",
           "successMessage": "Точно! D = 1 ÷ p″."
@@ -200,8 +261,22 @@
       "title": "Задача 1. Высота Солнца в полдень",
       "prompt": "На широте φ = {{phi}}° с. ш. склонение Солнца равно δ = {{delta}}°. Найди высоту Солнца h в истинный полдень (в градусах).",
       "params": [
-        { "name": "phi", "values": [40, 50, 60] },
-        { "name": "delta", "values": [-23.5, 0, 23.5] }
+        {
+          "name": "phi",
+          "values": [
+            40,
+            50,
+            60
+          ]
+        },
+        {
+          "name": "delta",
+          "values": [
+            -23.5,
+            0,
+            23.5
+          ]
+        }
       ],
       "answerExpr": "90 - phi + delta",
       "tolerance": 0.2,
@@ -220,15 +295,33 @@
       "title": "Задача 2. Вес тела на планете",
       "prompt": "На планете массой M = {{M_rel}} M⊕ и радиусом R = {{R_rel}} R⊕ поставили груз массой m = 10 кг (g⊕ = 9,81 м/с²). Найди вес груза P в ньютонах (Н).",
       "params": [
-        { "name": "M_rel", "values": [0.5, 1, 2, 4] },
-        { "name": "R_rel", "values": [1, 2] }
+        {
+          "name": "M_rel",
+          "values": [
+            0.5,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "name": "R_rel",
+          "values": [
+            1,
+            2
+          ]
+        }
       ],
       "constants": {
         "m": 10,
         "g0": 9.81
       },
       "intermediates": [
-        { "id": "g_p", "expr": "g0 * (M_rel / (R_rel * R_rel))", "precision": 2 }
+        {
+          "id": "g_p",
+          "expr": "g0 * (M_rel / (R_rel * R_rel))",
+          "precision": 2
+        }
       ],
       "answerExpr": "m * g0 * (M_rel / (R_rel * R_rel))",
       "tolerance": 0.6,
@@ -247,7 +340,17 @@
       "title": "Задача 3. Расстояние по параллаксу",
       "prompt": "Годичный параллакс звезды p″ = {{p}} угловой секунды. Найди расстояние D до звезды в парсеках (пк).",
       "params": [
-        { "name": "p", "values": [0.05, 0.1, 0.2, 0.25, 0.4, 0.5] }
+        {
+          "name": "p",
+          "values": [
+            0.05,
+            0.1,
+            0.2,
+            0.25,
+            0.4,
+            0.5
+          ]
+        }
       ],
       "answerExpr": "1 / p",
       "tolerance": 0.1,
@@ -266,7 +369,17 @@
       "title": "Задача 4. Закон Хаббла",
       "prompt": "Галактика удалена от нас на r = {{r}} Мпк. Найди скорость её удаления v в км/с (H = 70 км/(с·Мпк)).",
       "params": [
-        { "name": "r", "values": [50, 100, 150, 200, 300, 400] }
+        {
+          "name": "r",
+          "values": [
+            50,
+            100,
+            150,
+            200,
+            300,
+            400
+          ]
+        }
       ],
       "constants": {
         "H": 70

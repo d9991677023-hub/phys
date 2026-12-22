@@ -9,70 +9,70 @@
     "C": {
       "name": "Электроёмкость",
       "unit": "Ф (или мкФ, пФ)",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Способность конденсатора накапливать заряд при заданном напряжении: C = q / U.",
       "latex": "C"
     },
     "C1": {
       "name": "Ёмкость первого конденсатора",
       "unit": "мкФ",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Ёмкость первого элемента в батарее конденсаторов.",
       "latex": "C_1"
     },
     "C2": {
       "name": "Ёмкость второго конденсатора",
       "unit": "мкФ",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Ёмкость второго элемента в батарее конденсаторов.",
       "latex": "C_2"
     },
     "q": {
       "name": "Заряд обкладки",
       "unit": "Кл (или нКл)",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Модуль заряда на каждой из двух обкладок конденсатора.",
       "latex": "q"
     },
     "U": {
       "name": "Напряжение",
       "unit": "В",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Разность потенциалов между обкладками конденсатора.",
       "latex": "U"
     },
     "eps": {
       "name": "Диэлектрическая проницаемость",
       "unit": "б/р",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Увеличивает ёмкость плоского конденсатора в ε раз.",
       "latex": "\\varepsilon"
     },
     "eps0": {
       "name": "Электрическая постоянная",
       "unit": "Ф/м",
-      "color": "#94a3b8",
+      "color": "#64748b",
       "hint": "Фундаментальная константа: ε₀ ≈ 8,85·10⁻¹² Ф/м.",
       "latex": "\\varepsilon_0"
     },
     "S": {
       "name": "Площадь обкладки",
       "unit": "м² (или см²)",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Площадь перекрытия двух пластин плоского конденсатора.",
       "latex": "S"
     },
     "d": {
       "name": "Зазор между пластинами",
       "unit": "м (или мм)",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Чем тоньше диэлектрический зазор d, тем больше ёмкость конденсатора.",
       "latex": "d"
     },
     "W": {
       "name": "Энергия электрического поля",
       "unit": "Дж (или мкДж)",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Энергия, запасённая внутри заряженного конденсатора: W = CU² / 2.",
       "latex": "W"
     }
@@ -141,7 +141,7 @@
           "label": "Зазор d",
           "unit": "мм",
           "min": 0.5,
-          "max": 5.0,
+          "max": 5,
           "step": 0.5,
           "default": 2.5,
           "symbolKey": "d"
@@ -196,15 +196,44 @@
       "prompt": "Собери формулу энергии электрического поля конденсатора W.",
       "targetLeftLatex": "\\htmlClass{sym-W}{W} =",
       "tokens": [
-        { "id": "C", "latex": "\\htmlClass{sym-C}{C}", "symbolKey": "C" },
-        { "id": "mul", "latex": "\\cdot" },
-        { "id": "U2", "latex": "\\htmlClass{sym-U}{U}^2", "symbolKey": "U" },
-        { "id": "div", "latex": "\\div" },
-        { "id": "two", "latex": "2" }
+        {
+          "id": "C",
+          "latex": "\\htmlClass{sym-C}{C}",
+          "symbolKey": "C"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        },
+        {
+          "id": "U2",
+          "latex": "\\htmlClass{sym-U}{U}^2",
+          "symbolKey": "U"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        },
+        {
+          "id": "two",
+          "latex": "2"
+        }
       ],
       "validTokenSequences": [
-        ["C", "mul", "U2", "div", "two"],
-        ["U2", "mul", "C", "div", "two"]
+        [
+          "C",
+          "mul",
+          "U2",
+          "div",
+          "two"
+        ],
+        [
+          "U2",
+          "mul",
+          "C",
+          "div",
+          "two"
+        ]
       ],
       "hint": "Половина произведения ёмкости C на квадрат напряжения U².",
       "successMessage": "Верно! W = C · U² ÷ 2.",
@@ -214,15 +243,44 @@
           "prompt": "Собери формулу энергии электрического поля конденсатора W.",
           "targetLeftLatex": "\\htmlClass{sym-W}{W} =",
           "tokens": [
-            { "id": "C", "latex": "\\htmlClass{sym-C}{C}", "symbolKey": "C" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "U2", "latex": "\\htmlClass{sym-U}{U}^2", "symbolKey": "U" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "two", "latex": "2" }
+            {
+              "id": "C",
+              "latex": "\\htmlClass{sym-C}{C}",
+              "symbolKey": "C"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "U2",
+              "latex": "\\htmlClass{sym-U}{U}^2",
+              "symbolKey": "U"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "two",
+              "latex": "2"
+            }
           ],
           "validTokenSequences": [
-            ["C", "mul", "U2", "div", "two"],
-            ["U2", "mul", "C", "div", "two"]
+            [
+              "C",
+              "mul",
+              "U2",
+              "div",
+              "two"
+            ],
+            [
+              "U2",
+              "mul",
+              "C",
+              "div",
+              "two"
+            ]
           ],
           "hint": "Половина произведения ёмкости C на квадрат напряжения U².",
           "successMessage": "Верно! W = C · U² ÷ 2."
@@ -232,13 +290,31 @@
           "prompt": "Собери определение электроёмкости C через заряд q и напряжение U.",
           "targetLeftLatex": "\\htmlClass{sym-C}{C} =",
           "tokens": [
-            { "id": "q", "latex": "\\htmlClass{sym-q}{q}", "symbolKey": "q" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "U", "latex": "\\htmlClass{sym-U}{U}", "symbolKey": "U" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "q",
+              "latex": "\\htmlClass{sym-q}{q}",
+              "symbolKey": "q"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "U",
+              "latex": "\\htmlClass{sym-U}{U}",
+              "symbolKey": "U"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["q", "div", "U"]
+            [
+              "q",
+              "div",
+              "U"
+            ]
           ],
           "hint": "Раздели накопленный заряд q на напряжение U.",
           "successMessage": "Точно! C = q ÷ U."
@@ -248,14 +324,36 @@
           "prompt": "Собери общую ёмкость при параллельном соединении C₁ и C₂.",
           "targetLeftLatex": "\\htmlClass{sym-C}{C} =",
           "tokens": [
-            { "id": "C1", "latex": "\\htmlClass{sym-C1}{C_1}", "symbolKey": "C1" },
-            { "id": "plus", "latex": "+" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "C2", "latex": "\\htmlClass{sym-C2}{C_2}", "symbolKey": "C2" }
+            {
+              "id": "C1",
+              "latex": "\\htmlClass{sym-C1}{C_1}",
+              "symbolKey": "C1"
+            },
+            {
+              "id": "plus",
+              "latex": "+"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "C2",
+              "latex": "\\htmlClass{sym-C2}{C_2}",
+              "symbolKey": "C2"
+            }
           ],
           "validTokenSequences": [
-            ["C1", "plus", "C2"],
-            ["C2", "plus", "C1"]
+            [
+              "C1",
+              "plus",
+              "C2"
+            ],
+            [
+              "C2",
+              "plus",
+              "C1"
+            ]
           ],
           "hint": "При параллельном соединении ёмкости складываются.",
           "successMessage": "Отлично! C = C₁ + C₂."
@@ -268,12 +366,33 @@
       "title": "Последовательное соединение конденсаторов",
       "prompt": "Два конденсатора ёмкостями C₁ = {{C1}} мкФ и C₂ = {{C2}} мкФ соединили последовательно. Найди общую ёмкость батареи C в микрофарадах (мкФ).",
       "params": [
-        { "name": "C1", "values": [6, 12] },
-        { "name": "C2", "values": [3, 4, 6] }
+        {
+          "name": "C1",
+          "values": [
+            6,
+            12
+          ]
+        },
+        {
+          "name": "C2",
+          "values": [
+            3,
+            4,
+            6
+          ]
+        }
       ],
       "intermediates": [
-        { "id": "prod", "expr": "C1 * C2", "precision": 0 },
-        { "id": "sum", "expr": "C1 + C2", "precision": 0 }
+        {
+          "id": "prod",
+          "expr": "C1 * C2",
+          "precision": 0
+        },
+        {
+          "id": "sum",
+          "expr": "C1 + C2",
+          "precision": 0
+        }
       ],
       "answerExpr": "(C1 * C2) / (C1 + C2)",
       "tolerance": 0.1,

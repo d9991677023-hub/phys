@@ -9,28 +9,28 @@
     "s": {
       "name": "Пройденный путь",
       "unit": "м (метр)",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Скалярная величина — полная длина траектории, которую тело прошло за время наблюдения.",
       "latex": "s"
     },
     "dr": {
       "name": "Перемещение",
       "unit": "м (метр)",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Вектор, соединяющий начальное положение тела с конечным. После полного круга по стадиону перемещение равно нулю.",
       "latex": "\\Delta\\vec{r}"
     },
     "v": {
       "name": "Скорость",
       "unit": "м/с",
-      "color": "#a78bfa",
+      "color": "#8b5cf6",
       "hint": "Показывает, какой путь тело проходит за каждую секунду движения.",
       "latex": "v"
     },
     "t": {
       "name": "Время движения",
       "unit": "с (секунда)",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Длительность интервала, в течение которого тело двигалось с постоянной скоростью.",
       "latex": "t"
     }
@@ -161,12 +161,32 @@
       "prompt": "Вырази скорость равномерного движения через пройденный путь и время.",
       "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
       "tokens": [
-        { "id": "s", "latex": "s", "symbolKey": "s" },
-        { "id": "div", "latex": "\\div" },
-        { "id": "t", "latex": "t", "symbolKey": "t" },
-        { "id": "mul", "latex": "\\cdot" }
+        {
+          "id": "s",
+          "latex": "s",
+          "symbolKey": "s"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        },
+        {
+          "id": "t",
+          "latex": "t",
+          "symbolKey": "t"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        }
       ],
-      "validTokenSequences": [["s", "div", "t"]],
+      "validTokenSequences": [
+        [
+          "s",
+          "div",
+          "t"
+        ]
+      ],
       "hint": "Скорость показывает, какой путь тело проходит за единицу времени — раздели путь s на время t.",
       "successMessage": "Точно! Скорость равна отношению пути ко времени: v = s / t.",
       "variants": [
@@ -175,12 +195,32 @@
           "prompt": "Вырази скорость v через пройденный путь и время.",
           "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
           "tokens": [
-            { "id": "s", "latex": "s", "symbolKey": "s" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "t", "latex": "t", "symbolKey": "t" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "s",
+              "latex": "s",
+              "symbolKey": "s"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "t",
+              "latex": "t",
+              "symbolKey": "t"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
-          "validTokenSequences": [["s", "div", "t"]],
+          "validTokenSequences": [
+            [
+              "s",
+              "div",
+              "t"
+            ]
+          ],
           "hint": "Скорость показывает, какой путь тело проходит за единицу времени — раздели путь s на время t.",
           "successMessage": "Точно! v = s / t."
         },
@@ -189,12 +229,32 @@
           "prompt": "Вырази время движения t через пройденный путь и скорость.",
           "targetLeftLatex": "\\htmlClass{sym-t}{t} =",
           "tokens": [
-            { "id": "s", "latex": "s", "symbolKey": "s" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "v", "latex": "v", "symbolKey": "v" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "s",
+              "latex": "s",
+              "symbolKey": "s"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "v",
+              "latex": "v",
+              "symbolKey": "v"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
-          "validTokenSequences": [["s", "div", "v"]],
+          "validTokenSequences": [
+            [
+              "s",
+              "div",
+              "v"
+            ]
+          ],
           "hint": "Чтобы узнать, сколько времени займёт дорога, раздели весь путь s на скорость v.",
           "successMessage": "Верно! t = s / v."
         },
@@ -203,14 +263,36 @@
           "prompt": "Вырази пройденный путь s через скорость и время.",
           "targetLeftLatex": "\\htmlClass{sym-s}{s} =",
           "tokens": [
-            { "id": "v", "latex": "v", "symbolKey": "v" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "t", "latex": "t", "symbolKey": "t" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "v",
+              "latex": "v",
+              "symbolKey": "v"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "t",
+              "latex": "t",
+              "symbolKey": "t"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["v", "mul", "t"],
-            ["t", "mul", "v"]
+            [
+              "v",
+              "mul",
+              "t"
+            ],
+            [
+              "t",
+              "mul",
+              "v"
+            ]
           ],
           "hint": "Пройденный путь равен произведению скорости на время движения.",
           "successMessage": "Отлично! s = v · t."
@@ -223,8 +305,18 @@
       "title": "Расчёт пути велосипедиста",
       "prompt": "Велосипедист движется равномерно со скоростью v = {{v}} м/с в течение t = {{t}} с. Какой путь он проедет?",
       "params": [
-        { "name": "v", "min": 4, "max": 10, "step": 2 },
-        { "name": "t", "min": 10, "max": 30, "step": 5 }
+        {
+          "name": "v",
+          "min": 4,
+          "max": 10,
+          "step": 2
+        },
+        {
+          "name": "t",
+          "min": 10,
+          "max": 30,
+          "step": 5
+        }
       ],
       "answerExpr": "v * t",
       "tolerance": 0.5,

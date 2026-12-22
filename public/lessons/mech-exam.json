@@ -9,119 +9,119 @@
     "s": {
       "name": "Путь",
       "unit": "м",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Длина траектории при движении без разворота.",
       "latex": "s"
     },
     "v": {
       "name": "Скорость",
       "unit": "м/с",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Быстрота изменения координаты.",
       "latex": "v"
     },
     "v0": {
       "name": "Начальная скорость",
       "unit": "м/с",
-      "color": "#4ade80",
+      "color": "#16a34a",
       "hint": "Скорость тела в момент t = 0.",
       "latex": "v_0"
     },
     "a": {
       "name": "Ускорение",
       "unit": "м/с²",
-      "color": "#fb923c",
+      "color": "#ea580c",
       "hint": "Быстрота изменения скорости.",
       "latex": "a"
     },
     "t": {
       "name": "Время",
       "unit": "с",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Длительность процесса.",
       "latex": "t"
     },
     "F": {
       "name": "Равнодействующая сила",
       "unit": "Н",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Векторная сумма всех сил на тело.",
       "latex": "F"
     },
     "F1": {
       "name": "Сила вправо",
       "unit": "Н",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Горизонтальная сила по оси x.",
       "latex": "F_1"
     },
     "F2": {
       "name": "Сила влево",
       "unit": "Н",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Встречная горизонтальная сила против оси x.",
       "latex": "F_2"
     },
     "m": {
       "name": "Масса",
       "unit": "кг",
-      "color": "#e2e8f0",
+      "color": "#64748b",
       "hint": "Мера инертности тела.",
       "latex": "m"
     },
     "m1": {
       "name": "Масса первой тележки",
       "unit": "кг",
-      "color": "#f59e0b",
+      "color": "#c27803",
       "hint": "Масса первого тела до удара.",
       "latex": "m_1"
     },
     "m2": {
       "name": "Масса второй тележки",
       "unit": "кг",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Масса второго тела до удара.",
       "latex": "m_2"
     },
     "v1": {
       "name": "Скорость первой тележки",
       "unit": "м/с",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Проекция скорости первой тележки до удара.",
       "latex": "v_1"
     },
     "v2": {
       "name": "Скорость второй тележки",
       "unit": "м/с",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Проекция скорости второй тележки до удара.",
       "latex": "v_2"
     },
     "u": {
       "name": "Скорость после сцепки",
       "unit": "м/с",
-      "color": "#4ade80",
+      "color": "#16a34a",
       "hint": "Общая скорость после абсолютно неупругого удара.",
       "latex": "u"
     },
     "g": {
       "name": "Ускорение свободного падения",
       "unit": "м/с²",
-      "color": "#60a5fa",
+      "color": "#3b82f6",
       "hint": "В задачах среза принимаем g = 10 м/с².",
       "latex": "g"
     },
     "h": {
       "name": "Высота",
       "unit": "м",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Высота старта над нулевым уровнем.",
       "latex": "h"
     },
     "Ek": {
       "name": "Кинетическая энергия",
       "unit": "Дж",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Энергия движения: mv²/2.",
       "latex": "E_k"
     }
@@ -189,14 +189,36 @@
       "prompt": "Собери второй закон Ньютона для равнодействующей силы.",
       "targetLeftLatex": "\\htmlClass{sym-F}{F} =",
       "tokens": [
-        { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
-        { "id": "mul", "latex": "\\cdot" },
-        { "id": "a", "latex": "\\htmlClass{sym-a}{a}", "symbolKey": "a" },
-        { "id": "div", "latex": "\\div" }
+        {
+          "id": "m",
+          "latex": "\\htmlClass{sym-m}{m}",
+          "symbolKey": "m"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        },
+        {
+          "id": "a",
+          "latex": "\\htmlClass{sym-a}{a}",
+          "symbolKey": "a"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        }
       ],
       "validTokenSequences": [
-        ["m", "mul", "a"],
-        ["a", "mul", "m"]
+        [
+          "m",
+          "mul",
+          "a"
+        ],
+        [
+          "a",
+          "mul",
+          "m"
+        ]
       ],
       "hint": "Равнодействующая равна произведению массы на ускорение.",
       "successMessage": "Верно! F = m · a.",
@@ -206,14 +228,36 @@
           "prompt": "Собери второй закон Ньютона для равнодействующей силы.",
           "targetLeftLatex": "\\htmlClass{sym-F}{F} =",
           "tokens": [
-            { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "a", "latex": "\\htmlClass{sym-a}{a}", "symbolKey": "a" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "m",
+              "latex": "\\htmlClass{sym-m}{m}",
+              "symbolKey": "m"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "a",
+              "latex": "\\htmlClass{sym-a}{a}",
+              "symbolKey": "a"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["m", "mul", "a"],
-            ["a", "mul", "m"]
+            [
+              "m",
+              "mul",
+              "a"
+            ],
+            [
+              "a",
+              "mul",
+              "m"
+            ]
           ],
           "hint": "Произведение массы тела на его ускорение.",
           "successMessage": "Верно! F = m · a."
@@ -223,15 +267,44 @@
           "prompt": "Собери формулу кинетической энергии тела Ek.",
           "targetLeftLatex": "\\htmlClass{sym-Ek}{E_k} =",
           "tokens": [
-            { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "v2", "latex": "\\htmlClass{sym-v}{v}^2", "symbolKey": "v" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "two", "latex": "2" }
+            {
+              "id": "m",
+              "latex": "\\htmlClass{sym-m}{m}",
+              "symbolKey": "m"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "v2",
+              "latex": "\\htmlClass{sym-v}{v}^2",
+              "symbolKey": "v"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "two",
+              "latex": "2"
+            }
           ],
           "validTokenSequences": [
-            ["m", "mul", "v2", "div", "two"],
-            ["v2", "mul", "m", "div", "two"]
+            [
+              "m",
+              "mul",
+              "v2",
+              "div",
+              "two"
+            ],
+            [
+              "v2",
+              "mul",
+              "m",
+              "div",
+              "two"
+            ]
           ],
           "hint": "Половина произведения массы на квадрат скорости.",
           "successMessage": "Точно! Ek = m·v² ÷ 2."
@@ -241,15 +314,45 @@
           "prompt": "Собери формулу скорости v(t) при равноускоренном движении.",
           "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
           "tokens": [
-            { "id": "v0", "latex": "\\htmlClass{sym-v0}{v_0}", "symbolKey": "v0" },
-            { "id": "plus", "latex": "+" },
-            { "id": "a", "latex": "\\htmlClass{sym-a}{a}", "symbolKey": "a" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "t", "latex": "\\htmlClass{sym-t}{t}", "symbolKey": "t" }
+            {
+              "id": "v0",
+              "latex": "\\htmlClass{sym-v0}{v_0}",
+              "symbolKey": "v0"
+            },
+            {
+              "id": "plus",
+              "latex": "+"
+            },
+            {
+              "id": "a",
+              "latex": "\\htmlClass{sym-a}{a}",
+              "symbolKey": "a"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "t",
+              "latex": "\\htmlClass{sym-t}{t}",
+              "symbolKey": "t"
+            }
           ],
           "validTokenSequences": [
-            ["v0", "plus", "a", "mul", "t"],
-            ["v0", "plus", "t", "mul", "a"]
+            [
+              "v0",
+              "plus",
+              "a",
+              "mul",
+              "t"
+            ],
+            [
+              "v0",
+              "plus",
+              "t",
+              "mul",
+              "a"
+            ]
           ],
           "hint": "Начальная скорость плюс приращение a·t.",
           "successMessage": "Отлично! v = v₀ + a · t."
@@ -262,13 +365,41 @@
       "title": "Задача 1. Кинематика",
       "prompt": "Поезд трогается с начальной скоростью v₀ = {{v0}} м/с и разгоняется с постоянным ускорением a = {{a}} м/с². Какой путь s он пройдёт за t = {{t}} с?",
       "params": [
-        { "name": "v0", "values": [2, 4, 6] },
-        { "name": "a", "values": [1, 2, 3] },
-        { "name": "t", "values": [4, 6] }
+        {
+          "name": "v0",
+          "values": [
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "name": "a",
+          "values": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "t",
+          "values": [
+            4,
+            6
+          ]
+        }
       ],
       "intermediates": [
-        { "id": "s1", "expr": "v0 * t", "precision": 0 },
-        { "id": "s2", "expr": "0.5 * a * t * t", "precision": 0 }
+        {
+          "id": "s1",
+          "expr": "v0 * t",
+          "precision": 0
+        },
+        {
+          "id": "s2",
+          "expr": "0.5 * a * t * t",
+          "precision": 0
+        }
       ],
       "answerExpr": "v0 * t + 0.5 * a * t * t",
       "tolerance": 0.1,
@@ -287,12 +418,36 @@
       "title": "Задача 2. Второй закон Ньютона",
       "prompt": "На тело массой m = {{m}} кг на гладкой поверхности действуют силы F₁ = {{F1}} Н вправо и F₂ = {{F2}} Н влево. Найди ускорение a тела.",
       "params": [
-        { "name": "F1", "values": [16, 20, 24, 28] },
-        { "name": "F2", "values": [4, 8] },
-        { "name": "m", "values": [2, 4] }
+        {
+          "name": "F1",
+          "values": [
+            16,
+            20,
+            24,
+            28
+          ]
+        },
+        {
+          "name": "F2",
+          "values": [
+            4,
+            8
+          ]
+        },
+        {
+          "name": "m",
+          "values": [
+            2,
+            4
+          ]
+        }
       ],
       "intermediates": [
-        { "id": "Fres", "expr": "F1 - F2", "precision": 0 }
+        {
+          "id": "Fres",
+          "expr": "F1 - F2",
+          "precision": 0
+        }
       ],
       "answerExpr": "(F1 - F2) / m",
       "tolerance": 0.1,
@@ -311,16 +466,45 @@
       "title": "Задача 3. Неупругий удар",
       "prompt": "Тележка массой m₁ = {{m1}} кг со скоростью v₁ = {{v1}} м/с сцепляется с покоящейся тележкой массой m₂ = {{m2}} кг (v₂ = 0). Найди общую скорость u после удара.",
       "params": [
-        { "name": "m1", "values": [2, 4, 6] },
-        { "name": "m2", "values": [2, 4, 6] },
-        { "name": "v1", "values": [4, 6, 8] }
+        {
+          "name": "m1",
+          "values": [
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "name": "m2",
+          "values": [
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "name": "v1",
+          "values": [
+            4,
+            6,
+            8
+          ]
+        }
       ],
       "constants": {
         "v2": 0
       },
       "intermediates": [
-        { "id": "pSum", "expr": "m1 * v1 + m2 * v2", "precision": 0 },
-        { "id": "mSum", "expr": "m1 + m2", "precision": 0 }
+        {
+          "id": "pSum",
+          "expr": "m1 * v1 + m2 * v2",
+          "precision": 0
+        },
+        {
+          "id": "mSum",
+          "expr": "m1 + m2",
+          "precision": 0
+        }
       ],
       "answerExpr": "(m1 * v1 + m2 * v2) / (m1 + m2)",
       "tolerance": 0.1,
@@ -339,13 +523,25 @@
       "title": "Задача 4. Сохранение энергии",
       "prompt": "Тележка скатывается без трения с горки высотой h = {{h}} м (начальная скорость равна 0, g = {{g}} м/с²). Найди её скорость v у основания.",
       "params": [
-        { "name": "h", "values": [5, 7.2, 12.8, 20] }
+        {
+          "name": "h",
+          "values": [
+            5,
+            7.2,
+            12.8,
+            20
+          ]
+        }
       ],
       "constants": {
         "g": 10
       },
       "intermediates": [
-        { "id": "twoGH", "expr": "2 * g * h", "precision": 0 }
+        {
+          "id": "twoGH",
+          "expr": "2 * g * h",
+          "precision": 0
+        }
       ],
       "answerExpr": "sqrt(2 * g * h)",
       "tolerance": 0.1,

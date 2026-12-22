@@ -9,56 +9,56 @@
     "nu": {
       "name": "Количество вещества",
       "unit": "моль",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Показывает число порций по 6,02·10²³ частиц: ν = m / M = N / N_A.",
       "latex": "\\nu"
     },
     "m": {
       "name": "Масса вещества",
       "unit": "г (или кг)",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Масса рассматриваемой порции вещества. Главное — использовать ту же единицу массы, что и в M.",
       "latex": "m"
     },
     "M": {
       "name": "Молярная масса",
       "unit": "г/моль (или кг/моль)",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Масса одного моля вещества. Для воды H₂O равна 18 г/моль, для O₂ — 32 г/моль.",
       "latex": "M"
     },
     "N": {
       "name": "Число частиц",
       "unit": "шт.",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Общее число молекул или атомов в порции вещества: N = ν·N_A.",
       "latex": "N"
     },
     "NA": {
       "name": "Постоянная Авогадро",
       "unit": "моль⁻¹",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Число частиц в одном моле любого вещества: N_A ≈ 6,02·10²³ моль⁻¹.",
       "latex": "N_A"
     },
     "T": {
       "name": "Температура",
       "unit": "К",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Мера средней кинетической энергии теплового движения частиц. Определяет агрегатное состояние.",
       "latex": "T"
     },
     "ion": {
       "name": "Положительный ион",
       "unit": "+",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Атом или молекула, потерявшие один или несколько электронов при высокой температуре.",
       "latex": "+"
     },
     "electron": {
       "name": "Свободный электрон",
       "unit": "−",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Отрицательно заряженная частица, свободно двигающаяся внутри плазмы.",
       "latex": "e^-"
     }
@@ -151,13 +151,31 @@
       "prompt": "Собери формулу количества вещества ν через массу m и молярную массу M.",
       "targetLeftLatex": "\\htmlClass{sym-nu}{\\nu} =",
       "tokens": [
-        { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
-        { "id": "div", "latex": "\\div" },
-        { "id": "M", "latex": "\\htmlClass{sym-M}{M}", "symbolKey": "M" },
-        { "id": "mul", "latex": "\\cdot" }
+        {
+          "id": "m",
+          "latex": "\\htmlClass{sym-m}{m}",
+          "symbolKey": "m"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        },
+        {
+          "id": "M",
+          "latex": "\\htmlClass{sym-M}{M}",
+          "symbolKey": "M"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        }
       ],
       "validTokenSequences": [
-        ["m", "div", "M"]
+        [
+          "m",
+          "div",
+          "M"
+        ]
       ],
       "hint": "Раздели массу порции вещества на массу одного моля.",
       "successMessage": "Верно! ν = m ÷ M.",
@@ -167,13 +185,31 @@
           "prompt": "Вырази количество вещества ν через массу m и молярную массу M.",
           "targetLeftLatex": "\\htmlClass{sym-nu}{\\nu} =",
           "tokens": [
-            { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "M", "latex": "\\htmlClass{sym-M}{M}", "symbolKey": "M" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "m",
+              "latex": "\\htmlClass{sym-m}{m}",
+              "symbolKey": "m"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "M",
+              "latex": "\\htmlClass{sym-M}{M}",
+              "symbolKey": "M"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["m", "div", "M"]
+            [
+              "m",
+              "div",
+              "M"
+            ]
           ],
           "hint": "Раздели массу m на молярную массу M.",
           "successMessage": "Верно! ν = m ÷ M."
@@ -183,14 +219,36 @@
           "prompt": "Вырази массу вещества m через количество вещества ν и молярную массу M.",
           "targetLeftLatex": "\\htmlClass{sym-m}{m} =",
           "tokens": [
-            { "id": "nu", "latex": "\\htmlClass{sym-nu}{\\nu}", "symbolKey": "nu" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "M", "latex": "\\htmlClass{sym-M}{M}", "symbolKey": "M" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "nu",
+              "latex": "\\htmlClass{sym-nu}{\\nu}",
+              "symbolKey": "nu"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "M",
+              "latex": "\\htmlClass{sym-M}{M}",
+              "symbolKey": "M"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["nu", "mul", "M"],
-            ["M", "mul", "nu"]
+            [
+              "nu",
+              "mul",
+              "M"
+            ],
+            [
+              "M",
+              "mul",
+              "nu"
+            ]
           ],
           "hint": "Умножь число молей на массу одного моля.",
           "successMessage": "Точно! m = ν · M."
@@ -200,14 +258,36 @@
           "prompt": "Вырази число частиц N через количество вещества ν и число Авогадро N_A.",
           "targetLeftLatex": "\\htmlClass{sym-N}{N} =",
           "tokens": [
-            { "id": "nu", "latex": "\\htmlClass{sym-nu}{\\nu}", "symbolKey": "nu" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "NA", "latex": "\\htmlClass{sym-NA}{N_A}", "symbolKey": "NA" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "nu",
+              "latex": "\\htmlClass{sym-nu}{\\nu}",
+              "symbolKey": "nu"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "NA",
+              "latex": "\\htmlClass{sym-NA}{N_A}",
+              "symbolKey": "NA"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["nu", "mul", "NA"],
-            ["NA", "mul", "nu"]
+            [
+              "nu",
+              "mul",
+              "NA"
+            ],
+            [
+              "NA",
+              "mul",
+              "nu"
+            ]
           ],
           "hint": "В одном моле содержится N_A частиц, а в ν молях — в ν раз больше.",
           "successMessage": "Отлично! N = ν · N_A."
@@ -220,8 +300,24 @@
       "title": "Масса порции вещества",
       "prompt": "В баллоне содержится ν = {{nu}} моль газа с молярной массой M = {{M}} г/моль. Найди массу m этой порции газа в граммах.",
       "params": [
-        { "name": "nu", "values": [2, 3, 4, 5] },
-        { "name": "M", "values": [18, 28, 32, 44] }
+        {
+          "name": "nu",
+          "values": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "M",
+          "values": [
+            18,
+            28,
+            32,
+            44
+          ]
+        }
       ],
       "answerExpr": "nu * M",
       "tolerance": 0.5,

@@ -9,77 +9,77 @@
     "T": {
       "name": "Период колебаний",
       "unit": "с",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Время одного полного колебания: T = t / N = 1 / f.",
       "latex": "T"
     },
     "f": {
       "name": "Частота колебаний",
       "unit": "Гц",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Число полных колебаний за 1 секунду: f = 1 / T (1 Гц = 1 с⁻¹).",
       "latex": "f"
     },
     "omega": {
       "name": "Циклическая частота",
       "unit": "рад/с",
-      "color": "#a78bfa",
+      "color": "#8b5cf6",
       "hint": "Угловая (круговая) частота: ω = 2πf = 2π / T.",
       "latex": "\\omega"
     },
     "m": {
       "name": "Масса груза",
       "unit": "кг",
-      "color": "#e2e8f0",
+      "color": "#64748b",
       "hint": "Масса тела на пружине. Чем больше масса, тем больше инертность и медленнее колебания.",
       "latex": "m"
     },
     "k": {
       "name": "Жёсткость пружины",
       "unit": "Н/м",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Характеристика упругости пружины: чем жёстче пружина, тем выше собственная частота.",
       "latex": "k"
     },
     "f0": {
       "name": "Собственная частота",
       "unit": "Гц",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Частота свободных колебаний системы: f₀ = (1 / 2π)·√(k / m).",
       "latex": "f_0"
     },
     "f_ext": {
       "name": "Частота внешней силы",
       "unit": "Гц",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Частота периодического толчка, вызывающего вынужденные колебания.",
       "latex": "f_{\\text{вн}}"
     },
     "gamma": {
       "name": "Коэффициент затухания",
       "unit": "с⁻¹",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Показывает силу потерь на трение и сопротивление среды. Чем больше γ, тем ниже пик резонанса.",
       "latex": "\\gamma"
     },
     "A": {
       "name": "Амплитуда",
       "unit": "м",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Максимальное отклонение колеблющегося тела от положения равновесия.",
       "latex": "A"
     },
     "N": {
       "name": "Число колебаний",
       "unit": "раз",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Количество полных циклов «туда и обратно», совершённых за время t.",
       "latex": "N"
     },
     "t": {
       "name": "Время наблюдения",
       "unit": "с",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Полная длительность измерения колебаний.",
       "latex": "t"
     }
@@ -163,17 +163,17 @@
           "label": "Частота внешней силы fвн",
           "unit": "Гц",
           "min": 0.2,
-          "max": 2.0,
+          "max": 2,
           "step": 0.05,
           "default": 0.4,
           "symbolKey": "f_ext"
         },
         {
-          "id": "gamma",
+          "id": "gamma_val",
           "label": "Затухание γ",
           "unit": "с⁻¹",
           "min": 0.1,
-          "max": 1.0,
+          "max": 1,
           "step": 0.05,
           "default": 0.25,
           "symbolKey": "gamma"
@@ -217,13 +217,30 @@
       "prompt": "Собери связь частоты колебаний f с периодом T.",
       "targetLeftLatex": "\\htmlClass{sym-f}{f} =",
       "tokens": [
-        { "id": "one", "latex": "1" },
-        { "id": "div", "latex": "\\div" },
-        { "id": "T", "latex": "\\htmlClass{sym-T}{T}", "symbolKey": "T" },
-        { "id": "mul", "latex": "\\cdot" }
+        {
+          "id": "one",
+          "latex": "1"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        },
+        {
+          "id": "T",
+          "latex": "\\htmlClass{sym-T}{T}",
+          "symbolKey": "T"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        }
       ],
       "validTokenSequences": [
-        ["one", "div", "T"]
+        [
+          "one",
+          "div",
+          "T"
+        ]
       ],
       "hint": "Частота — величина, обратная периоду.",
       "successMessage": "Верно! f = 1 ÷ T.",
@@ -233,13 +250,30 @@
           "prompt": "Вырази частоту f через период T.",
           "targetLeftLatex": "\\htmlClass{sym-f}{f} =",
           "tokens": [
-            { "id": "one", "latex": "1" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "T", "latex": "\\htmlClass{sym-T}{T}", "symbolKey": "T" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "one",
+              "latex": "1"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "T",
+              "latex": "\\htmlClass{sym-T}{T}",
+              "symbolKey": "T"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["one", "div", "T"]
+            [
+              "one",
+              "div",
+              "T"
+            ]
           ],
           "hint": "Частота обратна периоду колебаний.",
           "successMessage": "Верно! f = 1 ÷ T."
@@ -249,13 +283,30 @@
           "prompt": "Вырази период колебаний T через частоту f.",
           "targetLeftLatex": "\\htmlClass{sym-T}{T} =",
           "tokens": [
-            { "id": "one", "latex": "1" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "f", "latex": "\\htmlClass{sym-f}{f}", "symbolKey": "f" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "one",
+              "latex": "1"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "f",
+              "latex": "\\htmlClass{sym-f}{f}",
+              "symbolKey": "f"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["one", "div", "f"]
+            [
+              "one",
+              "div",
+              "f"
+            ]
           ],
           "hint": "Период — величина, обратная частоте.",
           "successMessage": "Точно! T = 1 ÷ f."
@@ -265,14 +316,35 @@
           "prompt": "Собери связь циклической частоты ω с обычной частотой f.",
           "targetLeftLatex": "\\htmlClass{sym-omega}{\\omega} =",
           "tokens": [
-            { "id": "twopi", "latex": "2\\pi" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "f", "latex": "\\htmlClass{sym-f}{f}", "symbolKey": "f" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "twopi",
+              "latex": "2\\pi"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "f",
+              "latex": "\\htmlClass{sym-f}{f}",
+              "symbolKey": "f"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["twopi", "mul", "f"],
-            ["f", "mul", "twopi"]
+            [
+              "twopi",
+              "mul",
+              "f"
+            ],
+            [
+              "f",
+              "mul",
+              "twopi"
+            ]
           ],
           "hint": "Одно полное колебание соответствует изменению фазы на 2π радиан.",
           "successMessage": "Отлично! ω = 2π · f."
@@ -285,11 +357,30 @@
       "title": "Период по числу колебаний",
       "prompt": "Маятник совершил N = {{N}} полных колебаний за время t = {{t}} с. Найди период колебаний T.",
       "params": [
-        { "name": "N", "values": [10, 20, 25, 40] },
-        { "name": "t", "values": [20, 40, 80] }
+        {
+          "name": "N",
+          "values": [
+            10,
+            20,
+            25,
+            40
+          ]
+        },
+        {
+          "name": "t",
+          "values": [
+            20,
+            40,
+            80
+          ]
+        }
       ],
       "intermediates": [
-        { "id": "freq", "expr": "N / t", "precision": 2 }
+        {
+          "id": "freq",
+          "expr": "N / t",
+          "precision": 2
+        }
       ],
       "answerExpr": "t / N",
       "tolerance": 0.05,

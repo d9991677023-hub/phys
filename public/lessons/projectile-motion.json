@@ -9,56 +9,56 @@
     "v0": {
       "name": "Начальная скорость",
       "unit": "м/с",
-      "color": "#f8fafc",
+      "color": "#64748b",
       "hint": "Модуль скорости тела в момент броска. Его удобно раскладывать на горизонтальную и вертикальную проекции.",
       "latex": "v_0"
     },
     "alpha": {
       "name": "Угол броска",
       "unit": "° (градусы)",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Угол между вектором начальной скорости и линией горизонта. При 45° дальность на ровной поверхности максимальна.",
       "latex": "\\alpha"
     },
     "vx": {
       "name": "Горизонтальная скорость",
       "unit": "м/с",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Без сопротивления воздуха не меняется на всём протяжении полёта: vₓ = v₀ · cos α.",
       "latex": "v_x"
     },
     "vy": {
       "name": "Вертикальная скорость",
       "unit": "м/с",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Меняется под действием тяжести: в верхней точке становится равной нулю, а затем меняет знак.",
       "latex": "v_y"
     },
     "L": {
       "name": "Дальность полёта",
       "unit": "м (метр)",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Расстояние по горизонтали от точки броска до места падения на том же уровне.",
       "latex": "L"
     },
     "H": {
       "name": "Максимальная высота",
       "unit": "м (метр)",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Самая высокая точка траектории, в которой вертикальная проекция скорости равна нулю.",
       "latex": "H"
     },
     "g": {
       "name": "Ускорение свободного падения",
       "unit": "м/с²",
-      "color": "#94a3b8",
+      "color": "#64748b",
       "hint": "На поверхности Земли примерно равно 9,81 м/с² и всегда направлено вертикально вниз.",
       "latex": "g"
     },
     "T": {
       "name": "Время полёта",
       "unit": "с (секунда)",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Полное время от броска до падения на тот же горизонтальный уровень: T = 2v₀·sin α / g.",
       "latex": "T"
     }
@@ -248,16 +248,50 @@
       "prompt": "Собери правую часть формулы для дальности полёта тела, брошенного под углом к горизонту.",
       "targetLeftLatex": "L =",
       "tokens": [
-        { "id": "v0_sq", "latex": "v_0^2", "symbolKey": "v0" },
-        { "id": "mul", "latex": "\\cdot" },
-        { "id": "sin2a", "latex": "\\sin(2\\alpha)", "symbolKey": "alpha" },
-        { "id": "div", "latex": "\\div" },
-        { "id": "g", "latex": "g", "symbolKey": "g" },
-        { "id": "v0_lin", "latex": "v_0", "symbolKey": "v0" }
+        {
+          "id": "v0_sq",
+          "latex": "v_0^2",
+          "symbolKey": "v0"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        },
+        {
+          "id": "sin2a",
+          "latex": "\\sin(2\\alpha)",
+          "symbolKey": "alpha"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        },
+        {
+          "id": "g",
+          "latex": "g",
+          "symbolKey": "g"
+        },
+        {
+          "id": "v0_lin",
+          "latex": "v_0",
+          "symbolKey": "v0"
+        }
       ],
       "validTokenSequences": [
-        ["v0_sq", "mul", "sin2a", "div", "g"],
-        ["sin2a", "mul", "v0_sq", "div", "g"]
+        [
+          "v0_sq",
+          "mul",
+          "sin2a",
+          "div",
+          "g"
+        ],
+        [
+          "sin2a",
+          "mul",
+          "v0_sq",
+          "div",
+          "g"
+        ]
       ],
       "hint": "В числителе — квадрат начальной скорости, умноженный на sin(2α), а в знаменателе — ускорение свободного падения g.",
       "successMessage": "Верно! Дальность пропорциональна квадрату скорости и синусу двойного угла.",
@@ -267,16 +301,50 @@
           "prompt": "Собери формулу дальности полёта L при броске под углом к горизонту.",
           "targetLeftLatex": "\\htmlClass{sym-L}{L} =",
           "tokens": [
-            { "id": "v0_sq", "latex": "v_0^2", "symbolKey": "v0" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "sin2a", "latex": "\\sin(2\\alpha)", "symbolKey": "alpha" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "g", "latex": "g", "symbolKey": "g" },
-            { "id": "v0_lin", "latex": "v_0", "symbolKey": "v0" }
+            {
+              "id": "v0_sq",
+              "latex": "v_0^2",
+              "symbolKey": "v0"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "sin2a",
+              "latex": "\\sin(2\\alpha)",
+              "symbolKey": "alpha"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "g",
+              "latex": "g",
+              "symbolKey": "g"
+            },
+            {
+              "id": "v0_lin",
+              "latex": "v_0",
+              "symbolKey": "v0"
+            }
           ],
           "validTokenSequences": [
-            ["v0_sq", "mul", "sin2a", "div", "g"],
-            ["sin2a", "mul", "v0_sq", "div", "g"]
+            [
+              "v0_sq",
+              "mul",
+              "sin2a",
+              "div",
+              "g"
+            ],
+            [
+              "sin2a",
+              "mul",
+              "v0_sq",
+              "div",
+              "g"
+            ]
           ],
           "hint": "В числителе — квадрат начальной скорости, умноженный на sin(2α), в знаменателе — g.",
           "successMessage": "Верно! L = v₀² · sin(2α) / g."
@@ -286,14 +354,37 @@
           "prompt": "Собери формулу горизонтальной проекции скорости vₓ.",
           "targetLeftLatex": "\\htmlClass{sym-vx}{v_x} =",
           "tokens": [
-            { "id": "v0", "latex": "v_0", "symbolKey": "v0" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "cosa", "latex": "\\cos(\\alpha)", "symbolKey": "alpha" },
-            { "id": "sina", "latex": "\\sin(\\alpha)", "symbolKey": "alpha" }
+            {
+              "id": "v0",
+              "latex": "v_0",
+              "symbolKey": "v0"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "cosa",
+              "latex": "\\cos(\\alpha)",
+              "symbolKey": "alpha"
+            },
+            {
+              "id": "sina",
+              "latex": "\\sin(\\alpha)",
+              "symbolKey": "alpha"
+            }
           ],
           "validTokenSequences": [
-            ["v0", "mul", "cosa"],
-            ["cosa", "mul", "v0"]
+            [
+              "v0",
+              "mul",
+              "cosa"
+            ],
+            [
+              "cosa",
+              "mul",
+              "v0"
+            ]
           ],
           "hint": "Горизонтальная проекция — это прилежащий катет треугольника скоростей, значит нужен косинус.",
           "successMessage": "Точно! vₓ = v₀ · cos(α)."
@@ -303,16 +394,50 @@
           "prompt": "Собери формулу полного времени полёта T.",
           "targetLeftLatex": "\\htmlClass{sym-T}{T} =",
           "tokens": [
-            { "id": "two_v0", "latex": "2v_0", "symbolKey": "v0" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "sina", "latex": "\\sin(\\alpha)", "symbolKey": "alpha" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "g", "latex": "g", "symbolKey": "g" },
-            { "id": "cosa", "latex": "\\cos(\\alpha)", "symbolKey": "alpha" }
+            {
+              "id": "two_v0",
+              "latex": "2v_0",
+              "symbolKey": "v0"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "sina",
+              "latex": "\\sin(\\alpha)",
+              "symbolKey": "alpha"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "g",
+              "latex": "g",
+              "symbolKey": "g"
+            },
+            {
+              "id": "cosa",
+              "latex": "\\cos(\\alpha)",
+              "symbolKey": "alpha"
+            }
           ],
           "validTokenSequences": [
-            ["two_v0", "mul", "sina", "div", "g"],
-            ["sina", "mul", "two_v0", "div", "g"]
+            [
+              "two_v0",
+              "mul",
+              "sina",
+              "div",
+              "g"
+            ],
+            [
+              "sina",
+              "mul",
+              "two_v0",
+              "div",
+              "g"
+            ]
           ],
           "hint": "Время полёта определяется вертикальной скоростью v₀·sin(α): t_подъёма = v₀·sin(α)/g, а полное время вдвое больше.",
           "successMessage": "Верно! T = 2v₀ · sin(α) / g."
@@ -325,16 +450,43 @@
       "title": "Рассчитай дальность полёта",
       "prompt": "Мяч бросают со скоростью v₀ = {{v0}} м/с под углом α = {{alpha}}° к горизонту (g = {{g}} м/с²). Найди дальность полёта L.",
       "params": [
-        { "name": "v0", "values": [15, 20, 25, 30] },
-        { "name": "alpha", "values": [30, 45, 60] }
+        {
+          "name": "v0",
+          "values": [
+            15,
+            20,
+            25,
+            30
+          ]
+        },
+        {
+          "name": "alpha",
+          "values": [
+            30,
+            45,
+            60
+          ]
+        }
       ],
       "constants": {
         "g": 9.81
       },
       "intermediates": [
-        { "id": "twoAlpha", "expr": "2 * alpha", "precision": 0 },
-        { "id": "sin2a", "expr": "sin(2 * alpha * PI / 180)", "precision": 3 },
-        { "id": "v0Sq", "expr": "v0^2", "precision": 0 }
+        {
+          "id": "twoAlpha",
+          "expr": "2 * alpha",
+          "precision": 0
+        },
+        {
+          "id": "sin2a",
+          "expr": "sin(2 * alpha * PI / 180)",
+          "precision": 3
+        },
+        {
+          "id": "v0Sq",
+          "expr": "v0^2",
+          "precision": 0
+        }
       ],
       "answerExpr": "v0^2 * sin(2 * alpha * PI / 180) / g",
       "relativeTolerance": 0.04,

@@ -9,63 +9,63 @@
     "phi": {
       "name": "Потенциал поля",
       "unit": "В",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Энергетическая характеристика поля: φ = W_p / q.",
       "latex": "\\varphi"
     },
     "W": {
       "name": "Потенциальная энергия",
       "unit": "Дж",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Энергия заряда q, находящегося в данной точке поля.",
       "latex": "W"
     },
     "q": {
       "name": "Заряд",
       "unit": "Кл",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Пробный электрический заряд.",
       "latex": "q"
     },
     "U": {
       "name": "Напряжение",
       "unit": "В",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Разность потенциалов между двумя точками или пластинами: U = φ₁ − φ₂.",
       "latex": "U"
     },
     "E": {
       "name": "Напряжённость поля",
       "unit": "В/м (или кВ/м)",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "В диэлектрике поле ослабляется в ε раз: E = E₀ / ε.",
       "latex": "E"
     },
     "E0": {
       "name": "Поле в вакууме",
       "unit": "кВ/м",
-      "color": "#94a3b8",
+      "color": "#64748b",
       "hint": "Напряжённость однородного поля между пластинами без диэлектрика: E₀ = U / d.",
       "latex": "E_0"
     },
     "d": {
       "name": "Расстояние между пластинами",
       "unit": "м (или см)",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Зазор между двумя параллельными разноимённо заряженными пластинами.",
       "latex": "d"
     },
     "eps": {
       "name": "Диэлектрическая проницаемость",
       "unit": "б/р",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Показывает, во сколько раз диэлектрик ослабляет электрическое поле (для вакуума ε = 1).",
       "latex": "\\varepsilon"
     },
     "q1": {
       "name": "Заряд на пластине",
       "unit": "Кл",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Положительный заряд на верхней пластине конденсатора.",
       "latex": "+"
     }
@@ -159,7 +159,7 @@
           "symbolKey": "E0"
         },
         {
-          "id": "E",
+          "id": "E_in",
           "label": "Поле внутри E",
           "unit": "кВ/м",
           "expr": "(1 - isConductor) * (E0 / eps)",
@@ -177,7 +177,7 @@
       ],
       "goal": {
         "prompt": "С помощью напряжения U и диэлектрика ε получи напряжённость внутри зазора E = 4,0 кВ/м (±0,4 кВ/м).",
-        "expr": "abs(E - 4) <= 0.4",
+        "expr": "abs(E_in - 4) <= 0.4",
         "successMessage": "Точно! Например, при U = 600 В и диэлектрике ε = 3 (или U = 400 В и ε = 2) поле внутри равно 4,0 кВ/м."
       }
     },
@@ -188,14 +188,36 @@
       "prompt": "Собери формулу напряжения U в однородном поле напряжённостью E на расстоянии d.",
       "targetLeftLatex": "\\htmlClass{sym-U}{U} =",
       "tokens": [
-        { "id": "E", "latex": "\\htmlClass{sym-E}{E}", "symbolKey": "E" },
-        { "id": "mul", "latex": "\\cdot" },
-        { "id": "d", "latex": "\\htmlClass{sym-d}{d}", "symbolKey": "d" },
-        { "id": "div", "latex": "\\div" }
+        {
+          "id": "E",
+          "latex": "\\htmlClass{sym-E}{E}",
+          "symbolKey": "E"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        },
+        {
+          "id": "d",
+          "latex": "\\htmlClass{sym-d}{d}",
+          "symbolKey": "d"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        }
       ],
       "validTokenSequences": [
-        ["E", "mul", "d"],
-        ["d", "mul", "E"]
+        [
+          "E",
+          "mul",
+          "d"
+        ],
+        [
+          "d",
+          "mul",
+          "E"
+        ]
       ],
       "hint": "Умножь напряжённость однородного поля E на расстояние d.",
       "successMessage": "Верно! U = E · d.",
@@ -205,14 +227,36 @@
           "prompt": "Собери формулу напряжения U через E и d.",
           "targetLeftLatex": "\\htmlClass{sym-U}{U} =",
           "tokens": [
-            { "id": "E", "latex": "\\htmlClass{sym-E}{E}", "symbolKey": "E" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "d", "latex": "\\htmlClass{sym-d}{d}", "symbolKey": "d" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "E",
+              "latex": "\\htmlClass{sym-E}{E}",
+              "symbolKey": "E"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "d",
+              "latex": "\\htmlClass{sym-d}{d}",
+              "symbolKey": "d"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["E", "mul", "d"],
-            ["d", "mul", "E"]
+            [
+              "E",
+              "mul",
+              "d"
+            ],
+            [
+              "d",
+              "mul",
+              "E"
+            ]
           ],
           "hint": "Умножь напряжённость E на расстояние d.",
           "successMessage": "Верно! U = E · d."
@@ -222,13 +266,31 @@
           "prompt": "Вырази напряжённость однородного поля E через напряжение U и расстояние d.",
           "targetLeftLatex": "\\htmlClass{sym-E}{E} =",
           "tokens": [
-            { "id": "U", "latex": "\\htmlClass{sym-U}{U}", "symbolKey": "U" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "d", "latex": "\\htmlClass{sym-d}{d}", "symbolKey": "d" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "U",
+              "latex": "\\htmlClass{sym-U}{U}",
+              "symbolKey": "U"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "d",
+              "latex": "\\htmlClass{sym-d}{d}",
+              "symbolKey": "d"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["U", "div", "d"]
+            [
+              "U",
+              "div",
+              "d"
+            ]
           ],
           "hint": "Раздели разность потенциалов U на зазор d.",
           "successMessage": "Точно! E = U ÷ d."
@@ -238,13 +300,31 @@
           "prompt": "Вырази ослабленное поле E внутри диэлектрика с проницаемостью ε.",
           "targetLeftLatex": "\\htmlClass{sym-E}{E} =",
           "tokens": [
-            { "id": "E0", "latex": "\\htmlClass{sym-E0}{E_0}", "symbolKey": "E0" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "eps", "latex": "\\htmlClass{sym-eps}{\\varepsilon}", "symbolKey": "eps" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "E0",
+              "latex": "\\htmlClass{sym-E0}{E_0}",
+              "symbolKey": "E0"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "eps",
+              "latex": "\\htmlClass{sym-eps}{\\varepsilon}",
+              "symbolKey": "eps"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["E0", "div", "eps"]
+            [
+              "E0",
+              "div",
+              "eps"
+            ]
           ],
           "hint": "Диэлектрик ослабляет поле E₀ в ε раз.",
           "successMessage": "Отлично! E = E₀ ÷ ε."
@@ -255,15 +335,35 @@
       "id": "el03-task-1",
       "type": "parametric_task",
       "title": "Напряжение между пластинами",
-      "prompt": "Между двумя параллельными пластинами создано однородное поле напряжённостью E = {{E}} В/м. Расстояние между пластинами d = {{d_cm}} см. Найди напряжение U между ними в вольтах (В).",
+      "prompt": "Между двумя параллельными пластинами создано однородное поле напряжённостью E = {{E_field}} В/м. Расстояние между пластинами d = {{d_cm}} см. Найди напряжение U между ними в вольтах (В).",
       "params": [
-        { "name": "E", "values": [200, 400, 600, 800] },
-        { "name": "d_cm", "values": [5, 10, 15, 20] }
+        {
+          "name": "E_field",
+          "values": [
+            200,
+            400,
+            600,
+            800
+          ]
+        },
+        {
+          "name": "d_cm",
+          "values": [
+            5,
+            10,
+            15,
+            20
+          ]
+        }
       ],
       "intermediates": [
-        { "id": "d_m", "expr": "d_cm / 100", "precision": 2 }
+        {
+          "id": "d_m",
+          "expr": "d_cm / 100",
+          "precision": 2
+        }
       ],
-      "answerExpr": "E * (d_cm / 100)",
+      "answerExpr": "E_field * (d_cm / 100)",
       "tolerance": 0.5,
       "precision": 0,
       "unit": "В",
@@ -273,8 +373,8 @@
           "latex": "\\htmlClass{sym-U}{U} = \\htmlClass{sym-E}{E} \\cdot \\htmlClass{sym-d}{d}"
         },
         {
-          "text": "Подставим E = {{E}} В/м и d = {{d_m}} м:",
-          "latex": "\\htmlClass{sym-U}{U} = {{E}} \\cdot {{d_m}} = {{answer}}\\text{ В}"
+          "text": "Подставим E = {{E_field}} В/м и d = {{d_m}} м:",
+          "latex": "\\htmlClass{sym-U}{U} = {{E_field}} \\cdot {{d_m}} = {{answer}}\\text{ В}"
         }
       ]
     }

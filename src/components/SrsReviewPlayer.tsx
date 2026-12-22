@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { fetchLessonById } from '../engine/lessonLoader';
 import {
+  makeSrsKey,
   recordCardReview,
   type ProgressData,
   type SrsCardEntry,
@@ -114,12 +115,13 @@ export function SrsReviewPlayer({
     cardType: SrsCardType,
     isCorrect: boolean,
   ) => {
-    if (recorded[item.entry.cardId]) {
+    const key = makeSrsKey(item.entry.lessonId, item.entry.cardId);
+    if (recorded[key]) {
       return;
     }
     setRecorded((prev) => ({
       ...prev,
-      [item.entry.cardId]: { completed: true, isCorrect },
+      [key]: { completed: true, isCorrect },
     }));
     void recordCardReview({
       cardId: item.entry.cardId,
@@ -188,8 +190,9 @@ export function SrsReviewPlayer({
 
   const total = items.length;
   const currentItem = items[currentIndex]!;
+  const currentKey = makeSrsKey(currentItem.entry.lessonId, currentItem.entry.cardId);
   const isLast = currentIndex === total - 1;
-  const isCurrentDone = Boolean(recorded[currentItem.entry.cardId]?.completed);
+  const isCurrentDone = Boolean(recorded[currentKey]?.completed);
   const firstTryCount = Object.values(recorded).filter((r) => r.isCorrect).length;
   const accuracy = total > 0 ? Math.round((firstTryCount / total) * 100) : 100;
 
@@ -206,7 +209,7 @@ export function SrsReviewPlayer({
         >
           {items.map((item, idx) => (
             <div
-              key={item.entry.cardId}
+              key={makeSrsKey(item.entry.lessonId, item.entry.cardId)}
               className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"
             >
               <div
@@ -264,11 +267,11 @@ export function SrsReviewPlayer({
           <IntuitionQuizCard
             card={currentItem.card}
             symbols={currentItem.symbols}
-            selectedOptionId={quizAnswers[currentItem.entry.cardId] ?? null}
+            selectedOptionId={quizAnswers[currentKey] ?? null}
             onSelectOption={(optionId) => {
               setQuizAnswers((prev) => ({
                 ...prev,
-                [currentItem.entry.cardId]: optionId,
+                [currentKey]: optionId,
               }));
               persistReview(
                 currentItem,

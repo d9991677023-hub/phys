@@ -9,42 +9,42 @@
     "D": {
       "name": "Расстояние до звезды",
       "unit": "пк",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Расстояние в парсеках: D = 1 / p″ (1 пк ≈ 3,26 светового года).",
       "latex": "D"
     },
     "p": {
       "name": "Годичный параллакс",
       "unit": "″",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Угловое смещение звезды, наблюдаемое с радиуса земной орбиты (1 а.е.).",
       "latex": "p''"
     },
     "L": {
       "name": "Светимость звезды",
       "unit": "L☉",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Полная мощность излучения звезды во всех направлениях.",
       "latex": "L"
     },
     "T": {
       "name": "Температура поверхности",
       "unit": "К",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Определяет цвет звезды и её спектральный класс (O B A F G K M).",
       "latex": "T"
     },
     "Sun": {
       "name": "Солнце",
       "unit": "G2",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Жёлтый карлик с температурой фотосферы около 5800 К.",
       "latex": "\\odot"
     },
     "Earth": {
       "name": "Земля",
       "unit": "1 а.е.",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Средний радиус земной орбиты — 1 астрономическая единица (149,6 млн км).",
       "latex": "\\oplus"
     }
@@ -158,13 +158,30 @@
       "prompt": "Собери формулу расстояния до звезды D (в парсеках) через параллакс p″.",
       "targetLeftLatex": "\\htmlClass{sym-D}{D} =",
       "tokens": [
-        { "id": "one", "latex": "1" },
-        { "id": "div", "latex": "\\div" },
-        { "id": "p", "latex": "\\htmlClass{sym-p}{p''}", "symbolKey": "p" },
-        { "id": "mul", "latex": "\\cdot" }
+        {
+          "id": "one",
+          "latex": "1"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        },
+        {
+          "id": "p",
+          "latex": "\\htmlClass{sym-p}{p''}",
+          "symbolKey": "p"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        }
       ],
       "validTokenSequences": [
-        ["one", "div", "p"]
+        [
+          "one",
+          "div",
+          "p"
+        ]
       ],
       "hint": "Расстояние в парсеках обратно пропорционально углу параллакса p″.",
       "successMessage": "Верно! D = 1 ÷ p″.",
@@ -174,13 +191,30 @@
           "prompt": "Вырази расстояние D (в парсеках) через годичный параллакс p″.",
           "targetLeftLatex": "\\htmlClass{sym-D}{D} =",
           "tokens": [
-            { "id": "one", "latex": "1" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "p", "latex": "\\htmlClass{sym-p}{p''}", "symbolKey": "p" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "one",
+              "latex": "1"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "p",
+              "latex": "\\htmlClass{sym-p}{p''}",
+              "symbolKey": "p"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["one", "div", "p"]
+            [
+              "one",
+              "div",
+              "p"
+            ]
           ],
           "hint": "Раздели 1 на параллакс p″.",
           "successMessage": "Верно! D = 1 ÷ p″."
@@ -190,13 +224,30 @@
           "prompt": "Вырази годичный параллакс p″ через расстояние D (в парсеках).",
           "targetLeftLatex": "\\htmlClass{sym-p}{p''} =",
           "tokens": [
-            { "id": "one", "latex": "1" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "D", "latex": "\\htmlClass{sym-D}{D}", "symbolKey": "D" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "one",
+              "latex": "1"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "D",
+              "latex": "\\htmlClass{sym-D}{D}",
+              "symbolKey": "D"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["one", "div", "D"]
+            [
+              "one",
+              "div",
+              "D"
+            ]
           ],
           "hint": "Раздели 1 на расстояние D в парсеках.",
           "successMessage": "Точно! p″ = 1 ÷ D."
@@ -209,7 +260,17 @@
       "title": "Расстояние до звезды в парсеках",
       "prompt": "Годичный параллакс звезды равен p″ = {{p}} угловой секунды. Найди расстояние D до этой звезды в парсеках (пк).",
       "params": [
-        { "name": "p", "values": [0.05, 0.1, 0.2, 0.25, 0.4, 0.5] }
+        {
+          "name": "p",
+          "values": [
+            0.05,
+            0.1,
+            0.2,
+            0.25,
+            0.4,
+            0.5
+          ]
+        }
       ],
       "answerExpr": "1 / p",
       "tolerance": 0.1,

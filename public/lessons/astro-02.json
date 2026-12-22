@@ -9,42 +9,42 @@
     "g": {
       "name": "Ускорение свободного падения",
       "unit": "м/с²",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "На Земле g⊕ = 9,81 м/с². Зависит от массы планеты и квадрата её радиуса.",
       "latex": "g"
     },
     "G": {
       "name": "Гравитационная постоянная",
       "unit": "Н·м²/кг²",
-      "color": "#94a3b8",
+      "color": "#64748b",
       "hint": "Универсальная константа тяготения: G ≈ 6,67·10⁻¹¹ Н·м²/кг².",
       "latex": "G"
     },
     "M": {
       "name": "Масса планеты",
       "unit": "кг (или M⊕)",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "В относительных единицах масса Земли принята за 1 M⊕.",
       "latex": "M"
     },
     "R": {
       "name": "Радиус планеты",
       "unit": "м (или R⊕)",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "В относительных единицах радиус Земли принят за 1 R⊕.",
       "latex": "R"
     },
     "P": {
       "name": "Вес тела",
       "unit": "Н",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Сила, с которой тело давит на опору или растягивает подвес: P = m · g.",
       "latex": "P"
     },
     "m": {
       "name": "Масса тела",
       "unit": "кг",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Собственная мера инертности тела — одинакова на любой планете и в невесомости.",
       "latex": "m"
     }
@@ -107,9 +107,9 @@
           "label": "Масса планеты M",
           "unit": "M⊕",
           "min": 0.1,
-          "max": 3.0,
+          "max": 3,
           "step": 0.1,
-          "default": 1.0,
+          "default": 1,
           "symbolKey": "M"
         },
         {
@@ -117,9 +117,9 @@
           "label": "Радиус планеты R",
           "unit": "R⊕",
           "min": 0.5,
-          "max": 2.0,
+          "max": 2,
           "step": 0.1,
-          "default": 1.0,
+          "default": 1,
           "symbolKey": "R"
         }
       ],
@@ -162,15 +162,45 @@
       "prompt": "Собери формулу ускорения свободного падения g на поверхности планеты.",
       "targetLeftLatex": "\\htmlClass{sym-g}{g} =",
       "tokens": [
-        { "id": "G", "latex": "\\htmlClass{sym-G}{G}", "symbolKey": "G" },
-        { "id": "mul", "latex": "\\cdot" },
-        { "id": "M", "latex": "\\htmlClass{sym-M}{M}", "symbolKey": "M" },
-        { "id": "div", "latex": "\\div" },
-        { "id": "R2", "latex": "\\htmlClass{sym-R}{R}^2", "symbolKey": "R" }
+        {
+          "id": "G",
+          "latex": "\\htmlClass{sym-G}{G}",
+          "symbolKey": "G"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        },
+        {
+          "id": "M",
+          "latex": "\\htmlClass{sym-M}{M}",
+          "symbolKey": "M"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        },
+        {
+          "id": "R2",
+          "latex": "\\htmlClass{sym-R}{R}^2",
+          "symbolKey": "R"
+        }
       ],
       "validTokenSequences": [
-        ["G", "mul", "M", "div", "R2"],
-        ["M", "mul", "G", "div", "R2"]
+        [
+          "G",
+          "mul",
+          "M",
+          "div",
+          "R2"
+        ],
+        [
+          "M",
+          "mul",
+          "G",
+          "div",
+          "R2"
+        ]
       ],
       "hint": "Умножь G на массу планеты M и раздели на квадрат радиуса R².",
       "successMessage": "Верно! g = G · M ÷ R².",
@@ -180,15 +210,45 @@
           "prompt": "Собери формулу ускорения g на поверхности планеты.",
           "targetLeftLatex": "\\htmlClass{sym-g}{g} =",
           "tokens": [
-            { "id": "G", "latex": "\\htmlClass{sym-G}{G}", "symbolKey": "G" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "M", "latex": "\\htmlClass{sym-M}{M}", "symbolKey": "M" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "R2", "latex": "\\htmlClass{sym-R}{R}^2", "symbolKey": "R" }
+            {
+              "id": "G",
+              "latex": "\\htmlClass{sym-G}{G}",
+              "symbolKey": "G"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "M",
+              "latex": "\\htmlClass{sym-M}{M}",
+              "symbolKey": "M"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "R2",
+              "latex": "\\htmlClass{sym-R}{R}^2",
+              "symbolKey": "R"
+            }
           ],
           "validTokenSequences": [
-            ["G", "mul", "M", "div", "R2"],
-            ["M", "mul", "G", "div", "R2"]
+            [
+              "G",
+              "mul",
+              "M",
+              "div",
+              "R2"
+            ],
+            [
+              "M",
+              "mul",
+              "G",
+              "div",
+              "R2"
+            ]
           ],
           "hint": "Умножь G на M и раздели на R².",
           "successMessage": "Верно! g = G · M ÷ R²."
@@ -198,14 +258,36 @@
           "prompt": "Собери формулу веса тела P через массу m и ускорение g.",
           "targetLeftLatex": "\\htmlClass{sym-P}{P} =",
           "tokens": [
-            { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "g", "latex": "\\htmlClass{sym-g}{g}", "symbolKey": "g" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "m",
+              "latex": "\\htmlClass{sym-m}{m}",
+              "symbolKey": "m"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "g",
+              "latex": "\\htmlClass{sym-g}{g}",
+              "symbolKey": "g"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["m", "mul", "g"],
-            ["g", "mul", "m"]
+            [
+              "m",
+              "mul",
+              "g"
+            ],
+            [
+              "g",
+              "mul",
+              "m"
+            ]
           ],
           "hint": "Умножь массу m на ускорение свободного падения g.",
           "successMessage": "Точно! P = m · g."
@@ -218,14 +300,33 @@
       "title": "Ускорение свободного падения на планете",
       "prompt": "Открыта экзопланета массой M = {{M_rel}} M⊕ и радиусом R = {{R_rel}} R⊕ (g⊕ = 9,81 м/с²). Найди ускорение свободного падения g на её поверхности в м/с².",
       "params": [
-        { "name": "M_rel", "values": [0.5, 1, 2, 4] },
-        { "name": "R_rel", "values": [0.5, 1, 2] }
+        {
+          "name": "M_rel",
+          "values": [
+            0.5,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "name": "R_rel",
+          "values": [
+            0.5,
+            1,
+            2
+          ]
+        }
       ],
       "constants": {
         "g0": 9.81
       },
       "intermediates": [
-        { "id": "r_sq", "expr": "R_rel * R_rel", "precision": 2 }
+        {
+          "id": "r_sq",
+          "expr": "R_rel * R_rel",
+          "precision": 2
+        }
       ],
       "answerExpr": "g0 * (M_rel / (R_rel * R_rel))",
       "tolerance": 0.4,

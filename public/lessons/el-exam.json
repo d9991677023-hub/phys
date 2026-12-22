@@ -9,91 +9,91 @@
     "k": {
       "name": "Коэффициент Кулона",
       "unit": "Н·м²/Кл²",
-      "color": "#94a3b8",
+      "color": "#64748b",
       "hint": "k = 9·10⁹ Н·м²/Кл².",
       "latex": "k"
     },
     "F": {
       "name": "Сила Кулона",
       "unit": "Н",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Модуль силы взаимодействия двух точечных зарядов.",
       "latex": "F"
     },
     "q1": {
       "name": "Первый заряд",
       "unit": "мкКл",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Первый точечный заряд.",
       "latex": "q_1"
     },
     "q2": {
       "name": "Второй заряд",
       "unit": "мкКл",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Второй точечный заряд.",
       "latex": "q_2"
     },
     "q": {
       "name": "Точечный заряд",
       "unit": "нКл",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Заряд, создающий поле (1 нКл = 10⁻⁹ Кл).",
       "latex": "q"
     },
     "r": {
       "name": "Расстояние",
       "unit": "м",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Расстояние между зарядами или до точки поля.",
       "latex": "r"
     },
     "E": {
       "name": "Напряжённость поля",
       "unit": "В/м",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Силовая характеристика электрического поля.",
       "latex": "E"
     },
     "U": {
       "name": "Напряжение",
       "unit": "В",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Разность потенциалов между пластинами.",
       "latex": "U"
     },
     "d": {
       "name": "Зазор между пластинами",
       "unit": "м (или см)",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Расстояние между параллельными пластинами.",
       "latex": "d"
     },
     "C": {
       "name": "Электроёмкость",
       "unit": "мкФ",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Общая ёмкость батареи конденсаторов.",
       "latex": "C"
     },
     "C1": {
       "name": "Ёмкость первого конденсатора",
       "unit": "мкФ",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Ёмкость первого конденсатора в цепи.",
       "latex": "C_1"
     },
     "C2": {
       "name": "Ёмкость второго конденсатора",
       "unit": "мкФ",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Ёмкость второго конденсатора в цепи.",
       "latex": "C_2"
     },
     "W": {
       "name": "Энергия конденсатора",
       "unit": "Дж",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Энергия электрического поля между обкладками.",
       "latex": "W"
     }
@@ -161,14 +161,36 @@
       "prompt": "Собери формулу напряжения U в однородном поле напряжённостью E на расстоянии d.",
       "targetLeftLatex": "\\htmlClass{sym-U}{U} =",
       "tokens": [
-        { "id": "E", "latex": "\\htmlClass{sym-E}{E}", "symbolKey": "E" },
-        { "id": "mul", "latex": "\\cdot" },
-        { "id": "d", "latex": "\\htmlClass{sym-d}{d}", "symbolKey": "d" },
-        { "id": "div", "latex": "\\div" }
+        {
+          "id": "E",
+          "latex": "\\htmlClass{sym-E}{E}",
+          "symbolKey": "E"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        },
+        {
+          "id": "d",
+          "latex": "\\htmlClass{sym-d}{d}",
+          "symbolKey": "d"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        }
       ],
       "validTokenSequences": [
-        ["E", "mul", "d"],
-        ["d", "mul", "E"]
+        [
+          "E",
+          "mul",
+          "d"
+        ],
+        [
+          "d",
+          "mul",
+          "E"
+        ]
       ],
       "hint": "Умножь напряжённость однородного поля E на расстояние d.",
       "successMessage": "Верно! U = E · d.",
@@ -178,14 +200,36 @@
           "prompt": "Собери связь напряжения U, напряжённости E и зазора d.",
           "targetLeftLatex": "\\htmlClass{sym-U}{U} =",
           "tokens": [
-            { "id": "E", "latex": "\\htmlClass{sym-E}{E}", "symbolKey": "E" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "d", "latex": "\\htmlClass{sym-d}{d}", "symbolKey": "d" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "E",
+              "latex": "\\htmlClass{sym-E}{E}",
+              "symbolKey": "E"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "d",
+              "latex": "\\htmlClass{sym-d}{d}",
+              "symbolKey": "d"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["E", "mul", "d"],
-            ["d", "mul", "E"]
+            [
+              "E",
+              "mul",
+              "d"
+            ],
+            [
+              "d",
+              "mul",
+              "E"
+            ]
           ],
           "hint": "Умножь E на расстояние d.",
           "successMessage": "Верно! U = E · d."
@@ -195,15 +239,44 @@
           "prompt": "Собери закон Кулона для силы взаимодействия двух зарядов.",
           "targetLeftLatex": "\\htmlClass{sym-F}{F} =",
           "tokens": [
-            { "id": "k", "latex": "\\htmlClass{sym-k}{k}", "symbolKey": "k" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "qq", "latex": "|\\htmlClass{sym-q1}{q_1}\\htmlClass{sym-q2}{q_2}|" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "r2", "latex": "\\htmlClass{sym-r}{r}^2", "symbolKey": "r" }
+            {
+              "id": "k",
+              "latex": "\\htmlClass{sym-k}{k}",
+              "symbolKey": "k"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "qq",
+              "latex": "|\\htmlClass{sym-q1}{q_1}\\htmlClass{sym-q2}{q_2}|"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "r2",
+              "latex": "\\htmlClass{sym-r}{r}^2",
+              "symbolKey": "r"
+            }
           ],
           "validTokenSequences": [
-            ["k", "mul", "qq", "div", "r2"],
-            ["qq", "mul", "k", "div", "r2"]
+            [
+              "k",
+              "mul",
+              "qq",
+              "div",
+              "r2"
+            ],
+            [
+              "qq",
+              "mul",
+              "k",
+              "div",
+              "r2"
+            ]
           ],
           "hint": "Умножь k на |q₁q₂| и раздели на квадрат расстояния r².",
           "successMessage": "Точно! F = k · |q₁q₂| ÷ r²."
@@ -213,15 +286,44 @@
           "prompt": "Собери формулу энергии заряженного конденсатора W.",
           "targetLeftLatex": "\\htmlClass{sym-W}{W} =",
           "tokens": [
-            { "id": "C", "latex": "\\htmlClass{sym-C}{C}", "symbolKey": "C" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "U2", "latex": "\\htmlClass{sym-U}{U}^2", "symbolKey": "U" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "two", "latex": "2" }
+            {
+              "id": "C",
+              "latex": "\\htmlClass{sym-C}{C}",
+              "symbolKey": "C"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "U2",
+              "latex": "\\htmlClass{sym-U}{U}^2",
+              "symbolKey": "U"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "two",
+              "latex": "2"
+            }
           ],
           "validTokenSequences": [
-            ["C", "mul", "U2", "div", "two"],
-            ["U2", "mul", "C", "div", "two"]
+            [
+              "C",
+              "mul",
+              "U2",
+              "div",
+              "two"
+            ],
+            [
+              "U2",
+              "mul",
+              "C",
+              "div",
+              "two"
+            ]
           ],
           "hint": "Половина произведения ёмкости C на квадрат напряжения U².",
           "successMessage": "Отлично! W = C · U² ÷ 2."
@@ -234,15 +336,39 @@
       "title": "Задача 1. Закон Кулона",
       "prompt": "Два точечных заряда q₁ = {{q1}} мкКл и q₂ = {{q2}} мкКл находятся в вакууме на расстоянии r = {{r}} м. Найди силу их взаимодействия F в ньютонах (Н).",
       "params": [
-        { "name": "q1", "values": [2, 4, 6] },
-        { "name": "q2", "values": [3, 5] },
-        { "name": "r", "values": [0.1, 0.2, 0.3] }
+        {
+          "name": "q1",
+          "values": [
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "name": "q2",
+          "values": [
+            3,
+            5
+          ]
+        },
+        {
+          "name": "r",
+          "values": [
+            0.1,
+            0.2,
+            0.3
+          ]
+        }
       ],
       "constants": {
         "k": 9000000000
       },
       "intermediates": [
-        { "id": "r_sq", "expr": "r * r", "precision": 2 }
+        {
+          "id": "r_sq",
+          "expr": "r * r",
+          "precision": 2
+        }
       ],
       "answerExpr": "(0.009 * q1 * q2) / (r * r)",
       "tolerance": 0.15,
@@ -261,14 +387,32 @@
       "title": "Задача 2. Поле точечного заряда",
       "prompt": "Точечный заряд q = {{q}} нКл создаёт поле в вакууме. Найди напряжённость поля E на расстоянии r = {{r}} м от заряда. Ответ дай в В/м.",
       "params": [
-        { "name": "q", "values": [4, 8, 12, 16] },
-        { "name": "r", "values": [1, 2] }
+        {
+          "name": "q",
+          "values": [
+            4,
+            8,
+            12,
+            16
+          ]
+        },
+        {
+          "name": "r",
+          "values": [
+            1,
+            2
+          ]
+        }
       ],
       "constants": {
         "k": 9000000000
       },
       "intermediates": [
-        { "id": "r_sq", "expr": "r * r", "precision": 0 }
+        {
+          "id": "r_sq",
+          "expr": "r * r",
+          "precision": 0
+        }
       ],
       "answerExpr": "(9 * q) / (r * r)",
       "tolerance": 0.5,
@@ -285,22 +429,42 @@
       "id": "el-exam-task-3",
       "type": "parametric_task",
       "title": "Задача 3. Связь U = E·d",
-      "prompt": "Между параллельными пластинами с зазором d = {{d_cm}} см создано однородное поле напряжённостью E = {{E}} В/м. Найди напряжение U между пластинами в вольтах (В).",
+      "prompt": "Между параллельными пластинами с зазором d = {{d_cm}} см создано однородное поле напряжённостью E = {{E_field}} В/м. Найди напряжение U между пластинами в вольтах (В).",
       "params": [
-        { "name": "E", "values": [200, 400, 600, 800] },
-        { "name": "d_cm", "values": [5, 10, 15, 20] }
+        {
+          "name": "E_field",
+          "values": [
+            200,
+            400,
+            600,
+            800
+          ]
+        },
+        {
+          "name": "d_cm",
+          "values": [
+            5,
+            10,
+            15,
+            20
+          ]
+        }
       ],
       "intermediates": [
-        { "id": "d_m", "expr": "d_cm / 100", "precision": 2 }
+        {
+          "id": "d_m",
+          "expr": "d_cm / 100",
+          "precision": 2
+        }
       ],
-      "answerExpr": "E * (d_cm / 100)",
+      "answerExpr": "E_field * (d_cm / 100)",
       "tolerance": 0.5,
       "precision": 0,
       "unit": "В",
       "solutionSteps": [
         {
           "text": "Переведём зазор в метры: d = {{d_m}} м.",
-          "latex": "\\htmlClass{sym-U}{U} = \\htmlClass{sym-E}{E} \\cdot \\htmlClass{sym-d}{d} = {{E}} \\cdot {{d_m}} = {{answer}}\\text{ В}"
+          "latex": "\\htmlClass{sym-U}{U} = \\htmlClass{sym-E}{E} \\cdot \\htmlClass{sym-d}{d} = {{E_field}} \\cdot {{d_m}} = {{answer}}\\text{ В}"
         }
       ]
     },
@@ -310,12 +474,33 @@
       "title": "Задача 4. Последовательная батарея конденсаторов",
       "prompt": "Два конденсатора ёмкостями C₁ = {{C1}} мкФ и C₂ = {{C2}} мкФ соединены последовательно. Найди общую ёмкость батареи C в микрофарадах (мкФ).",
       "params": [
-        { "name": "C1", "values": [6, 12] },
-        { "name": "C2", "values": [3, 4, 6] }
+        {
+          "name": "C1",
+          "values": [
+            6,
+            12
+          ]
+        },
+        {
+          "name": "C2",
+          "values": [
+            3,
+            4,
+            6
+          ]
+        }
       ],
       "intermediates": [
-        { "id": "prod", "expr": "C1 * C2", "precision": 0 },
-        { "id": "sum", "expr": "C1 + C2", "precision": 0 }
+        {
+          "id": "prod",
+          "expr": "C1 * C2",
+          "precision": 0
+        },
+        {
+          "id": "sum",
+          "expr": "C1 + C2",
+          "precision": 0
+        }
       ],
       "answerExpr": "(C1 * C2) / (C1 + C2)",
       "tolerance": 0.1,

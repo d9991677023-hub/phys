@@ -9,42 +9,42 @@
     "Q": {
       "name": "Количество теплоты",
       "unit": "Дж",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Энергия, переданная газу за счёт теплообмена. При Q > 0 газ нагревают, при Q < 0 охлаждают.",
       "latex": "Q"
     },
     "dU": {
       "name": "Изменение внутренней энергии",
       "unit": "Дж",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Для идеального газа зависит только от изменения температуры ΔT: ΔU = (3/2)νRΔT.",
       "latex": "\\Delta U"
     },
     "A": {
       "name": "Работа газа",
       "unit": "Дж",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Положительна, когда газ расширяется и толкает поршень; отрицательна при сжатии.",
       "latex": "A"
     },
     "T1": {
       "name": "Температура нагревателя",
       "unit": "К",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Абсолютная температура горячего источника теплового двигателя.",
       "latex": "T_1"
     },
     "T2": {
       "name": "Температура холодильника",
       "unit": "К",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Абсолютная температура холодной среды, куда двигатель сбрасывает часть тепла.",
       "latex": "T_2"
     },
     "eta": {
       "name": "КПД теплового двигателя",
       "unit": "%",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Доля полученного от нагревателя тепла, превращённая в полезную работу.",
       "latex": "\\eta"
     }
@@ -170,14 +170,36 @@
       "prompt": "Собери первый закон термодинамики для подведённого тепла Q.",
       "targetLeftLatex": "\\htmlClass{sym-Q}{Q} =",
       "tokens": [
-        { "id": "dU", "latex": "\\htmlClass{sym-dU}{\\Delta U}", "symbolKey": "dU" },
-        { "id": "plus", "latex": "+" },
-        { "id": "minus", "latex": "-" },
-        { "id": "A", "latex": "\\htmlClass{sym-A}{A}", "symbolKey": "A" }
+        {
+          "id": "dU",
+          "latex": "\\htmlClass{sym-dU}{\\Delta U}",
+          "symbolKey": "dU"
+        },
+        {
+          "id": "plus",
+          "latex": "+"
+        },
+        {
+          "id": "minus",
+          "latex": "-"
+        },
+        {
+          "id": "A",
+          "latex": "\\htmlClass{sym-A}{A}",
+          "symbolKey": "A"
+        }
       ],
       "validTokenSequences": [
-        ["dU", "plus", "A"],
-        ["A", "plus", "dU"]
+        [
+          "dU",
+          "plus",
+          "A"
+        ],
+        [
+          "A",
+          "plus",
+          "dU"
+        ]
       ],
       "hint": "Подведённое тепло делится на изменение внутренней энергии ΔU и работу газа A.",
       "successMessage": "Верно! Q = ΔU + A.",
@@ -187,14 +209,36 @@
           "prompt": "Собери первый закон термодинамики для тепла Q.",
           "targetLeftLatex": "\\htmlClass{sym-Q}{Q} =",
           "tokens": [
-            { "id": "dU", "latex": "\\htmlClass{sym-dU}{\\Delta U}", "symbolKey": "dU" },
-            { "id": "plus", "latex": "+" },
-            { "id": "minus", "latex": "-" },
-            { "id": "A", "latex": "\\htmlClass{sym-A}{A}", "symbolKey": "A" }
+            {
+              "id": "dU",
+              "latex": "\\htmlClass{sym-dU}{\\Delta U}",
+              "symbolKey": "dU"
+            },
+            {
+              "id": "plus",
+              "latex": "+"
+            },
+            {
+              "id": "minus",
+              "latex": "-"
+            },
+            {
+              "id": "A",
+              "latex": "\\htmlClass{sym-A}{A}",
+              "symbolKey": "A"
+            }
           ],
           "validTokenSequences": [
-            ["dU", "plus", "A"],
-            ["A", "plus", "dU"]
+            [
+              "dU",
+              "plus",
+              "A"
+            ],
+            [
+              "A",
+              "plus",
+              "dU"
+            ]
           ],
           "hint": "Сложи изменение внутренней энергии ΔU и работу газа A.",
           "successMessage": "Верно! Q = ΔU + A."
@@ -204,13 +248,31 @@
           "prompt": "Вырази изменение внутренней энергии ΔU через Q и работу газа A.",
           "targetLeftLatex": "\\htmlClass{sym-dU}{\\Delta U} =",
           "tokens": [
-            { "id": "Q", "latex": "\\htmlClass{sym-Q}{Q}", "symbolKey": "Q" },
-            { "id": "minus", "latex": "-" },
-            { "id": "plus", "latex": "+" },
-            { "id": "A", "latex": "\\htmlClass{sym-A}{A}", "symbolKey": "A" }
+            {
+              "id": "Q",
+              "latex": "\\htmlClass{sym-Q}{Q}",
+              "symbolKey": "Q"
+            },
+            {
+              "id": "minus",
+              "latex": "-"
+            },
+            {
+              "id": "plus",
+              "latex": "+"
+            },
+            {
+              "id": "A",
+              "latex": "\\htmlClass{sym-A}{A}",
+              "symbolKey": "A"
+            }
           ],
           "validTokenSequences": [
-            ["Q", "minus", "A"]
+            [
+              "Q",
+              "minus",
+              "A"
+            ]
           ],
           "hint": "Из Q = ΔU + A вычти работу A, которую газ совершил наружу.",
           "successMessage": "Точно! ΔU = Q − A."
@@ -220,13 +282,31 @@
           "prompt": "Собери долю КПД идеального двигателя Карно через T₁ и T₂.",
           "targetLeftLatex": "\\htmlClass{sym-eta}{\\eta} =",
           "tokens": [
-            { "id": "diff", "latex": "(\\htmlClass{sym-T1}{T_1} - \\htmlClass{sym-T2}{T_2})" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "T1", "latex": "\\htmlClass{sym-T1}{T_1}", "symbolKey": "T1" },
-            { "id": "T2", "latex": "\\htmlClass{sym-T2}{T_2}", "symbolKey": "T2" }
+            {
+              "id": "diff",
+              "latex": "(\\htmlClass{sym-T1}{T_1} - \\htmlClass{sym-T2}{T_2})"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "T1",
+              "latex": "\\htmlClass{sym-T1}{T_1}",
+              "symbolKey": "T1"
+            },
+            {
+              "id": "T2",
+              "latex": "\\htmlClass{sym-T2}{T_2}",
+              "symbolKey": "T2"
+            }
           ],
           "validTokenSequences": [
-            ["diff", "div", "T1"]
+            [
+              "diff",
+              "div",
+              "T1"
+            ]
           ],
           "hint": "Разность температур делится на температуру нагревателя T₁.",
           "successMessage": "Отлично! η = (T₁ − T₂) ÷ T₁."
@@ -239,11 +319,30 @@
       "title": "Максимальный КПД цикла Карно",
       "prompt": "Температура нагревателя тепловой машины T₁ = {{T1}} К, температура холодильника T₂ = {{T2}} К. Найди максимально возможный КПД машины η в процентах (%).",
       "params": [
-        { "name": "T1", "values": [500, 600, 800, 1000] },
-        { "name": "T2", "values": [250, 300, 400] }
+        {
+          "name": "T1",
+          "values": [
+            500,
+            600,
+            800,
+            1000
+          ]
+        },
+        {
+          "name": "T2",
+          "values": [
+            250,
+            300,
+            400
+          ]
+        }
       ],
       "intermediates": [
-        { "id": "dT", "expr": "T1 - T2", "precision": 0 }
+        {
+          "id": "dT",
+          "expr": "T1 - T2",
+          "precision": 0
+        }
       ],
       "answerExpr": "((T1 - T2) / T1) * 100",
       "tolerance": 0.6,

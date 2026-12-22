@@ -9,63 +9,63 @@
     "p": {
       "name": "Импульс тела",
       "unit": "кг·м/с",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Произведение массы на скорость: p = m·v. Векторная величина, сонаправленная со скоростью.",
       "latex": "p"
     },
     "m": {
       "name": "Масса тела",
       "unit": "кг",
-      "color": "#e2e8f0",
+      "color": "#64748b",
       "hint": "Мера инертности тела в килограммах.",
       "latex": "m"
     },
     "v": {
       "name": "Скорость",
       "unit": "м/с",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Проекция скорости на выбранную ось (с учётом знака направления).",
       "latex": "v"
     },
     "m1": {
       "name": "Масса первой тележки",
       "unit": "кг",
-      "color": "#f59e0b",
+      "color": "#c27803",
       "hint": "Масса первого тела до столкновения.",
       "latex": "m_1"
     },
     "m2": {
       "name": "Масса второй тележки",
       "unit": "кг",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Масса второго тела до столкновения.",
       "latex": "m_2"
     },
     "v1": {
       "name": "Скорость первой тележки",
       "unit": "м/с",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Проекция скорости первой тележки вдоль оси x перед ударом.",
       "latex": "v_1"
     },
     "v2": {
       "name": "Скорость второй тележки",
       "unit": "м/с",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Проекция скорости второй тележки (отрицательна, если она едет навстречу).",
       "latex": "v_2"
     },
     "u": {
       "name": "Общая скорость после сцепки",
       "unit": "м/с",
-      "color": "#4ade80",
+      "color": "#16a34a",
       "hint": "Скорость слипшихся тел после абсолютно неупругого удара.",
       "latex": "u"
     },
     "Ek": {
       "name": "Кинетическая энергия",
       "unit": "Дж",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Энергия движения системы. При упругом ударе сохраняется, при неупругом — частично переходит в тепло.",
       "latex": "E_k"
     }
@@ -207,14 +207,36 @@
       "prompt": "Собери формулу импульса тела p.",
       "targetLeftLatex": "\\htmlClass{sym-p}{p} =",
       "tokens": [
-        { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
-        { "id": "mul", "latex": "\\cdot" },
-        { "id": "v", "latex": "\\htmlClass{sym-v}{v}", "symbolKey": "v" },
-        { "id": "div", "latex": "\\div" }
+        {
+          "id": "m",
+          "latex": "\\htmlClass{sym-m}{m}",
+          "symbolKey": "m"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        },
+        {
+          "id": "v",
+          "latex": "\\htmlClass{sym-v}{v}",
+          "symbolKey": "v"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        }
       ],
       "validTokenSequences": [
-        ["m", "mul", "v"],
-        ["v", "mul", "m"]
+        [
+          "m",
+          "mul",
+          "v"
+        ],
+        [
+          "v",
+          "mul",
+          "m"
+        ]
       ],
       "hint": "Импульс — это произведение массы тела на его скорость.",
       "successMessage": "Верно! p = m · v.",
@@ -224,14 +246,36 @@
           "prompt": "Собери формулу импульса тела p.",
           "targetLeftLatex": "\\htmlClass{sym-p}{p} =",
           "tokens": [
-            { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "v", "latex": "\\htmlClass{sym-v}{v}", "symbolKey": "v" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "m",
+              "latex": "\\htmlClass{sym-m}{m}",
+              "symbolKey": "m"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "v",
+              "latex": "\\htmlClass{sym-v}{v}",
+              "symbolKey": "v"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["m", "mul", "v"],
-            ["v", "mul", "m"]
+            [
+              "m",
+              "mul",
+              "v"
+            ],
+            [
+              "v",
+              "mul",
+              "m"
+            ]
           ],
           "hint": "Умножь массу m на скорость v.",
           "successMessage": "Верно! p = m · v."
@@ -241,13 +285,29 @@
           "prompt": "Собери общую скорость u после абсолютно неупругого удара двух тел.",
           "targetLeftLatex": "\\htmlClass{sym-u}{u} =",
           "tokens": [
-            { "id": "p_sum", "latex": "(\\htmlClass{sym-m1}{m_1}\\htmlClass{sym-v1}{v_1} + \\htmlClass{sym-m2}{m_2}\\htmlClass{sym-v2}{v_2})" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "m_sum", "latex": "(\\htmlClass{sym-m1}{m_1} + \\htmlClass{sym-m2}{m_2})" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "p_sum",
+              "latex": "(\\htmlClass{sym-m1}{m_1}\\htmlClass{sym-v1}{v_1} + \\htmlClass{sym-m2}{m_2}\\htmlClass{sym-v2}{v_2})"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "m_sum",
+              "latex": "(\\htmlClass{sym-m1}{m_1} + \\htmlClass{sym-m2}{m_2})"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["p_sum", "div", "m_sum"]
+            [
+              "p_sum",
+              "div",
+              "m_sum"
+            ]
           ],
           "hint": "Раздели суммарный импульс до удара на суммарную массу тел.",
           "successMessage": "Точно! u = (m₁v₁ + m₂v₂) ÷ (m₁ + m₂)."
@@ -257,13 +317,31 @@
           "prompt": "Вырази скорость тела v через импульс p и массу m.",
           "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
           "tokens": [
-            { "id": "p", "latex": "\\htmlClass{sym-p}{p}", "symbolKey": "p" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "m", "latex": "\\htmlClass{sym-m}{m}", "symbolKey": "m" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "p",
+              "latex": "\\htmlClass{sym-p}{p}",
+              "symbolKey": "p"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "m",
+              "latex": "\\htmlClass{sym-m}{m}",
+              "symbolKey": "m"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["p", "div", "m"]
+            [
+              "p",
+              "div",
+              "m"
+            ]
           ],
           "hint": "Из p = m · v вырази скорость делением на массу.",
           "successMessage": "Отлично! v = p ÷ m."
@@ -276,14 +354,49 @@
       "title": "Общая скорость после сцепки",
       "prompt": "Тележка массой m₁ = {{m1}} кг движется вправо со скоростью v₁ = {{v1}} м/с и неупруго сцепляется со второй тележкой массой m₂ = {{m2}} кг, скорость которой в проекции на ось x равна v₂ = {{v2}} м/с. Найди общую скорость u после удара.",
       "params": [
-        { "name": "m1", "values": [2, 3, 4] },
-        { "name": "m2", "values": [2, 4, 6] },
-        { "name": "v1", "values": [4, 6, 8] },
-        { "name": "v2", "values": [-2, 0] }
+        {
+          "name": "m1",
+          "values": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "m2",
+          "values": [
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "name": "v1",
+          "values": [
+            4,
+            6,
+            8
+          ]
+        },
+        {
+          "name": "v2",
+          "values": [
+            -2,
+            0
+          ]
+        }
       ],
       "intermediates": [
-        { "id": "pSum", "expr": "m1 * v1 + m2 * v2", "precision": 1 },
-        { "id": "mSum", "expr": "m1 + m2", "precision": 0 }
+        {
+          "id": "pSum",
+          "expr": "m1 * v1 + m2 * v2",
+          "precision": 1
+        },
+        {
+          "id": "mSum",
+          "expr": "m1 + m2",
+          "precision": 0
+        }
       ],
       "answerExpr": "(m1 * v1 + m2 * v2) / (m1 + m2)",
       "tolerance": 0.12,

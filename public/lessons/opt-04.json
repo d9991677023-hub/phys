@@ -9,35 +9,35 @@
     "F": {
       "name": "Фокусное расстояние",
       "unit": "см (или м)",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Положительно для собирающей линзы и отрицательно для рассеивающей.",
       "latex": "F"
     },
     "D": {
       "name": "Оптическая сила линзы",
       "unit": "дптр",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Величина, обратная фокусному расстоянию (в метрах): D = 1 / F.",
       "latex": "D"
     },
     "d": {
       "name": "Расстояние до предмета",
       "unit": "см (или м)",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Расстояние от предмета до оптического центра тонкой линзы.",
       "latex": "d"
     },
     "f": {
       "name": "Расстояние до изображения",
       "unit": "см (или м)",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "При f > 0 изображение действительное, при f < 0 — мнимое (с той же стороны, что предмет).",
       "latex": "f"
     },
     "Gamma": {
       "name": "Линейное увеличение",
       "unit": "×",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Отношение высоты изображения к высоте предмета: Γ = |f / d|.",
       "latex": "\\Gamma"
     }
@@ -122,7 +122,7 @@
           "symbolKey": "f"
         },
         {
-          "id": "gamma",
+          "id": "mag",
           "label": "Увеличение Γ",
           "unit": "×",
           "expr": "abs(f / d)",
@@ -140,7 +140,7 @@
       ],
       "goal": {
         "prompt": "Поставь предмет так, чтобы получить действительное изображение в натуральную величину (Γ = 1,00 ± 0,08).",
-        "expr": "abs(gamma - 1) <= 0.08",
+        "expr": "abs(mag - 1) <= 0.08",
         "successMessage": "Точно! В двойном фокусе (d = 2F = 30 см) изображение тоже формируется на f = 30 см и имеет увеличение Γ = 1,00."
       }
     },
@@ -151,14 +151,34 @@
       "prompt": "Собери формулу тонкой линзы для 1/F через 1/d и 1/f.",
       "targetLeftLatex": "\\frac{1}{\\htmlClass{sym-F}{F}} =",
       "tokens": [
-        { "id": "invd", "latex": "\\frac{1}{\\htmlClass{sym-d}{d}}" },
-        { "id": "plus", "latex": "+" },
-        { "id": "minus", "latex": "-" },
-        { "id": "invf", "latex": "\\frac{1}{\\htmlClass{sym-f}{f}}" }
+        {
+          "id": "invd",
+          "latex": "\\frac{1}{\\htmlClass{sym-d}{d}}"
+        },
+        {
+          "id": "plus",
+          "latex": "+"
+        },
+        {
+          "id": "minus",
+          "latex": "-"
+        },
+        {
+          "id": "invf",
+          "latex": "\\frac{1}{\\htmlClass{sym-f}{f}}"
+        }
       ],
       "validTokenSequences": [
-        ["invd", "plus", "invf"],
-        ["invf", "plus", "invd"]
+        [
+          "invd",
+          "plus",
+          "invf"
+        ],
+        [
+          "invf",
+          "plus",
+          "invd"
+        ]
       ],
       "hint": "Сложи обратные расстояния 1/d и 1/f.",
       "successMessage": "Верно! 1/F = 1/d + 1/f.",
@@ -168,14 +188,34 @@
           "prompt": "Собери формулу тонкой линзы для 1/F.",
           "targetLeftLatex": "\\frac{1}{\\htmlClass{sym-F}{F}} =",
           "tokens": [
-            { "id": "invd", "latex": "\\frac{1}{\\htmlClass{sym-d}{d}}" },
-            { "id": "plus", "latex": "+" },
-            { "id": "minus", "latex": "-" },
-            { "id": "invf", "latex": "\\frac{1}{\\htmlClass{sym-f}{f}}" }
+            {
+              "id": "invd",
+              "latex": "\\frac{1}{\\htmlClass{sym-d}{d}}"
+            },
+            {
+              "id": "plus",
+              "latex": "+"
+            },
+            {
+              "id": "minus",
+              "latex": "-"
+            },
+            {
+              "id": "invf",
+              "latex": "\\frac{1}{\\htmlClass{sym-f}{f}}"
+            }
           ],
           "validTokenSequences": [
-            ["invd", "plus", "invf"],
-            ["invf", "plus", "invd"]
+            [
+              "invd",
+              "plus",
+              "invf"
+            ],
+            [
+              "invf",
+              "plus",
+              "invd"
+            ]
           ],
           "hint": "Сумма 1/d и 1/f равна 1/F.",
           "successMessage": "Верно! 1/F = 1/d + 1/f."
@@ -185,13 +225,30 @@
           "prompt": "Собери формулу оптической силы линзы D.",
           "targetLeftLatex": "\\htmlClass{sym-D}{D} =",
           "tokens": [
-            { "id": "one", "latex": "1" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "F", "latex": "\\htmlClass{sym-F}{F}", "symbolKey": "F" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "one",
+              "latex": "1"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "F",
+              "latex": "\\htmlClass{sym-F}{F}",
+              "symbolKey": "F"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["one", "div", "F"]
+            [
+              "one",
+              "div",
+              "F"
+            ]
           ],
           "hint": "Оптическая сила обратна фокусному расстоянию F.",
           "successMessage": "Точно! D = 1 ÷ F."
@@ -201,13 +258,31 @@
           "prompt": "Собери формулу линейного увеличения линзы Γ.",
           "targetLeftLatex": "\\htmlClass{sym-Gamma}{\\Gamma} =",
           "tokens": [
-            { "id": "f", "latex": "\\htmlClass{sym-f}{f}", "symbolKey": "f" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "d", "latex": "\\htmlClass{sym-d}{d}", "symbolKey": "d" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "f",
+              "latex": "\\htmlClass{sym-f}{f}",
+              "symbolKey": "f"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "d",
+              "latex": "\\htmlClass{sym-d}{d}",
+              "symbolKey": "d"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["f", "div", "d"]
+            [
+              "f",
+              "div",
+              "d"
+            ]
           ],
           "hint": "Раздели расстояние до изображения f на расстояние до предмета d.",
           "successMessage": "Отлично! Γ = f ÷ d."
@@ -220,12 +295,34 @@
       "title": "Расстояние до изображения",
       "prompt": "Предмет расположен на расстоянии d = {{d}} см перед собирающей линзой с фокусным расстоянием F = {{F}} см. На каком расстоянии f от линзы получится действительное изображение? Ответ дай в сантиметрах (см).",
       "params": [
-        { "name": "F", "values": [10, 15, 20] },
-        { "name": "d", "values": [30, 40, 60] }
+        {
+          "name": "F",
+          "values": [
+            10,
+            15,
+            20
+          ]
+        },
+        {
+          "name": "d",
+          "values": [
+            30,
+            40,
+            60
+          ]
+        }
       ],
       "intermediates": [
-        { "id": "prod", "expr": "d * F", "precision": 0 },
-        { "id": "diff", "expr": "d - F", "precision": 0 }
+        {
+          "id": "prod",
+          "expr": "d * F",
+          "precision": 0
+        },
+        {
+          "id": "diff",
+          "expr": "d - F",
+          "precision": 0
+        }
       ],
       "answerExpr": "(d * F) / (d - F)",
       "tolerance": 0.4,

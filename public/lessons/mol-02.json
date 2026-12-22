@@ -9,63 +9,63 @@
     "T": {
       "name": "Абсолютная температура",
       "unit": "К",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Температура по шкале Кельвина: T = t + 273. Абсолютный нуль 0 К ≈ −273 °C.",
       "latex": "T"
     },
     "t": {
       "name": "Температура по Цельсию",
       "unit": "°C",
-      "color": "#f59e0b",
+      "color": "#c27803",
       "hint": "Привычная бытовая шкала. Чтобы перевести в кельвины, всегда прибавляй 273.",
       "latex": "t"
     },
     "p": {
       "name": "Давление газа",
       "unit": "кПа (или Па)",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Создаётся бесчисленными ударами молекул о стенки сосуда: p = n·k·T.",
       "latex": "p"
     },
     "V": {
       "name": "Объём газа",
       "unit": "л (или м³)",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "При сжатии объёма концентрация молекул растёт и давление увеличивается.",
       "latex": "V"
     },
     "n": {
       "name": "Концентрация молекул",
       "unit": "м⁻³",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Число молекул в единице объёма: n = N / V.",
       "latex": "n"
     },
     "k": {
       "name": "Постоянная Больцмана",
       "unit": "Дж/К",
-      "color": "#a78bfa",
+      "color": "#8b5cf6",
       "hint": "Фундаментальная константа: k ≈ 1,38·10⁻²³ Дж/К.",
       "latex": "k"
     },
     "Ek": {
       "name": "Средняя кинетическая энергия",
       "unit": "Дж",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Энергия поступательного теплового движения одной молекулы: Ek = (3/2)·k·T.",
       "latex": "\\overline{E_k}"
     },
     "m0": {
       "name": "Масса одной молекулы",
       "unit": "кг",
-      "color": "#e2e8f0",
+      "color": "#64748b",
       "hint": "Масса отдельной молекулы газа: m₀ = M / N_A.",
       "latex": "m_0"
     },
     "v2": {
       "name": "Средний квадрат скорости",
       "unit": "м²/с²",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Характеризует быстроту хаотического движения молекул при температуре T.",
       "latex": "\\overline{v^2}"
     }
@@ -188,18 +188,63 @@
       "prompt": "Собери связь давления p с концентрацией n и абсолютной температурой T.",
       "targetLeftLatex": "\\htmlClass{sym-p}{p} =",
       "tokens": [
-        { "id": "n", "latex": "\\htmlClass{sym-n}{n}", "symbolKey": "n" },
-        { "id": "mul1", "latex": "\\cdot" },
-        { "id": "k", "latex": "\\htmlClass{sym-k}{k}", "symbolKey": "k" },
-        { "id": "mul2", "latex": "\\cdot" },
-        { "id": "T", "latex": "\\htmlClass{sym-T}{T}", "symbolKey": "T" },
-        { "id": "div", "latex": "\\div" }
+        {
+          "id": "n",
+          "latex": "\\htmlClass{sym-n}{n}",
+          "symbolKey": "n"
+        },
+        {
+          "id": "mul1",
+          "latex": "\\cdot"
+        },
+        {
+          "id": "k",
+          "latex": "\\htmlClass{sym-k}{k}",
+          "symbolKey": "k"
+        },
+        {
+          "id": "mul2",
+          "latex": "\\cdot"
+        },
+        {
+          "id": "T",
+          "latex": "\\htmlClass{sym-T}{T}",
+          "symbolKey": "T"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        }
       ],
       "validTokenSequences": [
-        ["n", "mul1", "k", "mul2", "T"],
-        ["n", "mul2", "k", "mul1", "T"],
-        ["k", "mul1", "n", "mul2", "T"],
-        ["n", "mul1", "T", "mul2", "k"]
+        [
+          "n",
+          "mul1",
+          "k",
+          "mul2",
+          "T"
+        ],
+        [
+          "n",
+          "mul2",
+          "k",
+          "mul1",
+          "T"
+        ],
+        [
+          "k",
+          "mul1",
+          "n",
+          "mul2",
+          "T"
+        ],
+        [
+          "n",
+          "mul1",
+          "T",
+          "mul2",
+          "k"
+        ]
       ],
       "hint": "Вспомни знаменитую формулу «эн-ка-тэ»: произведение n, k и T.",
       "successMessage": "Верно! p = n · k · T.",
@@ -209,18 +254,63 @@
           "prompt": "Собери формулу давления p через концентрацию n и температуру T.",
           "targetLeftLatex": "\\htmlClass{sym-p}{p} =",
           "tokens": [
-            { "id": "n", "latex": "\\htmlClass{sym-n}{n}", "symbolKey": "n" },
-            { "id": "mul1", "latex": "\\cdot" },
-            { "id": "k", "latex": "\\htmlClass{sym-k}{k}", "symbolKey": "k" },
-            { "id": "mul2", "latex": "\\cdot" },
-            { "id": "T", "latex": "\\htmlClass{sym-T}{T}", "symbolKey": "T" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "n",
+              "latex": "\\htmlClass{sym-n}{n}",
+              "symbolKey": "n"
+            },
+            {
+              "id": "mul1",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "k",
+              "latex": "\\htmlClass{sym-k}{k}",
+              "symbolKey": "k"
+            },
+            {
+              "id": "mul2",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "T",
+              "latex": "\\htmlClass{sym-T}{T}",
+              "symbolKey": "T"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["n", "mul1", "k", "mul2", "T"],
-            ["n", "mul2", "k", "mul1", "T"],
-            ["k", "mul1", "n", "mul2", "T"],
-            ["n", "mul1", "T", "mul2", "k"]
+            [
+              "n",
+              "mul1",
+              "k",
+              "mul2",
+              "T"
+            ],
+            [
+              "n",
+              "mul2",
+              "k",
+              "mul1",
+              "T"
+            ],
+            [
+              "k",
+              "mul1",
+              "n",
+              "mul2",
+              "T"
+            ],
+            [
+              "n",
+              "mul1",
+              "T",
+              "mul2",
+              "k"
+            ]
           ],
           "hint": "Произведение трёх величин: n, постоянной Больцмана k и T.",
           "successMessage": "Верно! p = n · k · T."
@@ -230,16 +320,47 @@
           "prompt": "Собери формулу средней кинетической энергии молекулы одноатомного газа.",
           "targetLeftLatex": "\\htmlClass{sym-Ek}{\\overline{E_k}} =",
           "tokens": [
-            { "id": "c32", "latex": "\\frac{3}{2}" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "k", "latex": "\\htmlClass{sym-k}{k}", "symbolKey": "k" },
-            { "id": "T", "latex": "\\htmlClass{sym-T}{T}", "symbolKey": "T" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "c32",
+              "latex": "\\frac{3}{2}"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "k",
+              "latex": "\\htmlClass{sym-k}{k}",
+              "symbolKey": "k"
+            },
+            {
+              "id": "T",
+              "latex": "\\htmlClass{sym-T}{T}",
+              "symbolKey": "T"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["c32", "mul", "k", "T"],
-            ["c32", "k", "T"],
-            ["k", "mul", "T", "c32"]
+            [
+              "c32",
+              "mul",
+              "k",
+              "T"
+            ],
+            [
+              "c32",
+              "k",
+              "T"
+            ],
+            [
+              "k",
+              "mul",
+              "T",
+              "c32"
+            ]
           ],
           "hint": "Коэффициент 3/2 умножается на постоянную Больцмана k и абсолютную температуру T.",
           "successMessage": "Точно! Ek = (3/2)·k·T."
@@ -249,14 +370,35 @@
           "prompt": "Собери правило перевода температуры из градусов Цельсия в кельвины.",
           "targetLeftLatex": "\\htmlClass{sym-T}{T} =",
           "tokens": [
-            { "id": "t", "latex": "\\htmlClass{sym-t}{t}", "symbolKey": "t" },
-            { "id": "plus", "latex": "+" },
-            { "id": "minus", "latex": "-" },
-            { "id": "c273", "latex": "273" }
+            {
+              "id": "t",
+              "latex": "\\htmlClass{sym-t}{t}",
+              "symbolKey": "t"
+            },
+            {
+              "id": "plus",
+              "latex": "+"
+            },
+            {
+              "id": "minus",
+              "latex": "-"
+            },
+            {
+              "id": "c273",
+              "latex": "273"
+            }
           ],
           "validTokenSequences": [
-            ["t", "plus", "c273"],
-            ["c273", "plus", "t"]
+            [
+              "t",
+              "plus",
+              "c273"
+            ],
+            [
+              "c273",
+              "plus",
+              "t"
+            ]
           ],
           "hint": "0 °C соответствует 273 К.",
           "successMessage": "Отлично! T = t + 273."
@@ -269,15 +411,39 @@
       "title": "Давление газа после нагрева",
       "prompt": "Идеальный газ в закрытом сосуде постоянного объёма при температуре t₁ = {{t1}} °C имел давление p₁ = {{p1}} кПа. Газ нагрели до t₂ = {{t2}} °C. Найди новое давление p₂ в кПа.",
       "params": [
-        { "name": "p1", "values": [120, 150, 180, 240] },
-        { "name": "t2", "values": [127, 177, 227, 327] }
+        {
+          "name": "p1",
+          "values": [
+            120,
+            150,
+            180,
+            240
+          ]
+        },
+        {
+          "name": "t2",
+          "values": [
+            127,
+            177,
+            227,
+            327
+          ]
+        }
       ],
       "constants": {
         "t1": 27
       },
       "intermediates": [
-        { "id": "T1", "expr": "t1 + 273", "precision": 0 },
-        { "id": "T2", "expr": "t2 + 273", "precision": 0 }
+        {
+          "id": "T1",
+          "expr": "t1 + 273",
+          "precision": 0
+        },
+        {
+          "id": "T2",
+          "expr": "t2 + 273",
+          "precision": 0
+        }
       ],
       "answerExpr": "p1 * (t2 + 273) / (t1 + 273)",
       "tolerance": 1,

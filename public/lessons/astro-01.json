@@ -9,35 +9,35 @@
     "h": {
       "name": "Высота в кульминации",
       "unit": "°",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Максимальная высота светила над южной точкой горизонта: h = 90° − φ + δ.",
       "latex": "h"
     },
     "phi": {
       "name": "Географическая широта",
       "unit": "°",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Широта места наблюдения (для северного полушария φ > 0).",
       "latex": "\\varphi"
     },
     "delta": {
       "name": "Склонение светила",
       "unit": "°",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Угловое расстояние светила от небесного экватора. Для Солнца: 0° в равноденствие, ±23,5° в солнцестояния.",
       "latex": "\\delta"
     },
     "Sun": {
       "name": "Солнце",
       "unit": "источник",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Параллельные солнечные лучи освещают половину Земли и половину Луны.",
       "latex": "\\odot"
     },
     "Earth": {
       "name": "Земля",
       "unit": "планета",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Наблюдатель смотрит на Луну с поверхности Земли.",
       "latex": "\\oplus"
     }
@@ -141,15 +141,44 @@
       "prompt": "Собери формулу высоты светила h в верхней кульминации.",
       "targetLeftLatex": "\\htmlClass{sym-h}{h} =",
       "tokens": [
-        { "id": "right", "latex": "90^\\circ" },
-        { "id": "minus", "latex": "-" },
-        { "id": "phi", "latex": "\\htmlClass{sym-phi}{\\varphi}", "symbolKey": "phi" },
-        { "id": "plus", "latex": "+" },
-        { "id": "delta", "latex": "\\htmlClass{sym-delta}{\\delta}", "symbolKey": "delta" }
+        {
+          "id": "right",
+          "latex": "90^\\circ"
+        },
+        {
+          "id": "minus",
+          "latex": "-"
+        },
+        {
+          "id": "phi",
+          "latex": "\\htmlClass{sym-phi}{\\varphi}",
+          "symbolKey": "phi"
+        },
+        {
+          "id": "plus",
+          "latex": "+"
+        },
+        {
+          "id": "delta",
+          "latex": "\\htmlClass{sym-delta}{\\delta}",
+          "symbolKey": "delta"
+        }
       ],
       "validTokenSequences": [
-        ["right", "minus", "phi", "plus", "delta"],
-        ["right", "plus", "delta", "minus", "phi"]
+        [
+          "right",
+          "minus",
+          "phi",
+          "plus",
+          "delta"
+        ],
+        [
+          "right",
+          "plus",
+          "delta",
+          "minus",
+          "phi"
+        ]
       ],
       "hint": "Из 90° вычти широту места φ и прибавь склонение светила δ.",
       "successMessage": "Верно! h = 90° − φ + δ.",
@@ -159,15 +188,44 @@
           "prompt": "Собери формулу высоты светила h в верхней кульминации.",
           "targetLeftLatex": "\\htmlClass{sym-h}{h} =",
           "tokens": [
-            { "id": "right", "latex": "90^\\circ" },
-            { "id": "minus", "latex": "-" },
-            { "id": "phi", "latex": "\\htmlClass{sym-phi}{\\varphi}", "symbolKey": "phi" },
-            { "id": "plus", "latex": "+" },
-            { "id": "delta", "latex": "\\htmlClass{sym-delta}{\\delta}", "symbolKey": "delta" }
+            {
+              "id": "right",
+              "latex": "90^\\circ"
+            },
+            {
+              "id": "minus",
+              "latex": "-"
+            },
+            {
+              "id": "phi",
+              "latex": "\\htmlClass{sym-phi}{\\varphi}",
+              "symbolKey": "phi"
+            },
+            {
+              "id": "plus",
+              "latex": "+"
+            },
+            {
+              "id": "delta",
+              "latex": "\\htmlClass{sym-delta}{\\delta}",
+              "symbolKey": "delta"
+            }
           ],
           "validTokenSequences": [
-            ["right", "minus", "phi", "plus", "delta"],
-            ["right", "plus", "delta", "minus", "phi"]
+            [
+              "right",
+              "minus",
+              "phi",
+              "plus",
+              "delta"
+            ],
+            [
+              "right",
+              "plus",
+              "delta",
+              "minus",
+              "phi"
+            ]
           ],
           "hint": "Из 90° вычти широту φ и прибавь склонение δ.",
           "successMessage": "Верно! h = 90° − φ + δ."
@@ -177,15 +235,44 @@
           "prompt": "Вырази географическую широту φ через h и склонение δ.",
           "targetLeftLatex": "\\htmlClass{sym-phi}{\\varphi} =",
           "tokens": [
-            { "id": "right", "latex": "90^\\circ" },
-            { "id": "minus", "latex": "-" },
-            { "id": "h", "latex": "\\htmlClass{sym-h}{h}", "symbolKey": "h" },
-            { "id": "plus", "latex": "+" },
-            { "id": "delta", "latex": "\\htmlClass{sym-delta}{\\delta}", "symbolKey": "delta" }
+            {
+              "id": "right",
+              "latex": "90^\\circ"
+            },
+            {
+              "id": "minus",
+              "latex": "-"
+            },
+            {
+              "id": "h",
+              "latex": "\\htmlClass{sym-h}{h}",
+              "symbolKey": "h"
+            },
+            {
+              "id": "plus",
+              "latex": "+"
+            },
+            {
+              "id": "delta",
+              "latex": "\\htmlClass{sym-delta}{\\delta}",
+              "symbolKey": "delta"
+            }
           ],
           "validTokenSequences": [
-            ["right", "minus", "h", "plus", "delta"],
-            ["right", "plus", "delta", "minus", "h"]
+            [
+              "right",
+              "minus",
+              "h",
+              "plus",
+              "delta"
+            ],
+            [
+              "right",
+              "plus",
+              "delta",
+              "minus",
+              "h"
+            ]
           ],
           "hint": "Поменяй местами h и φ в формуле кульминации.",
           "successMessage": "Точно! φ = 90° − h + δ."
@@ -198,11 +285,29 @@
       "title": "Высота Солнца в полдень",
       "prompt": "На широте φ = {{phi}}° с. ш. склонение Солнца равно δ = {{delta}}°. Найди высоту Солнца h над горизонтом в истинный полдень (в градусах).",
       "params": [
-        { "name": "phi", "values": [40, 50, 60] },
-        { "name": "delta", "values": [-23.5, 0, 23.5] }
+        {
+          "name": "phi",
+          "values": [
+            40,
+            50,
+            60
+          ]
+        },
+        {
+          "name": "delta",
+          "values": [
+            -23.5,
+            0,
+            23.5
+          ]
+        }
       ],
       "intermediates": [
-        { "id": "base", "expr": "90 - phi", "precision": 0 }
+        {
+          "id": "base",
+          "expr": "90 - phi",
+          "precision": 0
+        }
       ],
       "answerExpr": "90 - phi + delta",
       "tolerance": 0.2,

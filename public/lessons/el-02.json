@@ -9,63 +9,63 @@
     "E": {
       "name": "Напряжённость поля",
       "unit": "В/м (или кВ/м)",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Силовая характеристика электрического поля: E = F / q. Не зависит от величины пробного заряда.",
       "latex": "E"
     },
     "E1": {
       "name": "Поле первого заряда",
       "unit": "кВ/м",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Вектор напряжённости, созданный в точке P зарядом q₁.",
       "latex": "E_1"
     },
     "E2": {
       "name": "Поле второго заряда",
       "unit": "кВ/м",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Вектор напряжённости, созданный в точке P зарядом q₂.",
       "latex": "E_2"
     },
     "F": {
       "name": "Сила на пробный заряд",
       "unit": "Н",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Кулоновская сила, действующая на внесённый в точку поля заряд q.",
       "latex": "F"
     },
     "q": {
       "name": "Заряд",
       "unit": "Кл (или нКл)",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Заряд, создающий поле (или пробный заряд в формуле E = F / q).",
       "latex": "q"
     },
     "q1": {
       "name": "Первый заряд",
       "unit": "мкКл",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Положительный заряд q₁ = +1 мкКл в точке x = 0.",
       "latex": "q_1"
     },
     "q2": {
       "name": "Второй заряд",
       "unit": "мкКл",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Положительный заряд q₂ = +9 мкКл в точке x = 1,0 м.",
       "latex": "q_2"
     },
     "k": {
       "name": "Коэффициент Кулона",
       "unit": "Н·м²/Кл²",
-      "color": "#94a3b8",
+      "color": "#64748b",
       "hint": "k = 9·10⁹ Н·м²/Кл².",
       "latex": "k"
     },
     "r": {
       "name": "Расстояние от заряда",
       "unit": "м",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Расстояние от точечного заряда до рассматриваемой точки поля.",
       "latex": "r"
     }
@@ -127,7 +127,7 @@
       "initialParams": {
         "q1": 1,
         "q2": 9,
-        "d": 1.0
+        "d": 1
       },
       "controls": [
         {
@@ -180,13 +180,31 @@
       "prompt": "Собери определение напряжённости поля E через силу F и пробный заряд q.",
       "targetLeftLatex": "\\htmlClass{sym-E}{E} =",
       "tokens": [
-        { "id": "F", "latex": "\\htmlClass{sym-F}{F}", "symbolKey": "F" },
-        { "id": "div", "latex": "\\div" },
-        { "id": "q", "latex": "\\htmlClass{sym-q}{q}", "symbolKey": "q" },
-        { "id": "mul", "latex": "\\cdot" }
+        {
+          "id": "F",
+          "latex": "\\htmlClass{sym-F}{F}",
+          "symbolKey": "F"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        },
+        {
+          "id": "q",
+          "latex": "\\htmlClass{sym-q}{q}",
+          "symbolKey": "q"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        }
       ],
       "validTokenSequences": [
-        ["F", "div", "q"]
+        [
+          "F",
+          "div",
+          "q"
+        ]
       ],
       "hint": "Раздели силу F, действующую на пробный заряд, на его величину q.",
       "successMessage": "Верно! E = F ÷ q.",
@@ -196,13 +214,31 @@
           "prompt": "Собери определение напряжённости поля E через силу F и заряд q.",
           "targetLeftLatex": "\\htmlClass{sym-E}{E} =",
           "tokens": [
-            { "id": "F", "latex": "\\htmlClass{sym-F}{F}", "symbolKey": "F" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "q", "latex": "\\htmlClass{sym-q}{q}", "symbolKey": "q" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "F",
+              "latex": "\\htmlClass{sym-F}{F}",
+              "symbolKey": "F"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "q",
+              "latex": "\\htmlClass{sym-q}{q}",
+              "symbolKey": "q"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["F", "div", "q"]
+            [
+              "F",
+              "div",
+              "q"
+            ]
           ],
           "hint": "Раздели силу F на пробный заряд q.",
           "successMessage": "Верно! E = F ÷ q."
@@ -212,14 +248,36 @@
           "prompt": "Вырази силу F, действующую на заряд q в поле напряжённостью E.",
           "targetLeftLatex": "\\htmlClass{sym-F}{F} =",
           "tokens": [
-            { "id": "q", "latex": "\\htmlClass{sym-q}{q}", "symbolKey": "q" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "E", "latex": "\\htmlClass{sym-E}{E}", "symbolKey": "E" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "q",
+              "latex": "\\htmlClass{sym-q}{q}",
+              "symbolKey": "q"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "E",
+              "latex": "\\htmlClass{sym-E}{E}",
+              "symbolKey": "E"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["q", "mul", "E"],
-            ["E", "mul", "q"]
+            [
+              "q",
+              "mul",
+              "E"
+            ],
+            [
+              "E",
+              "mul",
+              "q"
+            ]
           ],
           "hint": "Умножь величину заряда q на напряжённость поля E.",
           "successMessage": "Точно! F = q · E."
@@ -229,15 +287,44 @@
           "prompt": "Собери формулу напряжённости поля точечного заряда q на расстоянии r.",
           "targetLeftLatex": "\\htmlClass{sym-E}{E} =",
           "tokens": [
-            { "id": "k", "latex": "\\htmlClass{sym-k}{k}", "symbolKey": "k" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "qabs", "latex": "|\\htmlClass{sym-q}{q}|" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "r2", "latex": "\\htmlClass{sym-r}{r}^2", "symbolKey": "r" }
+            {
+              "id": "k",
+              "latex": "\\htmlClass{sym-k}{k}",
+              "symbolKey": "k"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "qabs",
+              "latex": "|\\htmlClass{sym-q}{q}|"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "r2",
+              "latex": "\\htmlClass{sym-r}{r}^2",
+              "symbolKey": "r"
+            }
           ],
           "validTokenSequences": [
-            ["k", "mul", "qabs", "div", "r2"],
-            ["qabs", "mul", "k", "div", "r2"]
+            [
+              "k",
+              "mul",
+              "qabs",
+              "div",
+              "r2"
+            ],
+            [
+              "qabs",
+              "mul",
+              "k",
+              "div",
+              "r2"
+            ]
           ],
           "hint": "Умножь k на |q| и раздели на квадрат расстояния r².",
           "successMessage": "Отлично! E = k · |q| ÷ r²."
@@ -250,14 +337,32 @@
       "title": "Напряжённость поля точечного заряда",
       "prompt": "Точечный заряд q = {{q}} нКл создаёт электростатическое поле в вакууме. Найди модуль напряжённости E на расстоянии r = {{r}} м от заряда. Ответ дай в В/м (k = 9·10⁹ Н·м²/Кл²).",
       "params": [
-        { "name": "q", "values": [4, 8, 12, 16] },
-        { "name": "r", "values": [1, 2] }
+        {
+          "name": "q",
+          "values": [
+            4,
+            8,
+            12,
+            16
+          ]
+        },
+        {
+          "name": "r",
+          "values": [
+            1,
+            2
+          ]
+        }
       ],
       "constants": {
         "k": 9000000000
       },
       "intermediates": [
-        { "id": "r_sq", "expr": "r * r", "precision": 0 }
+        {
+          "id": "r_sq",
+          "expr": "r * r",
+          "precision": 0
+        }
       ],
       "answerExpr": "(9 * q) / (r * r)",
       "tolerance": 0.5,

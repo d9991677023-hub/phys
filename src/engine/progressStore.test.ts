@@ -7,6 +7,7 @@ import {
   importProgressJson,
   LEITNER_INTERVAL_DAYS,
   loadProgress,
+  makeSrsKey,
   markLessonCompleted,
   parseProgressJson,
   recordCardReview,
@@ -123,7 +124,28 @@ describe('progressStore and Leitner SRS', () => {
       text: async () => exported,
     });
     expect(restored.lessons['uniform-motion']?.status).toBe('completed');
-    expect(restored.srsQueue['um-quiz-1']?.mistakeCount).toBe(1);
+    expect(restored.srsQueue[makeSrsKey('uniform-motion', 'um-quiz-1')]?.mistakeCount).toBe(1);
+
+    // Same cardId across different lessons does not collide
+    await recordCardReview({
+      cardId: 'shared-quiz-1',
+      lessonId: 'lesson-a',
+      cardType: 'intuition_quiz',
+      isCorrect: false,
+      now: day0,
+    });
+    await recordCardReview({
+      cardId: 'shared-quiz-1',
+      lessonId: 'lesson-b',
+      cardType: 'intuition_quiz',
+      isCorrect: false,
+      now: day2,
+    });
+    const afterCollisionCheck = await loadProgress();
+    expect(afterCollisionCheck.srsQueue[makeSrsKey('lesson-a', 'shared-quiz-1')]?.lessonId).toBe('lesson-a');
+    expect(afterCollisionCheck.srsQueue[makeSrsKey('lesson-b', 'shared-quiz-1')]?.lessonId).toBe('lesson-b');
+    expect(getDueSrsCards(afterCollisionCheck, day2).map((c) => c.lessonId)).toContain('lesson-a');
+    expect(getDueSrsCards(afterCollisionCheck, day2).map((c) => c.lessonId)).not.toContain('lesson-b');
 
     // Invalid JSON or schema is rejected
     expect(() => parseProgressJson('{not json')).toThrow();

@@ -9,21 +9,21 @@
     "F": {
       "name": "Равнодействующая сила",
       "unit": "Н (ньютон)",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Сумма всех сил, действующих на тело. Именно она заставляет скорость меняться.",
       "latex": "F"
     },
     "m": {
       "name": "Масса тела",
       "unit": "кг (килограмм)",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Мера инертности: чем больше масса, тем труднее разогнать или остановить тело.",
       "latex": "m"
     },
     "a": {
       "name": "Ускорение",
       "unit": "м/с²",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Показывает, на сколько метров в секунду изменяется скорость каждую секунду.",
       "latex": "a"
     }
@@ -152,14 +152,36 @@
       "prompt": "Вырази силу F через массу и ускорение.",
       "targetLeftLatex": "\\htmlClass{sym-F}{F} =",
       "tokens": [
-        { "id": "m", "latex": "m", "symbolKey": "m" },
-        { "id": "mul", "latex": "\\cdot" },
-        { "id": "a", "latex": "a", "symbolKey": "a" },
-        { "id": "div", "latex": "\\div" }
+        {
+          "id": "m",
+          "latex": "m",
+          "symbolKey": "m"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        },
+        {
+          "id": "a",
+          "latex": "a",
+          "symbolKey": "a"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        }
       ],
       "validTokenSequences": [
-        ["m", "mul", "a"],
-        ["a", "mul", "m"]
+        [
+          "m",
+          "mul",
+          "a"
+        ],
+        [
+          "a",
+          "mul",
+          "m"
+        ]
       ],
       "hint": "Чтобы найти силу, нужно умножить массу тела на его ускорение.",
       "successMessage": "Верно! F = m · a.",
@@ -169,14 +191,36 @@
           "prompt": "Вырази равнодействующую силу F через массу и ускорение.",
           "targetLeftLatex": "\\htmlClass{sym-F}{F} =",
           "tokens": [
-            { "id": "m", "latex": "m", "symbolKey": "m" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "a", "latex": "a", "symbolKey": "a" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "m",
+              "latex": "m",
+              "symbolKey": "m"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "a",
+              "latex": "a",
+              "symbolKey": "a"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["m", "mul", "a"],
-            ["a", "mul", "m"]
+            [
+              "m",
+              "mul",
+              "a"
+            ],
+            [
+              "a",
+              "mul",
+              "m"
+            ]
           ],
           "hint": "Чтобы найти силу, нужно умножить массу тела на его ускорение.",
           "successMessage": "Верно! F = m · a."
@@ -186,12 +230,32 @@
           "prompt": "Вырази ускорение a через силу и массу.",
           "targetLeftLatex": "\\htmlClass{sym-a}{a} =",
           "tokens": [
-            { "id": "F", "latex": "F", "symbolKey": "F" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "m", "latex": "m", "symbolKey": "m" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "F",
+              "latex": "F",
+              "symbolKey": "F"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "m",
+              "latex": "m",
+              "symbolKey": "m"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
-          "validTokenSequences": [["F", "div", "m"]],
+          "validTokenSequences": [
+            [
+              "F",
+              "div",
+              "m"
+            ]
+          ],
           "hint": "Ускорение прямо пропорционально силе и обратно пропорционально массе.",
           "successMessage": "Точно! a = F / m."
         },
@@ -200,12 +264,32 @@
           "prompt": "Вырази массу m через силу и ускорение.",
           "targetLeftLatex": "\\htmlClass{sym-m}{m} =",
           "tokens": [
-            { "id": "F", "latex": "F", "symbolKey": "F" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "a", "latex": "a", "symbolKey": "a" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "F",
+              "latex": "F",
+              "symbolKey": "F"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "a",
+              "latex": "a",
+              "symbolKey": "a"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
-          "validTokenSequences": [["F", "div", "a"]],
+          "validTokenSequences": [
+            [
+              "F",
+              "div",
+              "a"
+            ]
+          ],
           "hint": "Раздели приложенную силу F на полученное ускорение a.",
           "successMessage": "Отлично! m = F / a."
         }
@@ -217,8 +301,25 @@
       "title": "Найди ускорение тележки",
       "prompt": "На тележку массой m = {{m}} кг действует постоянная равнодействующая сила F = {{F}} Н. Найди её ускорение a.",
       "params": [
-        { "name": "m", "values": [2, 4, 5, 8] },
-        { "name": "F", "values": [10, 16, 20, 24, 40] }
+        {
+          "name": "m",
+          "values": [
+            2,
+            4,
+            5,
+            8
+          ]
+        },
+        {
+          "name": "F",
+          "values": [
+            10,
+            16,
+            20,
+            24,
+            40
+          ]
+        }
       ],
       "answerExpr": "F / m",
       "tolerance": 0.1,

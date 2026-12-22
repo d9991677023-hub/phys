@@ -9,49 +9,49 @@
     "v": {
       "name": "Скорость удаления",
       "unit": "км/с",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Лучевая скорость удаления галактики от наблюдателя.",
       "latex": "v"
     },
     "H": {
       "name": "Постоянная Хаббла",
       "unit": "км/(с·Мпк)",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Темп расширения Вселенной: H ≈ 70 км/(с·Мпк).",
       "latex": "H"
     },
     "r": {
       "name": "Расстояние до галактики",
       "unit": "Мпк",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "1 мегапарсек (Мпк) = 1 миллион парсеков ≈ 3,26 млн световых лет.",
       "latex": "r"
     },
     "z": {
       "name": "Красное смещение",
       "unit": "б/р",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Относительный сдвиг длины волны спектральных линий: z = Δλ / λ₀.",
       "latex": "z"
     },
     "dLambda": {
       "name": "Сдвиг длины волны",
       "unit": "нм",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Разность наблюдаемой и лабораторной длин волн: Δλ = λ − λ₀.",
       "latex": "\\Delta\\lambda"
     },
     "lambda0": {
       "name": "Эталонная длина волны",
       "unit": "нм",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Длина волны спектральной линии, измеренная в лаборатории.",
       "latex": "\\lambda_0"
     },
     "c": {
       "name": "Скорость света",
       "unit": "км/с",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "c = 300 000 км/с.",
       "latex": "c"
     }
@@ -162,14 +162,36 @@
       "prompt": "Собери формулу скорости удаления галактики v по закону Хаббла.",
       "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
       "tokens": [
-        { "id": "H", "latex": "\\htmlClass{sym-H}{H}", "symbolKey": "H" },
-        { "id": "mul", "latex": "\\cdot" },
-        { "id": "r", "latex": "\\htmlClass{sym-r}{r}", "symbolKey": "r" },
-        { "id": "div", "latex": "\\div" }
+        {
+          "id": "H",
+          "latex": "\\htmlClass{sym-H}{H}",
+          "symbolKey": "H"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        },
+        {
+          "id": "r",
+          "latex": "\\htmlClass{sym-r}{r}",
+          "symbolKey": "r"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        }
       ],
       "validTokenSequences": [
-        ["H", "mul", "r"],
-        ["r", "mul", "H"]
+        [
+          "H",
+          "mul",
+          "r"
+        ],
+        [
+          "r",
+          "mul",
+          "H"
+        ]
       ],
       "hint": "Умножь постоянную Хаббла H на расстояние до галактики r.",
       "successMessage": "Верно! v = H · r.",
@@ -179,14 +201,36 @@
           "prompt": "Собери закон Хаббла для скорости удаления v.",
           "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
           "tokens": [
-            { "id": "H", "latex": "\\htmlClass{sym-H}{H}", "symbolKey": "H" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "r", "latex": "\\htmlClass{sym-r}{r}", "symbolKey": "r" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "H",
+              "latex": "\\htmlClass{sym-H}{H}",
+              "symbolKey": "H"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "r",
+              "latex": "\\htmlClass{sym-r}{r}",
+              "symbolKey": "r"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["H", "mul", "r"],
-            ["r", "mul", "H"]
+            [
+              "H",
+              "mul",
+              "r"
+            ],
+            [
+              "r",
+              "mul",
+              "H"
+            ]
           ],
           "hint": "Умножь H на расстояние r.",
           "successMessage": "Верно! v = H · r."
@@ -196,13 +240,31 @@
           "prompt": "Вырази расстояние до галактики r через скорость v и постоянную Хаббла H.",
           "targetLeftLatex": "\\htmlClass{sym-r}{r} =",
           "tokens": [
-            { "id": "v", "latex": "\\htmlClass{sym-v}{v}", "symbolKey": "v" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "H", "latex": "\\htmlClass{sym-H}{H}", "symbolKey": "H" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "v",
+              "latex": "\\htmlClass{sym-v}{v}",
+              "symbolKey": "v"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "H",
+              "latex": "\\htmlClass{sym-H}{H}",
+              "symbolKey": "H"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["v", "div", "H"]
+            [
+              "v",
+              "div",
+              "H"
+            ]
           ],
           "hint": "Раздели скорость удаления v на H.",
           "successMessage": "Точно! r = v ÷ H."
@@ -212,13 +274,31 @@
           "prompt": "Собери формулу красного смещения z через Δλ и λ₀.",
           "targetLeftLatex": "\\htmlClass{sym-z}{z} =",
           "tokens": [
-            { "id": "dL", "latex": "\\htmlClass{sym-dLambda}{\\Delta\\lambda}", "symbolKey": "dLambda" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "L0", "latex": "\\htmlClass{sym-lambda0}{\\lambda_0}", "symbolKey": "lambda0" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "dL",
+              "latex": "\\htmlClass{sym-dLambda}{\\Delta\\lambda}",
+              "symbolKey": "dLambda"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "L0",
+              "latex": "\\htmlClass{sym-lambda0}{\\lambda_0}",
+              "symbolKey": "lambda0"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["dL", "div", "L0"]
+            [
+              "dL",
+              "div",
+              "L0"
+            ]
           ],
           "hint": "Раздели сдвиг длины волны Δλ на эталонную λ₀.",
           "successMessage": "Отлично! z = Δλ ÷ λ₀."
@@ -231,7 +311,17 @@
       "title": "Скорость удаления галактики",
       "prompt": "Далёкая галактика находится на расстоянии r = {{r}} Мпк. По закону Хаббла (H = 70 км/(с·Мпк)) найди скорость её удаления v в км/с.",
       "params": [
-        { "name": "r", "values": [50, 100, 150, 200, 300, 400] }
+        {
+          "name": "r",
+          "values": [
+            50,
+            100,
+            150,
+            200,
+            300,
+            400
+          ]
+        }
       ],
       "constants": {
         "H": 70

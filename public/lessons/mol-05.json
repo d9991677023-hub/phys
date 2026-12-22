@@ -9,35 +9,35 @@
     "phi": {
       "name": "Относительная влажность",
       "unit": "%",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Показывает, насколько пар близок к насыщению: φ = (p / p₀) · 100%. При 100% начинает выпадать роса.",
       "latex": "\\varphi"
     },
     "p": {
       "name": "Парциальное давление пара",
       "unit": "кПа",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Давление, которое создавал бы водяной пар, если бы занимал весь объём в одиночку.",
       "latex": "p"
     },
     "p0": {
       "name": "Давление насыщенного пара",
       "unit": "кПа",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Максимально возможное давление пара при данной температуре T. Быстро растёт с нагревом.",
       "latex": "p_0"
     },
     "patm": {
       "name": "Атмосферное давление",
       "unit": "кПа",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Внешнее давление окружающего воздуха. С высотой в горах оно заметно падает.",
       "latex": "p_{\\text{атм}}"
     },
     "T": {
       "name": "Температура",
       "unit": "К",
-      "color": "#fb7185",
+      "color": "#f43f5e",
       "hint": "Чем выше температура, тем быстрее испаряются молекулы и тем выше p₀(T).",
       "latex": "T"
     }
@@ -157,14 +157,37 @@
       "prompt": "Собери формулу относительной влажности φ (в процентах) через p и p₀.",
       "targetLeftLatex": "\\htmlClass{sym-phi}{\\varphi} =",
       "tokens": [
-        { "id": "p", "latex": "\\htmlClass{sym-p}{p}", "symbolKey": "p" },
-        { "id": "div", "latex": "\\div" },
-        { "id": "p0", "latex": "\\htmlClass{sym-p0}{p_0}", "symbolKey": "p0" },
-        { "id": "mul", "latex": "\\cdot" },
-        { "id": "hundred", "latex": "100\\%" }
+        {
+          "id": "p",
+          "latex": "\\htmlClass{sym-p}{p}",
+          "symbolKey": "p"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        },
+        {
+          "id": "p0",
+          "latex": "\\htmlClass{sym-p0}{p_0}",
+          "symbolKey": "p0"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        },
+        {
+          "id": "hundred",
+          "latex": "100\\%"
+        }
       ],
       "validTokenSequences": [
-        ["p", "div", "p0", "mul", "hundred"]
+        [
+          "p",
+          "div",
+          "p0",
+          "mul",
+          "hundred"
+        ]
       ],
       "hint": "Раздели парциальное давление p на насыщенное p₀ и умножь на 100%.",
       "successMessage": "Верно! φ = (p ÷ p₀) · 100%.",
@@ -174,14 +197,37 @@
           "prompt": "Собери формулу относительной влажности φ (в процентах) через p и p₀.",
           "targetLeftLatex": "\\htmlClass{sym-phi}{\\varphi} =",
           "tokens": [
-            { "id": "p", "latex": "\\htmlClass{sym-p}{p}", "symbolKey": "p" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "p0", "latex": "\\htmlClass{sym-p0}{p_0}", "symbolKey": "p0" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "hundred", "latex": "100\\%" }
+            {
+              "id": "p",
+              "latex": "\\htmlClass{sym-p}{p}",
+              "symbolKey": "p"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "p0",
+              "latex": "\\htmlClass{sym-p0}{p_0}",
+              "symbolKey": "p0"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "hundred",
+              "latex": "100\\%"
+            }
           ],
           "validTokenSequences": [
-            ["p", "div", "p0", "mul", "hundred"]
+            [
+              "p",
+              "div",
+              "p0",
+              "mul",
+              "hundred"
+            ]
           ],
           "hint": "Отношение p к p₀ переводится в проценты умножением на 100%.",
           "successMessage": "Верно! φ = (p ÷ p₀) · 100%."
@@ -191,14 +237,36 @@
           "prompt": "Вырази парциальное давление пара p через φ (в долях единицы) и p₀.",
           "targetLeftLatex": "\\htmlClass{sym-p}{p} =",
           "tokens": [
-            { "id": "phi", "latex": "\\htmlClass{sym-phi}{\\varphi}", "symbolKey": "phi" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "p0", "latex": "\\htmlClass{sym-p0}{p_0}", "symbolKey": "p0" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "phi",
+              "latex": "\\htmlClass{sym-phi}{\\varphi}",
+              "symbolKey": "phi"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "p0",
+              "latex": "\\htmlClass{sym-p0}{p_0}",
+              "symbolKey": "p0"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["phi", "mul", "p0"],
-            ["p0", "mul", "phi"]
+            [
+              "phi",
+              "mul",
+              "p0"
+            ],
+            [
+              "p0",
+              "mul",
+              "phi"
+            ]
           ],
           "hint": "Умножь относительную влажность на давление насыщенного пара p₀.",
           "successMessage": "Точно! p = φ · p₀."
@@ -208,13 +276,31 @@
           "prompt": "Вырази давление насыщенного пара p₀ через p и φ (в долях единицы).",
           "targetLeftLatex": "\\htmlClass{sym-p0}{p_0} =",
           "tokens": [
-            { "id": "p", "latex": "\\htmlClass{sym-p}{p}", "symbolKey": "p" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "phi", "latex": "\\htmlClass{sym-phi}{\\varphi}", "symbolKey": "phi" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "p",
+              "latex": "\\htmlClass{sym-p}{p}",
+              "symbolKey": "p"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "phi",
+              "latex": "\\htmlClass{sym-phi}{\\varphi}",
+              "symbolKey": "phi"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["p", "div", "phi"]
+            [
+              "p",
+              "div",
+              "phi"
+            ]
           ],
           "hint": "Раздели парциальное давление пара p на влажность φ.",
           "successMessage": "Отлично! p₀ = p ÷ φ."
@@ -227,8 +313,23 @@
       "title": "Расчёт относительной влажности",
       "prompt": "Парциальное давление водяного пара в комнате равно p = {{p}} кПа, а давление насыщенного пара при этой температуре p₀ = {{p0}} кПа. Найди относительную влажность воздуха φ в процентах (%).",
       "params": [
-        { "name": "p", "values": [0.6, 0.9, 1.2] },
-        { "name": "p0", "values": [1.5, 2.0, 2.4, 3.0] }
+        {
+          "name": "p",
+          "values": [
+            0.6,
+            0.9,
+            1.2
+          ]
+        },
+        {
+          "name": "p0",
+          "values": [
+            1.5,
+            2,
+            2.4,
+            3
+          ]
+        }
       ],
       "answerExpr": "(p / p0) * 100",
       "tolerance": 0.6,

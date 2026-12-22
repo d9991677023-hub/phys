@@ -9,42 +9,42 @@
     "v": {
       "name": "Скорость волны",
       "unit": "м/с",
-      "color": "#38bdf8",
+      "color": "#0284c7",
       "hint": "Скорость распространения колебаний в среде. Для звука в воздухе при 20 °C ≈ 340 м/с.",
       "latex": "v"
     },
     "lambda": {
       "name": "Длина волны",
       "unit": "м",
-      "color": "#c084fc",
+      "color": "#a855f7",
       "hint": "Расстояние между двумя соседними гребнями или областями сжатия волны.",
       "latex": "\\lambda"
     },
     "f": {
       "name": "Частота волны",
       "unit": "Гц",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Число полных колебаний в секунду. Для звука именно частота задаёт высоту тона.",
       "latex": "f"
     },
     "f0": {
       "name": "Частота источника",
       "unit": "Гц",
-      "color": "#fbbf24",
+      "color": "#c27803",
       "hint": "Собственная частота, с которой неподвижный источник излучает волны.",
       "latex": "f_0"
     },
     "f_obs": {
       "name": "Воспринимаемая частота",
       "unit": "Гц",
-      "color": "#22d3ee",
+      "color": "#0891b2",
       "hint": "Частота волн, которую регистрирует наблюдатель при движении источника (эффект Доплера).",
       "latex": "f'"
     },
     "v_s": {
       "name": "Скорость источника",
       "unit": "м/с",
-      "color": "#34d399",
+      "color": "#059669",
       "hint": "Скорость движения источника относительно среды. При приближении к наблюдателю берётся знак «−» в знаменателе.",
       "latex": "v_s"
     }
@@ -157,14 +157,36 @@
       "prompt": "Собери связь скорости волны v с длиной волны λ и частотой f.",
       "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
       "tokens": [
-        { "id": "lambda", "latex": "\\htmlClass{sym-lambda}{\\lambda}", "symbolKey": "lambda" },
-        { "id": "mul", "latex": "\\cdot" },
-        { "id": "f", "latex": "\\htmlClass{sym-f}{f}", "symbolKey": "f" },
-        { "id": "div", "latex": "\\div" }
+        {
+          "id": "lambda",
+          "latex": "\\htmlClass{sym-lambda}{\\lambda}",
+          "symbolKey": "lambda"
+        },
+        {
+          "id": "mul",
+          "latex": "\\cdot"
+        },
+        {
+          "id": "f",
+          "latex": "\\htmlClass{sym-f}{f}",
+          "symbolKey": "f"
+        },
+        {
+          "id": "div",
+          "latex": "\\div"
+        }
       ],
       "validTokenSequences": [
-        ["lambda", "mul", "f"],
-        ["f", "mul", "lambda"]
+        [
+          "lambda",
+          "mul",
+          "f"
+        ],
+        [
+          "f",
+          "mul",
+          "lambda"
+        ]
       ],
       "hint": "За одну секунду волна делает f колебаний, продвигаясь на λ за каждое.",
       "successMessage": "Верно! v = λ · f.",
@@ -174,14 +196,36 @@
           "prompt": "Собери связь скорости волны v с длиной волны λ и частотой f.",
           "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
           "tokens": [
-            { "id": "lambda", "latex": "\\htmlClass{sym-lambda}{\\lambda}", "symbolKey": "lambda" },
-            { "id": "mul", "latex": "\\cdot" },
-            { "id": "f", "latex": "\\htmlClass{sym-f}{f}", "symbolKey": "f" },
-            { "id": "div", "latex": "\\div" }
+            {
+              "id": "lambda",
+              "latex": "\\htmlClass{sym-lambda}{\\lambda}",
+              "symbolKey": "lambda"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            },
+            {
+              "id": "f",
+              "latex": "\\htmlClass{sym-f}{f}",
+              "symbolKey": "f"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            }
           ],
           "validTokenSequences": [
-            ["lambda", "mul", "f"],
-            ["f", "mul", "lambda"]
+            [
+              "lambda",
+              "mul",
+              "f"
+            ],
+            [
+              "f",
+              "mul",
+              "lambda"
+            ]
           ],
           "hint": "Умножь длину волны λ на частоту f.",
           "successMessage": "Верно! v = λ · f."
@@ -191,13 +235,31 @@
           "prompt": "Вырази длину волны λ через скорость v и частоту f.",
           "targetLeftLatex": "\\htmlClass{sym-lambda}{\\lambda} =",
           "tokens": [
-            { "id": "v", "latex": "\\htmlClass{sym-v}{v}", "symbolKey": "v" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "f", "latex": "\\htmlClass{sym-f}{f}", "symbolKey": "f" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "v",
+              "latex": "\\htmlClass{sym-v}{v}",
+              "symbolKey": "v"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "f",
+              "latex": "\\htmlClass{sym-f}{f}",
+              "symbolKey": "f"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["v", "div", "f"]
+            [
+              "v",
+              "div",
+              "f"
+            ]
           ],
           "hint": "Раздели скорость распространения волны v на частоту f.",
           "successMessage": "Точно! λ = v ÷ f."
@@ -207,13 +269,31 @@
           "prompt": "Вырази частоту волны f через скорость v и длину волны λ.",
           "targetLeftLatex": "\\htmlClass{sym-f}{f} =",
           "tokens": [
-            { "id": "v", "latex": "\\htmlClass{sym-v}{v}", "symbolKey": "v" },
-            { "id": "div", "latex": "\\div" },
-            { "id": "lambda", "latex": "\\htmlClass{sym-lambda}{\\lambda}", "symbolKey": "lambda" },
-            { "id": "mul", "latex": "\\cdot" }
+            {
+              "id": "v",
+              "latex": "\\htmlClass{sym-v}{v}",
+              "symbolKey": "v"
+            },
+            {
+              "id": "div",
+              "latex": "\\div"
+            },
+            {
+              "id": "lambda",
+              "latex": "\\htmlClass{sym-lambda}{\\lambda}",
+              "symbolKey": "lambda"
+            },
+            {
+              "id": "mul",
+              "latex": "\\cdot"
+            }
           ],
           "validTokenSequences": [
-            ["v", "div", "lambda"]
+            [
+              "v",
+              "div",
+              "lambda"
+            ]
           ],
           "hint": "Раздели скорость волны v на длину волны λ.",
           "successMessage": "Отлично! f = v ÷ λ."
@@ -226,17 +306,36 @@
       "title": "Доплеровский сдвиг частоты",
       "prompt": "Сирена с собственной частотой f₀ = {{f0}} Гц приближается к наблюдателю со скоростью v_s = {{v_s}} м/с. Скорость звука в воздухе v = 340 м/с. Какую частоту f′ услышит наблюдатель? Ответ дай в герцах (Гц).",
       "params": [
-        { "name": "f0", "values": [300, 400, 500] },
-        { "name": "v_s", "values": [17, 34, 68, 85] }
+        {
+          "name": "f0",
+          "values": [
+            300,
+            400,
+            500
+          ]
+        },
+        {
+          "name": "v_s",
+          "values": [
+            17,
+            34,
+            68,
+            85
+          ]
+        }
       ],
       "constants": {
         "v": 340
       },
       "intermediates": [
-        { "id": "denom", "expr": "v - v_s", "precision": 0 }
+        {
+          "id": "denom",
+          "expr": "v - v_s",
+          "precision": 0
+        }
       ],
       "answerExpr": "f0 * (v / (v - v_s))",
-      "tolerance": 1.0,
+      "tolerance": 1,
       "precision": 1,
       "unit": "Гц",
       "solutionSteps": [
