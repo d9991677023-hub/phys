@@ -98,7 +98,7 @@ describe('lessons.validation: catalog index.json', () => {
     expect(PLAYABLE_LESSONS.length).toBeGreaterThan(0);
 
     for (const lesson of catalog!.lessons) {
-      if (lesson.status === 'available') {
+      if (lesson.status === 'available' && lesson.kind !== 'final_exam') {
         expect(lesson.file, `Lesson ${lesson.id}: available without file`).not.toBeNull();
       }
     }

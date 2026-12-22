@@ -1,0 +1,251 @@
+{
+  "id": "astro-04",
+  "title": "Галактики, красное смещение и закон Хаббла",
+  "subtitle": "Млечный Путь, чёрные дыры, доплеровский сдвиг и расширение Вселенной",
+  "topic": "Астрономия",
+  "durationMinutes": 4,
+  "difficulty": "basic",
+  "symbols": {
+    "v": {
+      "name": "Скорость удаления",
+      "unit": "км/с",
+      "color": "#fb7185",
+      "hint": "Лучевая скорость удаления галактики от наблюдателя.",
+      "latex": "v"
+    },
+    "H": {
+      "name": "Постоянная Хаббла",
+      "unit": "км/(с·Мпк)",
+      "color": "#fbbf24",
+      "hint": "Темп расширения Вселенной: H ≈ 70 км/(с·Мпк).",
+      "latex": "H"
+    },
+    "r": {
+      "name": "Расстояние до галактики",
+      "unit": "Мпк",
+      "color": "#34d399",
+      "hint": "1 мегапарсек (Мпк) = 1 миллион парсеков ≈ 3,26 млн световых лет.",
+      "latex": "r"
+    },
+    "z": {
+      "name": "Красное смещение",
+      "unit": "б/р",
+      "color": "#c084fc",
+      "hint": "Относительный сдвиг длины волны спектральных линий: z = Δλ / λ₀.",
+      "latex": "z"
+    },
+    "dLambda": {
+      "name": "Сдвиг длины волны",
+      "unit": "нм",
+      "color": "#fb7185",
+      "hint": "Разность наблюдаемой и лабораторной длин волн: Δλ = λ − λ₀.",
+      "latex": "\\Delta\\lambda"
+    },
+    "lambda0": {
+      "name": "Эталонная длина волны",
+      "unit": "нм",
+      "color": "#38bdf8",
+      "hint": "Длина волны спектральной линии, измеренная в лаборатории.",
+      "latex": "\\lambda_0"
+    },
+    "c": {
+      "name": "Скорость света",
+      "unit": "км/с",
+      "color": "#22d3ee",
+      "hint": "c = 300 000 км/с.",
+      "latex": "c"
+    }
+  },
+  "cards": [
+    {
+      "id": "astro04-concept-1",
+      "type": "concept",
+      "title": "Млечный Путь, галактики и квазары",
+      "body": "Наша галактика Млечный Путь — спиральная система диаметром около 100 000 световых лет, содержащая сотни миллиардов звёзд, газ и пыль. В её центре находится сверхмассивная чёрная дыра Стрелец A*.\n\nПо форме галактики делят на спиральные, эллиптические и неправильные. Самые далёкие и яркие ядра галактик, питаемые падающим на чёрные дыры веществом, называют квазарами.",
+      "callout": "Солнце находится на расстоянии около 26 000 световых лет от центра Млечного Пути."
+    },
+    {
+      "id": "astro04-concept-2",
+      "type": "concept",
+      "title": "Красное смещение и закон Хаббла",
+      "body": "В спектрах далёких галактик линии поглощения водорода сдвинуты в более длинноволновую (красную) область по сравнению с лабораторным эталоном. Чем дальше галактика, тем сильнее сдвиг и тем быстрее она удаляется.\n\nЭтот закон открыл Эдвин Хаббл — прямое свидетельство расширения Вселенной.",
+      "formula": "\\htmlClass{sym-z}{z} = \\frac{\\htmlClass{sym-dLambda}{\\Delta\\lambda}}{\\htmlClass{sym-lambda0}{\\lambda_0}} = \\frac{\\htmlClass{sym-v}{v}}{\\htmlClass{sym-c}{c}}, \\qquad \\htmlClass{sym-v}{v} = \\htmlClass{sym-H}{H} \\cdot \\htmlClass{sym-r}{r}",
+      "formulaCaption": "Космологическое красное смещение и закон Хаббла (H ≈ 70 км/(с·Мпк))",
+      "callout": "Формула z = v/c точна при скоростях, заметно меньших скорости света (v ≪ c)."
+    },
+    {
+      "id": "astro04-quiz-1",
+      "type": "intuition_quiz",
+      "title": "Смысл красного смещения",
+      "question": "О чём свидетельствует систематическое красное смещение спектральных линий далёких галактик?",
+      "formula": "\\htmlClass{sym-v}{v} = \\htmlClass{sym-H}{H} \\cdot \\htmlClass{sym-r}{r}",
+      "options": [
+        {
+          "id": "expanding",
+          "label": "Галактики удаляются от нас — Вселенная расширяется",
+          "feedback": "Верно! Растяжение длины волны (красное смещение) растёт прямо пропорционально расстоянию до галактики."
+        },
+        {
+          "id": "approaching",
+          "label": "Все галактики быстро приближаются к Земле",
+          "feedback": "При приближении наблюдалось бы синее (коротковолновое) смещение, а не красное."
+        },
+        {
+          "id": "cold-stars",
+          "label": "Далёкие галактики состоят только из холодных звёзд",
+          "feedback": "Красное смещение — это сдвиг строго определённых линий водорода и других элементов, а не просто оттенок цвета."
+        }
+      ],
+      "correctOptionId": "expanding"
+    },
+    {
+      "id": "astro04-sim-1",
+      "type": "interactive_sim",
+      "title": "Найди галактику со скоростью 21 000 км/с",
+      "description": "Меняй расстояние r до галактики (в мегапарсеках). Смотри, как сдвигаются линии поглощения водорода на спектре и движется точка на графике закона Хаббла. Достигнув цели, нажми «Проверить».",
+      "sceneId": "wave_doppler",
+      "mode": "explore",
+      "visualOptions": {
+        "mode": "redshift"
+      },
+      "initialParams": {
+        "H": 70
+      },
+      "controls": [
+        {
+          "id": "r_mpc",
+          "label": "Расстояние r",
+          "unit": "Мпк",
+          "min": 50,
+          "max": 500,
+          "step": 50,
+          "default": 100,
+          "symbolKey": "r"
+        }
+      ],
+      "liveOutputs": [
+        {
+          "id": "v_kms",
+          "label": "Скорость v",
+          "unit": "км/с",
+          "expr": "H * r_mpc",
+          "precision": 0,
+          "symbolKey": "v"
+        },
+        {
+          "id": "z",
+          "label": "Смещение z",
+          "unit": "б/р",
+          "expr": "v_kms / 300000",
+          "precision": 3,
+          "symbolKey": "z"
+        },
+        {
+          "id": "H_out",
+          "label": "Пост. H",
+          "unit": "км/с·Мпк",
+          "expr": "H",
+          "precision": 0,
+          "symbolKey": "H"
+        }
+      ],
+      "goal": {
+        "prompt": "Подбери расстояние до галактики r так, чтобы её скорость удаления составила v = 21 000 км/с (±1 000 км/с).",
+        "expr": "abs(v_kms - 21000) <= 1000",
+        "successMessage": "Точно! На расстоянии r = 300 Мпк скорость удаления галактики равна 70 · 300 = 21 000 км/с (z = 0,07)."
+      }
+    },
+    {
+      "id": "astro04-builder-1",
+      "type": "formula_builder",
+      "title": "Собери закон Хаббла",
+      "prompt": "Собери формулу скорости удаления галактики v по закону Хаббла.",
+      "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
+      "tokens": [
+        { "id": "H", "latex": "\\htmlClass{sym-H}{H}", "symbolKey": "H" },
+        { "id": "mul", "latex": "\\cdot" },
+        { "id": "r", "latex": "\\htmlClass{sym-r}{r}", "symbolKey": "r" },
+        { "id": "div", "latex": "\\div" }
+      ],
+      "validTokenSequences": [
+        ["H", "mul", "r"],
+        ["r", "mul", "H"]
+      ],
+      "hint": "Умножь постоянную Хаббла H на расстояние до галактики r.",
+      "successMessage": "Верно! v = H · r.",
+      "variants": [
+        {
+          "id": "build-v",
+          "prompt": "Собери закон Хаббла для скорости удаления v.",
+          "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
+          "tokens": [
+            { "id": "H", "latex": "\\htmlClass{sym-H}{H}", "symbolKey": "H" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "r", "latex": "\\htmlClass{sym-r}{r}", "symbolKey": "r" },
+            { "id": "div", "latex": "\\div" }
+          ],
+          "validTokenSequences": [
+            ["H", "mul", "r"],
+            ["r", "mul", "H"]
+          ],
+          "hint": "Умножь H на расстояние r.",
+          "successMessage": "Верно! v = H · r."
+        },
+        {
+          "id": "build-r",
+          "prompt": "Вырази расстояние до галактики r через скорость v и постоянную Хаббла H.",
+          "targetLeftLatex": "\\htmlClass{sym-r}{r} =",
+          "tokens": [
+            { "id": "v", "latex": "\\htmlClass{sym-v}{v}", "symbolKey": "v" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "H", "latex": "\\htmlClass{sym-H}{H}", "symbolKey": "H" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [
+            ["v", "div", "H"]
+          ],
+          "hint": "Раздели скорость удаления v на H.",
+          "successMessage": "Точно! r = v ÷ H."
+        },
+        {
+          "id": "build-z",
+          "prompt": "Собери формулу красного смещения z через Δλ и λ₀.",
+          "targetLeftLatex": "\\htmlClass{sym-z}{z} =",
+          "tokens": [
+            { "id": "dL", "latex": "\\htmlClass{sym-dLambda}{\\Delta\\lambda}", "symbolKey": "dLambda" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "L0", "latex": "\\htmlClass{sym-lambda0}{\\lambda_0}", "symbolKey": "lambda0" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [
+            ["dL", "div", "L0"]
+          ],
+          "hint": "Раздели сдвиг длины волны Δλ на эталонную λ₀.",
+          "successMessage": "Отлично! z = Δλ ÷ λ₀."
+        }
+      ]
+    },
+    {
+      "id": "astro04-task-1",
+      "type": "parametric_task",
+      "title": "Скорость удаления галактики",
+      "prompt": "Далёкая галактика находится на расстоянии r = {{r}} Мпк. По закону Хаббла (H = 70 км/(с·Мпк)) найди скорость её удаления v в км/с.",
+      "params": [
+        { "name": "r", "values": [50, 100, 150, 200, 300, 400] }
+      ],
+      "constants": {
+        "H": 70
+      },
+      "answerExpr": "H * r",
+      "tolerance": 10,
+      "precision": 0,
+      "unit": "км/с",
+      "solutionSteps": [
+        {
+          "text": "Подставим H = 70 км/(с·Мпк) и r = {{r}} Мпк в закон Хаббла:",
+          "latex": "\\htmlClass{sym-v}{v} = \\htmlClass{sym-H}{H} \\cdot \\htmlClass{sym-r}{r} = 70 \\cdot {{r}} = {{answer}}\\text{ км/с}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "id": "opt-exam",
+  "title": "Контрольный срез: Оптика",
+  "subtitle": "Освещённость, преломление лучей и расчёт линз",
+  "topic": "Оптика",
+  "durationMinutes": 7,
+  "difficulty": "intermediate",
+  "symbols": {
+    "H": {
+      "name": "Высота тени",
+      "unit": "м",
+      "color": "#c084fc",
+      "hint": "Высота тени на экране.",
+      "latex": "H"
+    },
+    "h": {
+      "name": "Высота предмета",
+      "unit": "м",
+      "color": "#38bdf8",
+      "hint": "Высота непрозрачного препятствия.",
+      "latex": "h"
+    },
+    "L": {
+      "name": "Расстояние до экрана",
+      "unit": "м",
+      "color": "#fbbf24",
+      "hint": "Расстояние от источника света до экрана.",
+      "latex": "L"
+    },
+    "l": {
+      "name": "Расстояние до предмета",
+      "unit": "м",
+      "color": "#34d399",
+      "hint": "Расстояние от источника света до предмета.",
+      "latex": "l"
+    },
+    "E": {
+      "name": "Освещённость",
+      "unit": "лк",
+      "color": "#22d3ee",
+      "hint": "Освещённость поверхности в люксах.",
+      "latex": "E"
+    },
+    "I": {
+      "name": "Сила света",
+      "unit": "кд",
+      "color": "#fbbf24",
+      "hint": "Сила света источника в канделах.",
+      "latex": "I"
+    },
+    "alpha": {
+      "name": "Угол падения",
+      "unit": "°",
+      "color": "#c084fc",
+      "hint": "Угол между лучом и нормалью к поверхности.",
+      "latex": "\\alpha"
+    },
+    "r": {
+      "name": "Расстояние от источника",
+      "unit": "м",
+      "color": "#34d399",
+      "hint": "Расстояние до освещаемой площадки.",
+      "latex": "r"
+    },
+    "v": {
+      "name": "Скорость света в среде",
+      "unit": "тыс. км/с",
+      "color": "#34d399",
+      "hint": "Скорость распространения света в прозрачном веществе.",
+      "latex": "v"
+    },
+    "c": {
+      "name": "Скорость света в вакууме",
+      "unit": "тыс. км/с",
+      "color": "#fbbf24",
+      "hint": "c = 300 тыс. км/с.",
+      "latex": "c"
+    },
+    "n": {
+      "name": "Показатель преломления",
+      "unit": "б/р",
+      "color": "#38bdf8",
+      "hint": "Показатель преломления среды.",
+      "latex": "n"
+    },
+    "F": {
+      "name": "Фокусное расстояние",
+      "unit": "см",
+      "color": "#38bdf8",
+      "hint": "Фокусное расстояние собирающей линзы.",
+      "latex": "F"
+    },
+    "D": {
+      "name": "Оптическая сила",
+      "unit": "дптр",
+      "color": "#fbbf24",
+      "hint": "Величина, обратная фокусному расстоянию (в метрах).",
+      "latex": "D"
+    },
+    "d": {
+      "name": "Расстояние до предмета",
+      "unit": "см",
+      "color": "#34d399",
+      "hint": "Расстояние от предмета до линзы.",
+      "latex": "d"
+    },
+    "f": {
+      "name": "Расстояние до изображения",
+      "unit": "см",
+      "color": "#c084fc",
+      "hint": "Расстояние от линзы до действительного изображения.",
+      "latex": "f"
+    }
+  },
+  "cards": [
+    {
+      "id": "opt-exam-intro",
+      "type": "concept",
+      "title": "Правила контрольного среза",
+      "body": "Впереди 7 коротких заданий по всем темам Раздела 4 (Оптика): тени, фотометрия, преломление света и тонкие линзы.\n\n• 2 качественных вопроса на физическую интуицию.\n• 1 сборка ключевой формулы.\n• 4 расчётные задачи с автопроверкой (десятичные дроби можно вводить через запятую или точку).\n\nСкорость света в вакууме принимай равной 300 тыс. км/с. Успехов!",
+      "callout": "Подсказки и пошаговые решения откроются только после двух неудачных попыток."
+    },
+    {
+      "id": "opt-exam-quiz-1",
+      "type": "intuition_quiz",
+      "title": "Тень и полутень",
+      "question": "Что нужно сделать с источником света, чтобы за непрозрачным предметом пропала полутень и осталась только чёткая полная тень?",
+      "options": [
+        {
+          "id": "point",
+          "label": "Сделать источник точечным (уменьшить его размеры)",
+          "feedback": "Верно! Полутень возникает только от протяжённого источника света. Для точечного источника существует лишь чёткая граница полной тени."
+        },
+        {
+          "id": "brighter",
+          "label": "Увеличить яркость протяжённого источника",
+          "feedback": "Яркость меняет освещённость, но не геометрию лучей — полутень останется на месте."
+        },
+        {
+          "id": "larger",
+          "label": "Сделать источник ещё больше по диаметру",
+          "feedback": "Увеличение размера источника, наоборот, расширяет область полутени и может полностью уничтожить полную тень."
+        }
+      ],
+      "correctOptionId": "point"
+    },
+    {
+      "id": "opt-exam-quiz-2",
+      "type": "intuition_quiz",
+      "title": "Изображение при d < F",
+      "question": "Собирающая линза рассматривает марку на расстоянии меньше фокусного (d < F). Какое изображение видит наблюдатель?",
+      "options": [
+        {
+          "id": "virtual-big",
+          "label": "Мнимое, прямое и увеличенное",
+          "feedback": "Верно! Именно так работает лупа — при d < F собирающая линза создаёт увеличенное прямое мнимое изображение."
+        },
+        {
+          "id": "real-inverted",
+          "label": "Действительное и перевёрнутое",
+          "feedback": "Действительное перевёрнутое изображение формируется только тогда, когда предмет стоит дальше фокуса (d > F)."
+        },
+        {
+          "id": "diminished",
+          "label": "Мнимое и уменьшенное",
+          "feedback": "Мнимое уменьшенное изображение всегда даёт рассеивающая линза, а собирающая при d < F увеличивает."
+        }
+      ],
+      "correctOptionId": "virtual-big"
+    },
+    {
+      "id": "opt-exam-builder-1",
+      "type": "formula_builder",
+      "title": "Ключевые формулы оптики",
+      "prompt": "Собери закон освещённости E через силу света I, cos(α) и расстояние r.",
+      "targetLeftLatex": "\\htmlClass{sym-E}{E} =",
+      "tokens": [
+        { "id": "I", "latex": "\\htmlClass{sym-I}{I}", "symbolKey": "I" },
+        { "id": "mul", "latex": "\\cdot" },
+        { "id": "cosa", "latex": "\\cos\\htmlClass{sym-alpha}{\\alpha}" },
+        { "id": "div", "latex": "\\div" },
+        { "id": "r2", "latex": "\\htmlClass{sym-r}{r}^2", "symbolKey": "r" }
+      ],
+      "validTokenSequences": [
+        ["I", "mul", "cosa", "div", "r2"],
+        ["cosa", "mul", "I", "div", "r2"]
+      ],
+      "hint": "Умножь I на cos(α) и раздели на квадрат расстояния r².",
+      "successMessage": "Верно! E = I · cos(α) ÷ r².",
+      "variants": [
+        {
+          "id": "exam-illum",
+          "prompt": "Собери закон освещённости E через I, cos(α) и r².",
+          "targetLeftLatex": "\\htmlClass{sym-E}{E} =",
+          "tokens": [
+            { "id": "I", "latex": "\\htmlClass{sym-I}{I}", "symbolKey": "I" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "cosa", "latex": "\\cos\\htmlClass{sym-alpha}{\\alpha}" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "r2", "latex": "\\htmlClass{sym-r}{r}^2", "symbolKey": "r" }
+          ],
+          "validTokenSequences": [
+            ["I", "mul", "cosa", "div", "r2"],
+            ["cosa", "mul", "I", "div", "r2"]
+          ],
+          "hint": "Умножь I на cos(α) и раздели на r².",
+          "successMessage": "Верно! E = I · cos(α) ÷ r²."
+        },
+        {
+          "id": "exam-lens",
+          "prompt": "Собери формулу тонкой линзы для 1/F.",
+          "targetLeftLatex": "\\frac{1}{\\htmlClass{sym-F}{F}} =",
+          "tokens": [
+            { "id": "invd", "latex": "\\frac{1}{\\htmlClass{sym-d}{d}}" },
+            { "id": "plus", "latex": "+" },
+            { "id": "minus", "latex": "-" },
+            { "id": "invf", "latex": "\\frac{1}{\\htmlClass{sym-f}{f}}" }
+          ],
+          "validTokenSequences": [
+            ["invd", "plus", "invf"],
+            ["invf", "plus", "invd"]
+          ],
+          "hint": "Сложи 1/d и 1/f.",
+          "successMessage": "Точно! 1/F = 1/d + 1/f."
+        },
+        {
+          "id": "exam-power",
+          "prompt": "Собери формулу оптической силы линзы D.",
+          "targetLeftLatex": "\\htmlClass{sym-D}{D} =",
+          "tokens": [
+            { "id": "one", "latex": "1" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "F", "latex": "\\htmlClass{sym-F}{F}", "symbolKey": "F" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [
+            ["one", "div", "F"]
+          ],
+          "hint": "Оптическая сила обратна фокусному расстоянию F.",
+          "successMessage": "Отлично! D = 1 ÷ F."
+        }
+      ]
+    },
+    {
+      "id": "opt-exam-task-1",
+      "type": "parametric_task",
+      "title": "Задача 1. Высота тени",
+      "prompt": "Точечный фонарь освещает экран на расстоянии L = {{L}} м. На расстоянии l = {{l}} м от фонаря стоит щит высотой h = {{h}} м. Найди высоту тени H на экране в метрах (м).",
+      "params": [
+        { "name": "h", "values": [1.5, 2, 3] },
+        { "name": "l", "values": [1, 2] },
+        { "name": "L", "values": [4, 6, 8] }
+      ],
+      "intermediates": [
+        { "id": "ratio", "expr": "L / l", "precision": 1 }
+      ],
+      "answerExpr": "h * (L / l)",
+      "tolerance": 0.1,
+      "precision": 1,
+      "unit": "м",
+      "solutionSteps": [
+        {
+          "text": "По подобию треугольников:",
+          "latex": "\\htmlClass{sym-H}{H} = \\htmlClass{sym-h}{h} \\cdot \\frac{\\htmlClass{sym-L}{L}}{\\htmlClass{sym-l}{l}} = {{h}} \\cdot {{ratio}} = {{answer}}\\text{ м}"
+        }
+      ]
+    },
+    {
+      "id": "opt-exam-task-2",
+      "type": "parametric_task",
+      "title": "Задача 2. Освещённость площадки",
+      "prompt": "Источник силой света I = {{I}} кд освещает площадку на расстоянии r = {{r}} м под углом α = {{alpha}}° к нормали. Найди освещённость E в люксах (лк).",
+      "params": [
+        { "name": "I", "values": [200, 400, 600, 800] },
+        { "name": "r", "values": [1, 2, 4] },
+        { "name": "alpha", "values": [0, 30, 45, 60] }
+      ],
+      "intermediates": [
+        { "id": "r_sq", "expr": "r * r", "precision": 0 },
+        { "id": "cos_a", "expr": "cos(alpha * PI / 180)", "precision": 2 }
+      ],
+      "answerExpr": "(I * cos(alpha * PI / 180)) / (r * r)",
+      "tolerance": 1.0,
+      "precision": 1,
+      "unit": "лк",
+      "solutionSteps": [
+        {
+          "text": "Используем закон освещённости (cos {{alpha}}° ≈ {{cos_a}}):",
+          "latex": "\\htmlClass{sym-E}{E} = \\frac{\\htmlClass{sym-I}{I} \\cdot \\cos\\htmlClass{sym-alpha}{\\alpha}}{\\htmlClass{sym-r}{r}^2} = \\frac{{{I}} \\cdot {{cos_a}}}{{{r_sq}}} \\approx {{answer}}\\text{ лк}"
+        }
+      ]
+    },
+    {
+      "id": "opt-exam-task-3",
+      "type": "parametric_task",
+      "title": "Задача 3. Скорость света в среде",
+      "prompt": "Свет распространяется в прозрачной среде с показателем преломления n = {{n}}. Найди скорость света v в этой среде в тыс. км/с (прими c = 300 тыс. км/с).",
+      "params": [
+        { "name": "n", "values": [1.2, 1.5, 2.0, 2.4] }
+      ],
+      "constants": {
+        "c": 300
+      },
+      "answerExpr": "c / n",
+      "tolerance": 0.5,
+      "precision": 0,
+      "unit": "тыс. км/с",
+      "solutionSteps": [
+        {
+          "text": "Из определения показателя преломления n = c / v:",
+          "latex": "\\htmlClass{sym-v}{v} = \\frac{\\htmlClass{sym-c}{c}}{\\htmlClass{sym-n}{n}} = \\frac{300}{{{n}}} = {{answer}}\\text{ тыс. км/с}"
+        }
+      ]
+    },
+    {
+      "id": "opt-exam-task-4",
+      "type": "parametric_task",
+      "title": "Задача 4. Тонкая линза",
+      "prompt": "Предмет стоит на расстоянии d = {{d}} см перед собирающей линзой с фокусным расстоянием F = {{F}} см. Найди расстояние f до действительного изображения в см.",
+      "params": [
+        { "name": "F", "values": [10, 15, 20] },
+        { "name": "d", "values": [30, 40, 60] }
+      ],
+      "intermediates": [
+        { "id": "prod", "expr": "d * F", "precision": 0 },
+        { "id": "diff", "expr": "d - F", "precision": 0 }
+      ],
+      "answerExpr": "(d * F) / (d - F)",
+      "tolerance": 0.4,
+      "precision": 1,
+      "unit": "см",
+      "solutionSteps": [
+        {
+          "text": "Выразим f из формулы тонкой линзы:",
+          "latex": "\\htmlClass{sym-f}{f} = \\frac{\\htmlClass{sym-d}{d} \\cdot \\htmlClass{sym-F}{F}}{\\htmlClass{sym-d}{d} - \\htmlClass{sym-F}{F}} = \\frac{{{prod}}}{{{diff}}} \\approx {{answer}}\\text{ см}"
+        }
+      ]
+    }
+  ]
+}

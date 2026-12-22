@@ -1,0 +1,257 @@
+{
+  "id": "mol-03",
+  "title": "Менделеев–Клапейрон и изопроцессы",
+  "subtitle": "pV = νRT, изотерма, изобара, изохора и графики p(V)",
+  "topic": "Молекулярная физика",
+  "durationMinutes": 5,
+  "difficulty": "basic",
+  "symbols": {
+    "p": {
+      "name": "Давление газа",
+      "unit": "Па (или кПа)",
+      "color": "#38bdf8",
+      "hint": "Сила давления газа на единицу площади стенок сосуда.",
+      "latex": "p"
+    },
+    "V": {
+      "name": "Объём газа",
+      "unit": "м³ (или л)",
+      "color": "#34d399",
+      "hint": "В системе СИ объём измеряется в кубических метрах: 1 л = 10⁻³ м³ = 0,001 м³.",
+      "latex": "V"
+    },
+    "nu": {
+      "name": "Количество вещества",
+      "unit": "моль",
+      "color": "#c084fc",
+      "hint": "Число молей идеального газа в замкнутом сосуде.",
+      "latex": "\\nu"
+    },
+    "R": {
+      "name": "Универсальная газовая постоянная",
+      "unit": "Дж/(моль·К)",
+      "color": "#fbbf24",
+      "hint": "Фундаментальная константа: R = 8,31 Дж/(моль·К).",
+      "latex": "R"
+    },
+    "T": {
+      "name": "Абсолютная температура",
+      "unit": "К",
+      "color": "#fb7185",
+      "hint": "Температура по шкале Кельвина: T = t + 273.",
+      "latex": "T"
+    }
+  },
+  "cards": [
+    {
+      "id": "mol03-concept-1",
+      "type": "concept",
+      "title": "Уравнение Менделеева–Клапейрона",
+      "body": "Макроскопические параметры идеального газа — давление p, объём V и абсолютная температура T — связаны единым уравнением состояния.\n\nПостоянная R = 8,31 Дж/(моль·К) одинакова для любых идеальных газов. При расчётах в системе СИ давление берут в паскалях, объём в м³, температуру в кельвинах.",
+      "formula": "\\htmlClass{sym-p}{p}\\htmlClass{sym-V}{V} = \\htmlClass{sym-nu}{\\nu}\\htmlClass{sym-R}{R}\\htmlClass{sym-T}{T}",
+      "formulaCaption": "Уравнение состояния идеального газа (R = 8,31 Дж/(моль·К))",
+      "callout": "Полезный приём: если V подставить в литрах (10⁻³ м³), то p сразу получится в килопаскалях (кПа)!"
+    },
+    {
+      "id": "mol03-concept-2",
+      "type": "concept",
+      "title": "Три изопроцесса",
+      "body": "Если один из трёх параметров (T, p или V) остаётся постоянным при неизменной массе газа:\n• Изотерма (T = const, закон Бойля–Мариотта): pV = const — гипербола на графике p(V).\n• Изобара (p = const, закон Гей-Люссака): V / T = const — горизонтальная прямая на p(V).\n• Изохора (V = const, закон Шарля): p / T = const — вертикальная прямая на p(V).",
+      "formula": "\\frac{\\htmlClass{sym-p}{p}\\htmlClass{sym-V}{V}}{\\htmlClass{sym-T}{T}} = \\text{const}",
+      "formulaCaption": "Объединённый газовый закон (при ν = const)",
+      "callout": "Чем выше температура изотермы, тем дальше её гипербола расположена от начала координат на графике p(V)."
+    },
+    {
+      "id": "mol03-quiz-1",
+      "type": "intuition_quiz",
+      "title": "Изотермическое сжатие",
+      "question": "Поршень сжимают медленно, поддерживая постоянную температуру газа (T = const). Объём газа уменьшили в 3 раза. Что произошло с давлением?",
+      "formula": "\\htmlClass{sym-p}{p}\\htmlClass{sym-V}{V} = \\text{const}",
+      "options": [
+        {
+          "id": "x3",
+          "label": "Увеличилось в 3 раза",
+          "feedback": "Верно! По закону Бойля–Мариотта при T = const произведение pV неизменно: сжатие в 3 раза увеличивает давление ровно в 3 раза."
+        },
+        {
+          "id": "div3",
+          "label": "Уменьшилось в 3 раза",
+          "feedback": "При сжатии молекулы чаще ударяются о стенки сосуда — давление растёт, а не падает."
+        },
+        {
+          "id": "same",
+          "label": "Не изменилось",
+          "feedback": "Давление остаётся постоянным в изобарном процессе, но тогда пришлось бы охлаждать газ при сжатии."
+        }
+      ],
+      "correctOptionId": "x3"
+    },
+    {
+      "id": "mol03-sim-1",
+      "type": "interactive_sim",
+      "title": "Изопроцессы на графике p(V)",
+      "description": "Сжимай газ поршнем при постоянной температуре T = 300 К и наблюдай, как точка движется по гиперболе p(V). Попробуй переключать режимы T=const / p=const / V=const. Для задания нажми «Проверить».",
+      "sceneId": "ideal_gas_box",
+      "mode": "explore",
+      "visualOptions": {
+        "mode": "isoprocess",
+        "processType": "isotherm"
+      },
+      "initialParams": {
+        "nu": 1
+      },
+      "controls": [
+        {
+          "id": "V",
+          "label": "Объём V",
+          "unit": "л",
+          "min": 2,
+          "max": 10,
+          "step": 1,
+          "default": 8,
+          "symbolKey": "V"
+        },
+        {
+          "id": "T",
+          "label": "Температура T",
+          "unit": "К",
+          "min": 200,
+          "max": 600,
+          "step": 50,
+          "default": 300,
+          "locked": true,
+          "symbolKey": "T"
+        }
+      ],
+      "liveOutputs": [
+        {
+          "id": "p",
+          "label": "Давление p",
+          "unit": "кПа",
+          "expr": "nu * 8.31 * T / V",
+          "precision": 0,
+          "symbolKey": "p"
+        },
+        {
+          "id": "ratio",
+          "label": "Рост p / p₀",
+          "unit": "×",
+          "expr": "8 / V",
+          "precision": 2
+        },
+        {
+          "id": "pV",
+          "label": "p·V",
+          "unit": "Дж",
+          "expr": "p * V",
+          "precision": 0
+        }
+      ],
+      "goal": {
+        "prompt": "При T = const сожми газ поршнем (от начального V₀ = 8 л) так, чтобы давление выросло ровно в 2 раза (p / p₀ = 2).",
+        "expr": "abs(ratio - 2) < 0.05",
+        "successMessage": "Точно! При уменьшении объёма вдвое (до V = 4 л) давление на изотерме выросло ровно вдвое (до ≈ 623 кПа), а произведение pV осталось прежним."
+      }
+    },
+    {
+      "id": "mol03-builder-1",
+      "type": "formula_builder",
+      "title": "Собери уравнение состояния газа",
+      "prompt": "Вырази давление газа p из уравнения Менделеева–Клапейрона.",
+      "targetLeftLatex": "\\htmlClass{sym-p}{p} =",
+      "tokens": [
+        { "id": "nuRT", "latex": "\\htmlClass{sym-nu}{\\nu}\\htmlClass{sym-R}{R}\\htmlClass{sym-T}{T}" },
+        { "id": "div", "latex": "\\div" },
+        { "id": "V", "latex": "\\htmlClass{sym-V}{V}", "symbolKey": "V" },
+        { "id": "mul", "latex": "\\cdot" }
+      ],
+      "validTokenSequences": [
+        ["nuRT", "div", "V"]
+      ],
+      "hint": "Из pV = νRT вырази p делением правой части на объём V.",
+      "successMessage": "Верно! p = νRT ÷ V.",
+      "variants": [
+        {
+          "id": "build-p",
+          "prompt": "Вырази давление газа p из уравнения Менделеева–Клапейрона.",
+          "targetLeftLatex": "\\htmlClass{sym-p}{p} =",
+          "tokens": [
+            { "id": "nuRT", "latex": "\\htmlClass{sym-nu}{\\nu}\\htmlClass{sym-R}{R}\\htmlClass{sym-T}{T}" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "V", "latex": "\\htmlClass{sym-V}{V}", "symbolKey": "V" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [
+            ["nuRT", "div", "V"]
+          ],
+          "hint": "Раздели произведение νRT на объём V.",
+          "successMessage": "Верно! p = νRT ÷ V."
+        },
+        {
+          "id": "build-V",
+          "prompt": "Вырази объём газа V через ν, R, T и давление p.",
+          "targetLeftLatex": "\\htmlClass{sym-V}{V} =",
+          "tokens": [
+            { "id": "nuRT", "latex": "\\htmlClass{sym-nu}{\\nu}\\htmlClass{sym-R}{R}\\htmlClass{sym-T}{T}" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "p", "latex": "\\htmlClass{sym-p}{p}", "symbolKey": "p" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [
+            ["nuRT", "div", "p"]
+          ],
+          "hint": "Раздели νRT на давление p.",
+          "successMessage": "Точно! V = νRT ÷ p."
+        },
+        {
+          "id": "build-T",
+          "prompt": "Вырази абсолютную температуру T через p, V, ν и R.",
+          "targetLeftLatex": "\\htmlClass{sym-T}{T} =",
+          "tokens": [
+            { "id": "pV", "latex": "\\htmlClass{sym-p}{p}\\htmlClass{sym-V}{V}" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "nuR", "latex": "(\\htmlClass{sym-nu}{\\nu}\\htmlClass{sym-R}{R})" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [
+            ["pV", "div", "nuR"]
+          ],
+          "hint": "Раздели произведение pV на νR.",
+          "successMessage": "Отлично! T = pV ÷ (νR)."
+        }
+      ]
+    },
+    {
+      "id": "mol03-task-1",
+      "type": "parametric_task",
+      "title": "Давление по уравнению состояния",
+      "prompt": "В сосуде объёмом V = {{V}} м³ находится ν = {{nu}} моль идеального газа при температуре T = {{T}} К (R = {{R}} Дж/(моль·К)). Найди давление p в килопаскалях (кПа).",
+      "params": [
+        { "name": "nu", "values": [1, 2, 4] },
+        { "name": "T", "values": [300, 400] },
+        { "name": "V", "values": [0.01, 0.02] }
+      ],
+      "constants": {
+        "R": 8.31
+      },
+      "intermediates": [
+        { "id": "num", "expr": "nu * R * T", "precision": 1 },
+        { "id": "pPa", "expr": "nu * R * T / V", "precision": 0 }
+      ],
+      "answerExpr": "(nu * R * T / V) / 1000",
+      "tolerance": 1.5,
+      "precision": 1,
+      "unit": "кПа",
+      "solutionSteps": [
+        {
+          "text": "Выразим давление в паскалях из уравнения Менделеева–Клапейрона:",
+          "latex": "\\htmlClass{sym-p}{p} = \\frac{\\htmlClass{sym-nu}{\\nu}\\htmlClass{sym-R}{R}\\htmlClass{sym-T}{T}}{\\htmlClass{sym-V}{V}} = \\frac{{{num}}}{{{V}}} = {{pPa}}\\text{ Па}"
+        },
+        {
+          "text": "Переведём ответ из паскалей в килопаскали (разделим на 1000):",
+          "latex": "\\htmlClass{sym-p}{p} = {{answer}}\\text{ кПа}"
+        }
+      ]
+    }
+  ]
+}

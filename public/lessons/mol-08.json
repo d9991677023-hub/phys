@@ -1,0 +1,254 @@
+{
+  "id": "mol-08",
+  "title": "Механические волны, звук и эффект Доплера",
+  "subtitle": "v = λf, высота, тембр, громкость и сдвиг частоты",
+  "topic": "Молекулярная физика",
+  "durationMinutes": 5,
+  "difficulty": "basic",
+  "symbols": {
+    "v": {
+      "name": "Скорость волны",
+      "unit": "м/с",
+      "color": "#38bdf8",
+      "hint": "Скорость распространения колебаний в среде. Для звука в воздухе при 20 °C ≈ 340 м/с.",
+      "latex": "v"
+    },
+    "lambda": {
+      "name": "Длина волны",
+      "unit": "м",
+      "color": "#c084fc",
+      "hint": "Расстояние между двумя соседними гребнями или областями сжатия волны.",
+      "latex": "\\lambda"
+    },
+    "f": {
+      "name": "Частота волны",
+      "unit": "Гц",
+      "color": "#fbbf24",
+      "hint": "Число полных колебаний в секунду. Для звука именно частота задаёт высоту тона.",
+      "latex": "f"
+    },
+    "f0": {
+      "name": "Частота источника",
+      "unit": "Гц",
+      "color": "#fbbf24",
+      "hint": "Собственная частота, с которой неподвижный источник излучает волны.",
+      "latex": "f_0"
+    },
+    "f_obs": {
+      "name": "Воспринимаемая частота",
+      "unit": "Гц",
+      "color": "#22d3ee",
+      "hint": "Частота волн, которую регистрирует наблюдатель при движении источника (эффект Доплера).",
+      "latex": "f'"
+    },
+    "v_s": {
+      "name": "Скорость источника",
+      "unit": "м/с",
+      "color": "#34d399",
+      "hint": "Скорость движения источника относительно среды. При приближении к наблюдателю берётся знак «−» в знаменателе.",
+      "latex": "v_s"
+    }
+  },
+  "cards": [
+    {
+      "id": "mol08-concept-1",
+      "type": "concept",
+      "title": "Волны и характеристики звука",
+      "body": "В поперечной волне частицы колеблются перпендикулярно распространению (волна на струне), а в продольной — вдоль него (звук в воздухе). Скорость волны v, её длина λ и частота f связаны универсальной формулой.\n\nОсновные характеристики звука:\n• Высота тона определяется частотой f (выше f — выше звук).\n• Громкость зависит от амплитуды колебаний.\n• Тембр задаётся формой волны и спектром обертонов.",
+      "formula": "\\htmlClass{sym-v}{v} = \\htmlClass{sym-lambda}{\\lambda} \\cdot \\htmlClass{sym-f}{f}",
+      "formulaCaption": "Основное уравнение механической волны",
+      "callout": "Ухо человека слышит звуки примерно от 20 Гц до 20 000 Гц (выше — ультразвук, ниже — инфразвук)."
+    },
+    {
+      "id": "mol08-concept-2",
+      "type": "concept",
+      "title": "Эффект Доплера",
+      "body": "Если источник звука движется к наблюдателю, он «догоняет» собственные волновые фронты: расстояние между ними (длина волны λ) спереди сжимается, и наблюдатель слышит более высокую частоту f'.\n\nПри удалении источника фронты растягиваются — частота падает. Этот же эффект работает и для света (красное смещение далёких галактик).",
+      "formula": "\\htmlClass{sym-f_obs}{f'} = \\htmlClass{sym-f0}{f_0} \\cdot \\frac{\\htmlClass{sym-v}{v}}{\\htmlClass{sym-v}{v} \\mp \\htmlClass{sym-v_s}{v_s}}",
+      "formulaCaption": "Знак «−» при приближении источника, «+» при удалении",
+      "callout": "Именно поэтому тон сирены скорой помощи резко понижается в момент, когда машина проезжает мимо."
+    },
+    {
+      "id": "mol08-quiz-1",
+      "type": "intuition_quiz",
+      "title": "От чего зависит высота звука?",
+      "question": "От какой физической характеристики звуковой волны зависит высота музыкального тона (низкий бас или высокий писк)?",
+      "options": [
+        {
+          "id": "frequency",
+          "label": "От частоты колебаний f",
+          "feedback": "Верно! Чем выше частота (больше колебаний в секунду), тем выше слышимый тон. Например, нота «ля» первой октавы — это 440 Гц."
+        },
+        {
+          "id": "amplitude",
+          "label": "От амплитуды колебаний",
+          "feedback": "Амплитуда определяет громкость звука, а не высоту тона."
+        },
+        {
+          "id": "phase",
+          "label": "От начальной фазы волны",
+          "feedback": "Начальная фаза задаёт лишь момент старта колебания и не меняет высоту тона."
+        }
+      ],
+      "correctOptionId": "frequency"
+    },
+    {
+      "id": "mol08-sim-1",
+      "type": "interactive_sim",
+      "title": "Эффект Доплера: поймай частоту 550 Гц",
+      "description": "Увеличивай скорость приближения источника v_s и смотри, как спереди сжимаются волновые фронты, а на осциллограмме растёт частота. Достигнув цели, нажми «Проверить».",
+      "sceneId": "wave_doppler",
+      "mode": "explore",
+      "visualOptions": {
+        "mode": "sound"
+      },
+      "initialParams": {
+        "f0": 440,
+        "v_wave": 340
+      },
+      "controls": [
+        {
+          "id": "v_s",
+          "label": "Скорость источника v_s",
+          "unit": "м/с",
+          "min": 0,
+          "max": 270,
+          "step": 5,
+          "default": 0,
+          "symbolKey": "v_s"
+        }
+      ],
+      "liveOutputs": [
+        {
+          "id": "f_obs",
+          "label": "Частота f′",
+          "unit": "Гц",
+          "expr": "f0 * (v_wave / (v_wave - v_s))",
+          "precision": 0,
+          "symbolKey": "f_obs"
+        },
+        {
+          "id": "lambda_f",
+          "label": "Длина λ′",
+          "unit": "м",
+          "expr": "(v_wave - v_s) / f0",
+          "precision": 2,
+          "symbolKey": "lambda"
+        },
+        {
+          "id": "f0_out",
+          "label": "Источник f₀",
+          "unit": "Гц",
+          "expr": "f0",
+          "precision": 0,
+          "symbolKey": "f0"
+        }
+      ],
+      "goal": {
+        "prompt": "Подбери скорость приближения источника v_s так, чтобы наблюдатель спереди слышал частоту f′ = 550 Гц (±10 Гц).",
+        "expr": "abs(f_obs - 550) <= 10",
+        "successMessage": "Точно! При v_s ≈ 68 м/с (пятая часть скорости звука) частота повышается с 440 до 550 Гц."
+      }
+    },
+    {
+      "id": "mol08-builder-1",
+      "type": "formula_builder",
+      "title": "Собери формулу волны",
+      "prompt": "Собери связь скорости волны v с длиной волны λ и частотой f.",
+      "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
+      "tokens": [
+        { "id": "lambda", "latex": "\\htmlClass{sym-lambda}{\\lambda}", "symbolKey": "lambda" },
+        { "id": "mul", "latex": "\\cdot" },
+        { "id": "f", "latex": "\\htmlClass{sym-f}{f}", "symbolKey": "f" },
+        { "id": "div", "latex": "\\div" }
+      ],
+      "validTokenSequences": [
+        ["lambda", "mul", "f"],
+        ["f", "mul", "lambda"]
+      ],
+      "hint": "За одну секунду волна делает f колебаний, продвигаясь на λ за каждое.",
+      "successMessage": "Верно! v = λ · f.",
+      "variants": [
+        {
+          "id": "build-v",
+          "prompt": "Собери связь скорости волны v с длиной волны λ и частотой f.",
+          "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
+          "tokens": [
+            { "id": "lambda", "latex": "\\htmlClass{sym-lambda}{\\lambda}", "symbolKey": "lambda" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "f", "latex": "\\htmlClass{sym-f}{f}", "symbolKey": "f" },
+            { "id": "div", "latex": "\\div" }
+          ],
+          "validTokenSequences": [
+            ["lambda", "mul", "f"],
+            ["f", "mul", "lambda"]
+          ],
+          "hint": "Умножь длину волны λ на частоту f.",
+          "successMessage": "Верно! v = λ · f."
+        },
+        {
+          "id": "build-lambda",
+          "prompt": "Вырази длину волны λ через скорость v и частоту f.",
+          "targetLeftLatex": "\\htmlClass{sym-lambda}{\\lambda} =",
+          "tokens": [
+            { "id": "v", "latex": "\\htmlClass{sym-v}{v}", "symbolKey": "v" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "f", "latex": "\\htmlClass{sym-f}{f}", "symbolKey": "f" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [
+            ["v", "div", "f"]
+          ],
+          "hint": "Раздели скорость распространения волны v на частоту f.",
+          "successMessage": "Точно! λ = v ÷ f."
+        },
+        {
+          "id": "build-f",
+          "prompt": "Вырази частоту волны f через скорость v и длину волны λ.",
+          "targetLeftLatex": "\\htmlClass{sym-f}{f} =",
+          "tokens": [
+            { "id": "v", "latex": "\\htmlClass{sym-v}{v}", "symbolKey": "v" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "lambda", "latex": "\\htmlClass{sym-lambda}{\\lambda}", "symbolKey": "lambda" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [
+            ["v", "div", "lambda"]
+          ],
+          "hint": "Раздели скорость волны v на длину волны λ.",
+          "successMessage": "Отлично! f = v ÷ λ."
+        }
+      ]
+    },
+    {
+      "id": "mol08-task-1",
+      "type": "parametric_task",
+      "title": "Доплеровский сдвиг частоты",
+      "prompt": "Сирена с собственной частотой f₀ = {{f0}} Гц приближается к наблюдателю со скоростью v_s = {{v_s}} м/с. Скорость звука в воздухе v = 340 м/с. Какую частоту f′ услышит наблюдатель? Ответ дай в герцах (Гц).",
+      "params": [
+        { "name": "f0", "values": [300, 400, 500] },
+        { "name": "v_s", "values": [17, 34, 68, 85] }
+      ],
+      "constants": {
+        "v": 340
+      },
+      "intermediates": [
+        { "id": "denom", "expr": "v - v_s", "precision": 0 }
+      ],
+      "answerExpr": "f0 * (v / (v - v_s))",
+      "tolerance": 1.0,
+      "precision": 1,
+      "unit": "Гц",
+      "solutionSteps": [
+        {
+          "text": "При приближении источника используем формулу эффекта Доплера со знаком «−» в знаменателе (340 − {{v_s}} = {{denom}} м/с):",
+          "latex": "\\htmlClass{sym-f_obs}{f'} = \\htmlClass{sym-f0}{f_0} \\cdot \\frac{\\htmlClass{sym-v}{v}}{\\htmlClass{sym-v}{v} - \\htmlClass{sym-v_s}{v_s}}"
+        },
+        {
+          "text": "Подставим f₀ = {{f0}} Гц и вычислим частоту:",
+          "latex": "\\htmlClass{sym-f_obs}{f'} = {{f0}} \\cdot \\frac{340}{{{denom}}} \\approx {{answer}}\\text{ Гц}"
+        }
+      ]
+    }
+  ]
+}

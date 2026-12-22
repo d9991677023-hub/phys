@@ -71,11 +71,23 @@ describe('CatalogSchema', () => {
     ).toBe(false);
   });
 
-  it('requires file for available lessons and allows null for coming_soon', () => {
+  it('requires file for available lessons and allows null for coming_soon and available final_exam', () => {
     expect(CatalogLessonSchema.safeParse(makeLesson({ file: null })).success).toBe(false);
     expect(
       CatalogLessonSchema.safeParse(makeLesson({ status: 'coming_soon', file: null }))
         .success,
+    ).toBe(true);
+    expect(
+      CatalogLessonSchema.safeParse(
+        makeLesson({
+          id: 'final-cert',
+          moduleId: 'final',
+          kind: 'final_exam',
+          status: 'available',
+          sceneId: null,
+          file: null,
+        }),
+      ).success,
     ).toBe(true);
   });
 

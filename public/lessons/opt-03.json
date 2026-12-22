@@ -1,0 +1,267 @@
+{
+  "id": "opt-03",
+  "title": "Отражение, преломление и принцип Ферма",
+  "subtitle": "Закон Снеллиуса, зеркала, полное внутреннее отражение и миражи",
+  "topic": "Оптика",
+  "durationMinutes": 5,
+  "difficulty": "basic",
+  "symbols": {
+    "alpha": {
+      "name": "Угол падения",
+      "unit": "°",
+      "color": "#fbbf24",
+      "hint": "Угол между падающим лучом и перпендикуляром (нормалью) к границе сред.",
+      "latex": "\\alpha"
+    },
+    "gamma": {
+      "name": "Угол отражения",
+      "unit": "°",
+      "color": "#fb7185",
+      "hint": "Всегда равен углу падения: γ = α.",
+      "latex": "\\gamma"
+    },
+    "beta": {
+      "name": "Угол преломления",
+      "unit": "°",
+      "color": "#22d3ee",
+      "hint": "Угол между преломлённым лучом и нормалью во второй среде.",
+      "latex": "\\beta"
+    },
+    "n1": {
+      "name": "Показатель преломления среды 1",
+      "unit": "б/р",
+      "color": "#38bdf8",
+      "hint": "Отношение скорости света в вакууме к скорости в первой среде: n₁ = c / v₁.",
+      "latex": "n_1"
+    },
+    "n2": {
+      "name": "Показатель преломления среды 2",
+      "unit": "б/р",
+      "color": "#c084fc",
+      "hint": "Оптическая плотность второй среды (воздух ≈ 1,0, вода ≈ 1,33, стекло ≈ 1,5).",
+      "latex": "n_2"
+    },
+    "n": {
+      "name": "Показатель преломления",
+      "unit": "б/р",
+      "color": "#38bdf8",
+      "hint": "Показывает, во сколько раз скорость света в среде меньше скорости в вакууме.",
+      "latex": "n"
+    },
+    "c": {
+      "name": "Скорость света в вакууме",
+      "unit": "км/с",
+      "color": "#fbbf24",
+      "hint": "c ≈ 300 000 км/с = 3·10⁸ м/с.",
+      "latex": "c"
+    },
+    "v": {
+      "name": "Скорость света в среде",
+      "unit": "км/с",
+      "color": "#34d399",
+      "hint": "В любой прозрачной среде свет распространяется медленнее: v = c / n.",
+      "latex": "v"
+    },
+    "alpha0": {
+      "name": "Предельный угол ПВО",
+      "unit": "°",
+      "color": "#fb7185",
+      "hint": "Минимальный угол падения, при котором наступает полное внутреннее отражение: sin(α₀) = n₂ / n₁.",
+      "latex": "\\alpha_0"
+    }
+  },
+  "cards": [
+    {
+      "id": "opt03-concept-1",
+      "type": "concept",
+      "title": "Принцип Ферма и закон отражения",
+      "body": "Согласно принципу Ферма, свет из одной точки в другую всегда выбирает путь, требующий наименьшего времени.\n\nИз этого следует закон отражения: падающий луч, отражённый луч и нормаль лежат в одной плоскости, а угол отражения равен углу падения (γ = α). Плоское зеркало даёт мнимое изображение в натуральную величину, а сферические зеркала могут собирать или рассеивать лучи.",
+      "formula": "\\htmlClass{sym-alpha}{\\alpha} = \\htmlClass{sym-gamma}{\\gamma}, \\qquad \\htmlClass{sym-n}{n} = \\frac{\\htmlClass{sym-c}{c}}{\\htmlClass{sym-v}{v}}",
+      "formulaCaption": "Закон отражения света и определение показателя преломления",
+      "callout": "Чем больше показатель преломления n, тем сильнее замедляется свет в среде."
+    },
+    {
+      "id": "opt03-concept-2",
+      "type": "concept",
+      "title": "Закон Снеллиуса и полное внутреннее отражение",
+      "body": "При переходе границы двух сред луч меняет направление по закону Снеллиуса. Если свет идёт из более плотной среды в менее плотную (n₁ > n₂), угол преломления больше угла падения (β > α).\n\nПри достижении предельного угла α₀ (sin α₀ = n₂/n₁) преломлённый луч исчезает — весь свет полностью отражается обратно (ПВО). На этом же эффекте работают оптоволокно и пустынные миражи.",
+      "formula": "\\htmlClass{sym-n1}{n_1} \\sin\\htmlClass{sym-alpha}{\\alpha} = \\htmlClass{sym-n2}{n_2} \\sin\\htmlClass{sym-beta}{\\beta}, \\qquad \\sin\\htmlClass{sym-alpha0}{\\alpha_0} = \\frac{\\htmlClass{sym-n2}{n_2}}{\\htmlClass{sym-n1}{n_1}}",
+      "formulaCaption": "Закон преломления Снеллиуса и условие полного внутреннего отражения",
+      "callout": "Для перехода стекло (n₁ = 1,5) → воздух (n₂ = 1,0) предельный угол α₀ ≈ 41,8°."
+    },
+    {
+      "id": "opt03-quiz-1",
+      "type": "intuition_quiz",
+      "title": "Луч переходит из воздуха в стекло",
+      "question": "Луч света переходит из воздуха (n₁ = 1,0) в стекло (n₂ = 1,5). Как соотносится угол преломления β с углом падения α?",
+      "formula": "\\htmlClass{sym-n1}{n_1} \\sin\\htmlClass{sym-alpha}{\\alpha} = \\htmlClass{sym-n2}{n_2} \\sin\\htmlClass{sym-beta}{\\beta}",
+      "options": [
+        {
+          "id": "smaller",
+          "label": "Угол преломления меньше угла падения (β < α)",
+          "feedback": "Верно! При переходе в оптически более плотную среду луч прижимается к нормали: sin β = sin α / 1,5 < sin α."
+        },
+        {
+          "id": "bigger",
+          "label": "Угол преломления больше угла падения (β > α)",
+          "feedback": "Наоборот — луч отклоняется от нормали только при выходе из более плотной среды в менее плотную (например, из стекла в воздух)."
+        },
+        {
+          "id": "equal",
+          "label": "Углы строго равны (β = α)",
+          "feedback": "Равны только углы падения и отражения (γ = α), а при преломлении между разными средами угол всегда меняется."
+        }
+      ],
+      "correctOptionId": "smaller"
+    },
+    {
+      "id": "opt03-sim-1",
+      "type": "interactive_sim",
+      "title": "Поймай полное внутреннее отражение",
+      "description": "Луч выходит из стекла (n₁ = 1,5) в воздух (n₂ = 1,0). Увеличивай угол падения α, пока преломлённый луч не исчезнет полностью. Затем нажми «Проверить».",
+      "sceneId": "ray_refraction",
+      "mode": "explore",
+      "initialParams": {
+        "n1": 1.5,
+        "n2": 1.0
+      },
+      "controls": [
+        {
+          "id": "alpha",
+          "label": "Угол падения α",
+          "unit": "°",
+          "min": 0,
+          "max": 80,
+          "step": 2,
+          "default": 24,
+          "symbolKey": "alpha"
+        }
+      ],
+      "liveOutputs": [
+        {
+          "id": "sin_ratio",
+          "label": "(n₁/n₂)·sin(α)",
+          "unit": "б/р",
+          "expr": "(n1 / n2) * sin(alpha * PI / 180)",
+          "precision": 2,
+          "symbolKey": "beta"
+        },
+        {
+          "id": "alpha0",
+          "label": "Предел α₀",
+          "unit": "°",
+          "expr": "asin(n2 / n1) * (180 / PI)",
+          "precision": 1,
+          "symbolKey": "alpha0"
+        },
+        {
+          "id": "gamma",
+          "label": "Отражение γ",
+          "unit": "°",
+          "expr": "alpha",
+          "precision": 0,
+          "symbolKey": "gamma"
+        }
+      ],
+      "goal": {
+        "prompt": "Добейся режима полного внутреннего отражения (α ≥ α₀, то есть (n₁/n₂)·sin(α) ≥ 1).",
+        "expr": "sin_ratio >= 1",
+        "successMessage": "Готово! При α ≥ 41,8° преломлённый луч исчезает, и 100% света отражается обратно в стекло."
+      }
+    },
+    {
+      "id": "opt03-builder-1",
+      "type": "formula_builder",
+      "title": "Собери формулы преломления",
+      "prompt": "Собери синус предельного угла полного внутреннего отражения на границе среда → воздух.",
+      "targetLeftLatex": "\\sin\\htmlClass{sym-alpha0}{\\alpha_0} =",
+      "tokens": [
+        { "id": "one", "latex": "1" },
+        { "id": "div", "latex": "\\div" },
+        { "id": "n", "latex": "\\htmlClass{sym-n}{n}", "symbolKey": "n" },
+        { "id": "mul", "latex": "\\cdot" }
+      ],
+      "validTokenSequences": [
+        ["one", "div", "n"]
+      ],
+      "hint": "Поскольку для воздуха n₂ = 1, sin(α₀) = 1 / n.",
+      "successMessage": "Верно! sin(α₀) = 1 ÷ n.",
+      "variants": [
+        {
+          "id": "build-tir",
+          "prompt": "Собери формулу синуса предельного угла α₀ на границе среда → воздух.",
+          "targetLeftLatex": "\\sin\\htmlClass{sym-alpha0}{\\alpha_0} =",
+          "tokens": [
+            { "id": "one", "latex": "1" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "n", "latex": "\\htmlClass{sym-n}{n}", "symbolKey": "n" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [
+            ["one", "div", "n"]
+          ],
+          "hint": "Раздели показатель преломления воздуха (1) на n среды.",
+          "successMessage": "Верно! sin(α₀) = 1 ÷ n."
+        },
+        {
+          "id": "build-n",
+          "prompt": "Собери определение показателя преломления n через c и v.",
+          "targetLeftLatex": "\\htmlClass{sym-n}{n} =",
+          "tokens": [
+            { "id": "c", "latex": "\\htmlClass{sym-c}{c}", "symbolKey": "c" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "v", "latex": "\\htmlClass{sym-v}{v}", "symbolKey": "v" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [
+            ["c", "div", "v"]
+          ],
+          "hint": "Раздели скорость света в вакууме c на скорость в среде v.",
+          "successMessage": "Точно! n = c ÷ v."
+        },
+        {
+          "id": "build-snell",
+          "prompt": "Собери отношение sin(α) ÷ sin(β) через показатели преломления n₂ и n₁.",
+          "targetLeftLatex": "\\frac{\\sin\\htmlClass{sym-alpha}{\\alpha}}{\\sin\\htmlClass{sym-beta}{\\beta}} =",
+          "tokens": [
+            { "id": "n2", "latex": "\\htmlClass{sym-n2}{n_2}", "symbolKey": "n2" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "n1", "latex": "\\htmlClass{sym-n1}{n_1}", "symbolKey": "n1" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [
+            ["n2", "div", "n1"]
+          ],
+          "hint": "Из n₁·sin(α) = n₂·sin(β) раздели обе части на n₁·sin(β).",
+          "successMessage": "Отлично! sin(α)/sin(β) = n₂ ÷ n₁."
+        }
+      ]
+    },
+    {
+      "id": "opt03-task-1",
+      "type": "parametric_task",
+      "title": "Предельный угол полного отражения",
+      "prompt": "Луч света выходит из прозрачной среды с показателем преломления n = {{n}} в воздух (n₂ = 1,0). Найди предельный угол полного внутреннего отражения α₀ в градусах (°).",
+      "params": [
+        { "name": "n", "values": [1.25, 1.5, 2.0, 2.4] }
+      ],
+      "intermediates": [
+        { "id": "invN", "expr": "1 / n", "precision": 3 }
+      ],
+      "answerExpr": "asin(1 / n) * (180 / PI)",
+      "tolerance": 0.8,
+      "precision": 1,
+      "unit": "°",
+      "solutionSteps": [
+        {
+          "text": "Найдём синус предельного угла: sin(α₀) = 1 / {{n}} ≈ {{invN}}.",
+          "latex": "\\sin\\htmlClass{sym-alpha0}{\\alpha_0} = \\frac{1}{\\htmlClass{sym-n}{n}}"
+        },
+        {
+          "text": "Возьмём арксинус и переведём в градусы:",
+          "latex": "\\htmlClass{sym-alpha0}{\\alpha_0} = \\arcsin({{invN}}) \\approx {{answer}}^\\circ"
+        }
+      ]
+    }
+  ]
+}

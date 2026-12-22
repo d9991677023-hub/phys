@@ -1,0 +1,298 @@
+{
+  "id": "mol-02",
+  "title": "МКТ: температура и давление газа",
+  "subtitle": "Основное уравнение МКТ, шкала Кельвина и кинетическая энергия молекул",
+  "topic": "Молекулярная физика",
+  "durationMinutes": 4,
+  "difficulty": "basic",
+  "symbols": {
+    "T": {
+      "name": "Абсолютная температура",
+      "unit": "К",
+      "color": "#fb7185",
+      "hint": "Температура по шкале Кельвина: T = t + 273. Абсолютный нуль 0 К ≈ −273 °C.",
+      "latex": "T"
+    },
+    "t": {
+      "name": "Температура по Цельсию",
+      "unit": "°C",
+      "color": "#f59e0b",
+      "hint": "Привычная бытовая шкала. Чтобы перевести в кельвины, всегда прибавляй 273.",
+      "latex": "t"
+    },
+    "p": {
+      "name": "Давление газа",
+      "unit": "кПа (или Па)",
+      "color": "#38bdf8",
+      "hint": "Создаётся бесчисленными ударами молекул о стенки сосуда: p = n·k·T.",
+      "latex": "p"
+    },
+    "V": {
+      "name": "Объём газа",
+      "unit": "л (или м³)",
+      "color": "#34d399",
+      "hint": "При сжатии объёма концентрация молекул растёт и давление увеличивается.",
+      "latex": "V"
+    },
+    "n": {
+      "name": "Концентрация молекул",
+      "unit": "м⁻³",
+      "color": "#22d3ee",
+      "hint": "Число молекул в единице объёма: n = N / V.",
+      "latex": "n"
+    },
+    "k": {
+      "name": "Постоянная Больцмана",
+      "unit": "Дж/К",
+      "color": "#a78bfa",
+      "hint": "Фундаментальная константа: k ≈ 1,38·10⁻²³ Дж/К.",
+      "latex": "k"
+    },
+    "Ek": {
+      "name": "Средняя кинетическая энергия",
+      "unit": "Дж",
+      "color": "#fbbf24",
+      "hint": "Энергия поступательного теплового движения одной молекулы: Ek = (3/2)·k·T.",
+      "latex": "\\overline{E_k}"
+    },
+    "m0": {
+      "name": "Масса одной молекулы",
+      "unit": "кг",
+      "color": "#e2e8f0",
+      "hint": "Масса отдельной молекулы газа: m₀ = M / N_A.",
+      "latex": "m_0"
+    },
+    "v2": {
+      "name": "Средний квадрат скорости",
+      "unit": "м²/с²",
+      "color": "#c084fc",
+      "hint": "Характеризует быстроту хаотического движения молекул при температуре T.",
+      "latex": "\\overline{v^2}"
+    }
+  },
+  "cards": [
+    {
+      "id": "mol02-concept-1",
+      "type": "concept",
+      "title": "Шкала Кельвина и энергия молекул",
+      "body": "В молекулярной физике всегда используют абсолютную шкалу Кельвина: 0 К соответствует полной остановке теплового движения (≈ −273 °C). Перевод прост: T = t + 273.\n\nАбсолютная температура прямо пропорциональна средней кинетической энергии поступательного движения молекул газа.",
+      "formula": "\\htmlClass{sym-T}{T} = \\htmlClass{sym-t}{t} + 273, \\quad \\htmlClass{sym-Ek}{\\overline{E_k}} = \\frac{3}{2}\\htmlClass{sym-k}{k}\\htmlClass{sym-T}{T}",
+      "formulaCaption": "Перевод °C → К и связь температуры со средней энергией молекулы",
+      "callout": "Удваивать температуру в формулах можно ТОЛЬКО в кельвинах! Нагрев с 20 °C до 40 °C увеличивает T лишь с 293 К до 313 К."
+    },
+    {
+      "id": "mol02-concept-2",
+      "type": "concept",
+      "title": "Основное уравнение МКТ",
+      "body": "Давление газа возникает из-за непрерывной бомбардировки стенок сосуда молекулами. Чем больше концентрация молекул n и чем быстрее они движутся, тем выше давление.\n\nОбъединяя формулу давления со средней кинетической энергией, получаем компактное соотношение p = nkT.",
+      "formula": "\\htmlClass{sym-p}{p} = \\frac{1}{3}\\htmlClass{sym-m0}{m_0}\\htmlClass{sym-n}{n}\\htmlClass{sym-v2}{\\overline{v^2}} = \\htmlClass{sym-n}{n}\\htmlClass{sym-k}{k}\\htmlClass{sym-T}{T}",
+      "formulaCaption": "Основное уравнение МКТ идеального газа",
+      "callout": "Из p = nkT видно: при постоянном объёме (n = const) давление строго пропорционально абсолютной температуре T."
+    },
+    {
+      "id": "mol02-quiz-1",
+      "type": "intuition_quiz",
+      "title": "Нагрев газа в закрытом баллоне",
+      "question": "Объём газа в жёстком баллоне постоянен (V = const). Абсолютную температуру T увеличили в 2 раза. Как изменится давление газа p?",
+      "formula": "\\htmlClass{sym-p}{p} = \\htmlClass{sym-n}{n}\\htmlClass{sym-k}{k}\\htmlClass{sym-T}{T}",
+      "options": [
+        {
+          "id": "x2",
+          "label": "Увеличится в 2 раза",
+          "feedback": "Верно! При постоянном объёме концентрация n не меняется, поэтому из p = nkT давление растёт прямо пропорционально T."
+        },
+        {
+          "id": "x4",
+          "label": "Увеличится в 4 раза",
+          "feedback": "Давление пропорционально первой степени T (и квадрату скорости v²). Рост T в 2 раза увеличивает p тоже в 2 раза."
+        },
+        {
+          "id": "same",
+          "label": "Не изменится",
+          "feedback": "Молекулы начинают двигаться быстрее и ударяют о стенки сильнее и чаще — давление обязательно вырастет."
+        }
+      ],
+      "correctOptionId": "x2"
+    },
+    {
+      "id": "mol02-sim-1",
+      "type": "interactive_sim",
+      "title": "Поршень, манометр и термометр",
+      "description": "Меняй температуру T и объём V, следи за скоростью частиц и показаниями манометра p. Когда добьёшься нужного давления, нажми «Проверить».",
+      "sceneId": "ideal_gas_box",
+      "mode": "explore",
+      "visualOptions": {
+        "mode": "mkt"
+      },
+      "initialParams": {
+        "nu": 1
+      },
+      "controls": [
+        {
+          "id": "T",
+          "label": "Температура T",
+          "unit": "К",
+          "min": 150,
+          "max": 900,
+          "step": 50,
+          "default": 300,
+          "symbolKey": "T"
+        },
+        {
+          "id": "V",
+          "label": "Объём V",
+          "unit": "л",
+          "min": 2,
+          "max": 10,
+          "step": 1,
+          "default": 6,
+          "symbolKey": "V"
+        }
+      ],
+      "liveOutputs": [
+        {
+          "id": "p",
+          "label": "Давление p",
+          "unit": "кПа",
+          "expr": "nu * 8.31 * T / V",
+          "precision": 0,
+          "symbolKey": "p"
+        },
+        {
+          "id": "T_c",
+          "label": "В °C",
+          "unit": "°C",
+          "expr": "T - 273",
+          "precision": 0,
+          "symbolKey": "t"
+        },
+        {
+          "id": "V_out",
+          "label": "Объём V",
+          "unit": "л",
+          "expr": "V",
+          "precision": 0,
+          "symbolKey": "V"
+        }
+      ],
+      "goal": {
+        "prompt": "Настрой T и V так, чтобы давление на манометре стало около 1000 кПа (от 955 до 1045 кПа).",
+        "expr": "abs(p - 1000) <= 45",
+        "successMessage": "Точно! Например, при T = 600 К и V = 5 л давление равно ≈ 997 кПа."
+      }
+    },
+    {
+      "id": "mol02-builder-1",
+      "type": "formula_builder",
+      "title": "Собери формулы МКТ",
+      "prompt": "Собери связь давления p с концентрацией n и абсолютной температурой T.",
+      "targetLeftLatex": "\\htmlClass{sym-p}{p} =",
+      "tokens": [
+        { "id": "n", "latex": "\\htmlClass{sym-n}{n}", "symbolKey": "n" },
+        { "id": "mul1", "latex": "\\cdot" },
+        { "id": "k", "latex": "\\htmlClass{sym-k}{k}", "symbolKey": "k" },
+        { "id": "mul2", "latex": "\\cdot" },
+        { "id": "T", "latex": "\\htmlClass{sym-T}{T}", "symbolKey": "T" },
+        { "id": "div", "latex": "\\div" }
+      ],
+      "validTokenSequences": [
+        ["n", "mul1", "k", "mul2", "T"],
+        ["n", "mul2", "k", "mul1", "T"],
+        ["k", "mul1", "n", "mul2", "T"],
+        ["n", "mul1", "T", "mul2", "k"]
+      ],
+      "hint": "Вспомни знаменитую формулу «эн-ка-тэ»: произведение n, k и T.",
+      "successMessage": "Верно! p = n · k · T.",
+      "variants": [
+        {
+          "id": "build-pnkt",
+          "prompt": "Собери формулу давления p через концентрацию n и температуру T.",
+          "targetLeftLatex": "\\htmlClass{sym-p}{p} =",
+          "tokens": [
+            { "id": "n", "latex": "\\htmlClass{sym-n}{n}", "symbolKey": "n" },
+            { "id": "mul1", "latex": "\\cdot" },
+            { "id": "k", "latex": "\\htmlClass{sym-k}{k}", "symbolKey": "k" },
+            { "id": "mul2", "latex": "\\cdot" },
+            { "id": "T", "latex": "\\htmlClass{sym-T}{T}", "symbolKey": "T" },
+            { "id": "div", "latex": "\\div" }
+          ],
+          "validTokenSequences": [
+            ["n", "mul1", "k", "mul2", "T"],
+            ["n", "mul2", "k", "mul1", "T"],
+            ["k", "mul1", "n", "mul2", "T"],
+            ["n", "mul1", "T", "mul2", "k"]
+          ],
+          "hint": "Произведение трёх величин: n, постоянной Больцмана k и T.",
+          "successMessage": "Верно! p = n · k · T."
+        },
+        {
+          "id": "build-ek",
+          "prompt": "Собери формулу средней кинетической энергии молекулы одноатомного газа.",
+          "targetLeftLatex": "\\htmlClass{sym-Ek}{\\overline{E_k}} =",
+          "tokens": [
+            { "id": "c32", "latex": "\\frac{3}{2}" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "k", "latex": "\\htmlClass{sym-k}{k}", "symbolKey": "k" },
+            { "id": "T", "latex": "\\htmlClass{sym-T}{T}", "symbolKey": "T" },
+            { "id": "div", "latex": "\\div" }
+          ],
+          "validTokenSequences": [
+            ["c32", "mul", "k", "T"],
+            ["c32", "k", "T"],
+            ["k", "mul", "T", "c32"]
+          ],
+          "hint": "Коэффициент 3/2 умножается на постоянную Больцмана k и абсолютную температуру T.",
+          "successMessage": "Точно! Ek = (3/2)·k·T."
+        },
+        {
+          "id": "build-kelvin",
+          "prompt": "Собери правило перевода температуры из градусов Цельсия в кельвины.",
+          "targetLeftLatex": "\\htmlClass{sym-T}{T} =",
+          "tokens": [
+            { "id": "t", "latex": "\\htmlClass{sym-t}{t}", "symbolKey": "t" },
+            { "id": "plus", "latex": "+" },
+            { "id": "minus", "latex": "-" },
+            { "id": "c273", "latex": "273" }
+          ],
+          "validTokenSequences": [
+            ["t", "plus", "c273"],
+            ["c273", "plus", "t"]
+          ],
+          "hint": "0 °C соответствует 273 К.",
+          "successMessage": "Отлично! T = t + 273."
+        }
+      ]
+    },
+    {
+      "id": "mol02-task-1",
+      "type": "parametric_task",
+      "title": "Давление газа после нагрева",
+      "prompt": "Идеальный газ в закрытом сосуде постоянного объёма при температуре t₁ = {{t1}} °C имел давление p₁ = {{p1}} кПа. Газ нагрели до t₂ = {{t2}} °C. Найди новое давление p₂ в кПа.",
+      "params": [
+        { "name": "p1", "values": [120, 150, 180, 240] },
+        { "name": "t2", "values": [127, 177, 227, 327] }
+      ],
+      "constants": {
+        "t1": 27
+      },
+      "intermediates": [
+        { "id": "T1", "expr": "t1 + 273", "precision": 0 },
+        { "id": "T2", "expr": "t2 + 273", "precision": 0 }
+      ],
+      "answerExpr": "p1 * (t2 + 273) / (t1 + 273)",
+      "tolerance": 1,
+      "precision": 0,
+      "unit": "кПа",
+      "solutionSteps": [
+        {
+          "text": "Переведём обе температуры в шкалу Кельвина: T₁ = {{t1}} + 273 = {{T1}} К, T₂ = {{t2}} + 273 = {{T2}} К.",
+          "latex": "\\htmlClass{sym-T}{T} = \\htmlClass{sym-t}{t} + 273"
+        },
+        {
+          "text": "При V = const давление пропорционально T (p₂ / p₁ = T₂ / T₁):",
+          "latex": "\\htmlClass{sym-p}{p_2} = {{p1}} \\cdot \\frac{{{T2}}}{{{T1}}} = {{answer}}\\text{ кПа}"
+        }
+      ]
+    }
+  ]
+}

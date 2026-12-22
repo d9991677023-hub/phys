@@ -7,14 +7,17 @@ import type {
 export interface CatalogModuleView {
   module: CatalogModule;
   lessons: CatalogLesson[];
-  /** Число уроков, которые можно открыть (status="available" и есть file). */
+  /** Число уроков, которые можно открыть (status="available" и есть file либо динамический final_exam). */
   availableCount: number;
   /** Сколько из доступных уроков пройдено. */
   completedCount: number;
 }
 
 export function isLessonPlayable(lesson: CatalogLesson): boolean {
-  return lesson.status === 'available' && lesson.file !== null;
+  return (
+    lesson.status === 'available' &&
+    (lesson.file !== null || lesson.kind === 'final_exam')
+  );
 }
 
 export function isExamKind(lesson: CatalogLesson): boolean {

@@ -1,0 +1,268 @@
+{
+  "id": "mol-06",
+  "title": "Поверхностное натяжение и капиллярность",
+  "subtitle": "Сила поверхностного натяжения, смачивание и высота столба в капилляре",
+  "topic": "Молекулярная физика",
+  "durationMinutes": 4,
+  "difficulty": "basic",
+  "symbols": {
+    "F": {
+      "name": "Сила поверхностного натяжения",
+      "unit": "Н",
+      "color": "#fb7185",
+      "hint": "Действует по касательной к поверхности жидкости вдоль границы длиной l и стремится сжать площадь плёнки.",
+      "latex": "F"
+    },
+    "sigma": {
+      "name": "Коэффициент поверхностного натяжения",
+      "unit": "Н/м",
+      "color": "#fbbf24",
+      "hint": "Зависит от природы жидкости и температуры. Для воды при 20 °C σ ≈ 0,073 Н/м.",
+      "latex": "\\sigma"
+    },
+    "l": {
+      "name": "Длина границы поверхности",
+      "unit": "м",
+      "color": "#22d3ee",
+      "hint": "Для круглой трубки радиуса r длина линии соприкосновения l = 2πr.",
+      "latex": "l"
+    },
+    "h": {
+      "name": "Высота столба жидкости",
+      "unit": "мм (или м)",
+      "color": "#34d399",
+      "hint": "Высота подъёма (или опускания при несмачивании) жидкости в тонком капилляре.",
+      "latex": "h"
+    },
+    "rho": {
+      "name": "Плотность жидкости",
+      "unit": "кг/м³",
+      "color": "#38bdf8",
+      "hint": "Для воды ρ = 1000 кг/м³.",
+      "latex": "\\rho"
+    },
+    "g": {
+      "name": "Ускорение свободного падения",
+      "unit": "м/с²",
+      "color": "#94a3b8",
+      "hint": "В задачах используем g = 9,81 м/с².",
+      "latex": "g"
+    },
+    "r": {
+      "name": "Радиус капилляра",
+      "unit": "мм (или м)",
+      "color": "#c084fc",
+      "hint": "Чем тоньше капилляр (меньше r), тем выше поднимается в нём смачивающая жидкость.",
+      "latex": "r"
+    },
+    "theta": {
+      "name": "Краевой угол смачивания",
+      "unit": "°",
+      "color": "#f472b6",
+      "hint": "При θ < 90° жидкость смачивает стенки (мениск вогнутый), при θ > 90° — не смачивает (мениск выпуклый).",
+      "latex": "\\theta"
+    }
+  },
+  "cards": [
+    {
+      "id": "mol06-concept-1",
+      "type": "concept",
+      "title": "Поверхностное натяжение и смачивание",
+      "body": "Молекулы на границе жидкости притягиваются соседями внутрь сильнее, чем наружу. Поэтому поверхность ведёт себя как натянутая упругая плёнка. Вдоль линии границы длиной l действует сила поверхностного натяжения F.\n\nЕсли молекулы жидкости притягиваются к стенкам сосуда сильнее, чем друг к другу, возникает смачивание (краевой угол θ < 90°, мениск вогнутый, как у воды в стекле). Иначе — несмачивание (θ > 90°, мениск выпуклый, как у ртути в стекле).",
+      "formula": "\\htmlClass{sym-F}{F} = \\htmlClass{sym-sigma}{\\sigma} \\cdot \\htmlClass{sym-l}{l}",
+      "formulaCaption": "Сила поверхностного натяжения вдоль границы длиной l",
+      "callout": "Добавление мыла снижает коэффициент поверхностного натяжения σ воды, помогая ей проникать в волокна ткани."
+    },
+    {
+      "id": "mol06-concept-2",
+      "type": "concept",
+      "title": "Капиллярный эффект (формула Жюрена)",
+      "body": "В узкой трубке (капилляре) радиуса r вертикальная составляющая силы поверхностного натяжения уравновешивает вес поднявшегося столба жидкости. Для полного смачивания (θ = 0°, cos θ = 1) высота подъёма обратно пропорциональна радиусу капилляра.\n\nИменно капиллярные силы поднимают воду по тонким сосудам растений и впитывают влагу салфеткой.",
+      "formula": "\\htmlClass{sym-h}{h} = \\frac{2\\htmlClass{sym-sigma}{\\sigma}\\cos\\htmlClass{sym-theta}{\\theta}}{\\htmlClass{sym-rho}{\\rho}\\htmlClass{sym-g}{g}\\htmlClass{sym-r}{r}} \\;\\xrightarrow{\\theta=0^\\circ}\\; \\frac{2\\htmlClass{sym-sigma}{\\sigma}}{\\htmlClass{sym-rho}{\\rho}\\htmlClass{sym-g}{g}\\htmlClass{sym-r}{r}}",
+      "formulaCaption": "Высота подъёма (или опускания при θ > 90°) жидкости в капилляре",
+      "callout": "При расчёте в СИ подставляй радиус r в метрах: 1 мм = 0,001 м = 10⁻³ м."
+    },
+    {
+      "id": "mol06-quiz-1",
+      "type": "intuition_quiz",
+      "title": "Вдвое более тонкий капилляр",
+      "question": "Как изменится высота подъёма воды в стеклянном капилляре, если его внутренний радиус r уменьшить в 2 раза?",
+      "formula": "\\htmlClass{sym-h}{h} = \\frac{2\\htmlClass{sym-sigma}{\\sigma}}{\\htmlClass{sym-rho}{\\rho}\\htmlClass{sym-g}{g}\\htmlClass{sym-r}{r}}",
+      "options": [
+        {
+          "id": "double",
+          "label": "Увеличится в 2 раза",
+          "feedback": "Верно! Высота подъёма h обратно пропорциональна радиусу r: при r/2 получаем 2h."
+        },
+        {
+          "id": "half",
+          "label": "Уменьшится в 2 раза",
+          "feedback": "Нет, в более широкой трубке вода поднимается ниже, а в более узкой — выше."
+        },
+        {
+          "id": "quadruple",
+          "label": "Увеличится в 4 раза",
+          "feedback": "Нет, радиус входит в знаменатель в первой степени (объём столба зависит от r², но длина границы тоже пропорциональна r, поэтому остаётся 1/r)."
+        }
+      ],
+      "correctOptionId": "double"
+    },
+    {
+      "id": "mol06-sim-1",
+      "type": "interactive_sim",
+      "title": "Подбери радиус капилляра",
+      "description": "Меняй радиус трубки r и следи за уровнем мениска на миллиметровой линейке. Можно также переключать смачивание и несмачивание, чтобы увидеть выпуклый мениск. Достигнув цели, нажми «Проверить».",
+      "sceneId": "capillary_tube",
+      "mode": "explore",
+      "initialParams": {
+        "sigma": 0.073,
+        "rho": 1000,
+        "g": 9.81,
+        "theta": 0
+      },
+      "controls": [
+        {
+          "id": "r",
+          "label": "Радиус капилляра r",
+          "unit": "мм",
+          "min": 0.2,
+          "max": 2.0,
+          "step": 0.05,
+          "default": 1.2,
+          "symbolKey": "r"
+        }
+      ],
+      "liveOutputs": [
+        {
+          "id": "h",
+          "label": "Высота h",
+          "unit": "мм",
+          "expr": "((2 * sigma * cos(theta * PI / 180)) / (rho * g * (r / 1000))) * 1000",
+          "precision": 1,
+          "symbolKey": "h"
+        },
+        {
+          "id": "F_mN",
+          "label": "Сила Fσ",
+          "unit": "мН",
+          "expr": "2 * PI * (r / 1000) * sigma * 1000",
+          "precision": 2,
+          "symbolKey": "F"
+        },
+        {
+          "id": "theta_out",
+          "label": "Угол θ",
+          "unit": "°",
+          "expr": "theta",
+          "precision": 0,
+          "symbolKey": "theta"
+        }
+      ],
+      "goal": {
+        "prompt": "При смачивании (θ = 0°) подбери радиус трубки r так, чтобы вода поднялась ровно до отметки h = 30 мм (±1,5 мм).",
+        "expr": "abs(h - 30) <= 1.5",
+        "successMessage": "Точно! При r ≈ 0,50 мм вода поднимается в капилляре примерно на 29,8 мм."
+      }
+    },
+    {
+      "id": "mol06-builder-1",
+      "type": "formula_builder",
+      "title": "Собери формулы капиллярности",
+      "prompt": "Собери формулу высоты подъёма смачивающей жидкости в капилляре h.",
+      "targetLeftLatex": "\\htmlClass{sym-h}{h} =",
+      "tokens": [
+        { "id": "top", "latex": "2\\htmlClass{sym-sigma}{\\sigma}" },
+        { "id": "div", "latex": "\\div" },
+        { "id": "bot", "latex": "(\\htmlClass{sym-rho}{\\rho}\\htmlClass{sym-g}{g}\\htmlClass{sym-r}{r})" },
+        { "id": "mul", "latex": "\\cdot" }
+      ],
+      "validTokenSequences": [
+        ["top", "div", "bot"]
+      ],
+      "hint": "Раздели 2σ на произведение плотности ρ, g и радиуса капилляра r.",
+      "successMessage": "Верно! h = 2σ ÷ (ρgr).",
+      "variants": [
+        {
+          "id": "build-h",
+          "prompt": "Собери формулу высоты подъёма смачивающей жидкости в капилляре h.",
+          "targetLeftLatex": "\\htmlClass{sym-h}{h} =",
+          "tokens": [
+            { "id": "top", "latex": "2\\htmlClass{sym-sigma}{\\sigma}" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "bot", "latex": "(\\htmlClass{sym-rho}{\\rho}\\htmlClass{sym-g}{g}\\htmlClass{sym-r}{r})" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [
+            ["top", "div", "bot"]
+          ],
+          "hint": "Высота прямо пропорциональна σ и обратно пропорциональна ρ, g и r.",
+          "successMessage": "Верно! h = 2σ ÷ (ρgr)."
+        },
+        {
+          "id": "build-F",
+          "prompt": "Собери формулу силы поверхностного натяжения F.",
+          "targetLeftLatex": "\\htmlClass{sym-F}{F} =",
+          "tokens": [
+            { "id": "sigma", "latex": "\\htmlClass{sym-sigma}{\\sigma}", "symbolKey": "sigma" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "l", "latex": "\\htmlClass{sym-l}{l}", "symbolKey": "l" },
+            { "id": "div", "latex": "\\div" }
+          ],
+          "validTokenSequences": [
+            ["sigma", "mul", "l"],
+            ["l", "mul", "sigma"]
+          ],
+          "hint": "Умножь коэффициент поверхностного натяжения σ на длину границы l.",
+          "successMessage": "Точно! F = σ · l."
+        },
+        {
+          "id": "build-sigma",
+          "prompt": "Вырази коэффициент поверхностного натяжения σ через силу F и длину границы l.",
+          "targetLeftLatex": "\\htmlClass{sym-sigma}{\\sigma} =",
+          "tokens": [
+            { "id": "F", "latex": "\\htmlClass{sym-F}{F}", "symbolKey": "F" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "l", "latex": "\\htmlClass{sym-l}{l}", "symbolKey": "l" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [
+            ["F", "div", "l"]
+          ],
+          "hint": "Раздели силу натяжения F на длину границы l.",
+          "successMessage": "Отлично! σ = F ÷ l."
+        }
+      ]
+    },
+    {
+      "id": "mol06-task-1",
+      "type": "parametric_task",
+      "title": "Высота подъёма воды в капилляре",
+      "prompt": "Стеклянный капилляр внутренним радиусом r = {{r}} мм опустили в воду (σ = 0,073 Н/м, ρ = 1000 кг/м³, g = 9,81 м/с², полное смачивание θ = 0°). На какую высоту h поднимется вода? Ответ дай в миллиметрах (мм).",
+      "params": [
+        { "name": "r", "values": [0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0, 1.2] }
+      ],
+      "constants": {
+        "sigma": 0.073,
+        "rho": 1000,
+        "g": 9.81
+      },
+      "intermediates": [
+        { "id": "r_m", "expr": "r / 1000", "precision": 4 }
+      ],
+      "answerExpr": "((2 * sigma) / (rho * g * (r / 1000))) * 1000",
+      "tolerance": 0.8,
+      "precision": 1,
+      "unit": "мм",
+      "solutionSteps": [
+        {
+          "text": "Переведём радиус капилляра в метры: r = {{r}} мм = {{r_m}} м.",
+          "latex": "\\htmlClass{sym-h}{h} = \\frac{2\\htmlClass{sym-sigma}{\\sigma}}{\\htmlClass{sym-rho}{\\rho}\\htmlClass{sym-g}{g}\\htmlClass{sym-r}{r}}"
+        },
+        {
+          "text": "Подставим данные и переведём результат из метров обратно в миллиметры (×1000):",
+          "latex": "\\htmlClass{sym-h}{h} = \\frac{2 \\cdot 0{,}073}{1000 \\cdot 9{,}81 \\cdot {{r_m}}} \\cdot 1000 \\approx {{answer}}\\text{ мм}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "id": "astro-01",
+  "title": "Небесная сфера, фазы Луны и затмения",
+  "subtitle": "Эклиптика, кульминация светил, движение Луны и затмения",
+  "topic": "Астрономия",
+  "durationMinutes": 4,
+  "difficulty": "basic",
+  "symbols": {
+    "h": {
+      "name": "Высота в кульминации",
+      "unit": "°",
+      "color": "#22d3ee",
+      "hint": "Максимальная высота светила над южной точкой горизонта: h = 90° − φ + δ.",
+      "latex": "h"
+    },
+    "phi": {
+      "name": "Географическая широта",
+      "unit": "°",
+      "color": "#38bdf8",
+      "hint": "Широта места наблюдения (для северного полушария φ > 0).",
+      "latex": "\\varphi"
+    },
+    "delta": {
+      "name": "Склонение светила",
+      "unit": "°",
+      "color": "#fbbf24",
+      "hint": "Угловое расстояние светила от небесного экватора. Для Солнца: 0° в равноденствие, ±23,5° в солнцестояния.",
+      "latex": "\\delta"
+    },
+    "Sun": {
+      "name": "Солнце",
+      "unit": "источник",
+      "color": "#fbbf24",
+      "hint": "Параллельные солнечные лучи освещают половину Земли и половину Луны.",
+      "latex": "\\odot"
+    },
+    "Earth": {
+      "name": "Земля",
+      "unit": "планета",
+      "color": "#38bdf8",
+      "hint": "Наблюдатель смотрит на Луну с поверхности Земли.",
+      "latex": "\\oplus"
+    }
+  },
+  "cards": [
+    {
+      "id": "astro01-concept-1",
+      "type": "concept",
+      "title": "Небесная сфера, эклиптика и кульминация",
+      "body": "Наблюдателю кажется, что все звёзды, Солнце и планеты расположены на огромной небесной сфере. Видимый годовой путь Солнца по небу называется эклиптикой — она наклонена к небесному экватору на 23,5°, что и вызывает смену времён года.\n\nНаивысшее положение светила над горизонтом в течение суток называется верхней кульминацией. Для северного полушария высоту Солнца в полдень легко посчитать по широте φ и склонению δ.",
+      "formula": "\\htmlClass{sym-h}{h} = 90^\\circ - \\htmlClass{sym-phi}{\\varphi} + \\htmlClass{sym-delta}{\\delta}",
+      "formulaCaption": "Высота светила над горизонтом в верхней кульминации (южнее зенита)",
+      "callout": "В дни равноденствий δ = 0°, в летнее солнцестояние δ = +23,5°, в зимнее — δ = −23,5°."
+    },
+    {
+      "id": "astro01-concept-2",
+      "type": "concept",
+      "title": "Фазы Луны и затмения",
+      "body": "Полный цикл смены фаз Луны (синодический месяц) длится 29,5 суток. Луна всегда освещена Солнцем ровно наполовину, но с Земли мы видим разную долю её дневной стороны в зависимости от орбитального угла.\n\nПлоскость орбиты Луны наклонена к эклиптике примерно на 5°. Поэтому затмения случаются не каждый месяц, а лишь когда полнолуние или новолуние совпадает с прохождением Луны через узлы орбиты.",
+      "callout": "Лунное затмение происходит только в полнолуние (Земля между Солнцем и Луной), а солнечное — только в новолуние (Луна между Солнцем и Землёй)."
+    },
+    {
+      "id": "astro01-quiz-1",
+      "type": "intuition_quiz",
+      "title": "Когда возможно солнечное затмение?",
+      "question": "В какой фазе Луны может произойти солнечное затмение?",
+      "options": [
+        {
+          "id": "new-moon",
+          "label": "Только в новолуние",
+          "feedback": "Верно! Чтобы закрыть Солнце, Луна должна оказаться между Солнцем и Землёй — это и есть новолуние (угол 0°)."
+        },
+        {
+          "id": "full-moon",
+          "label": "Только в полнолуние",
+          "feedback": "В полнолуние Луна находится позади Земли и сама может попасть в земную тень (лунное затмение)."
+        },
+        {
+          "id": "first-quarter",
+          "label": "В первой четверти",
+          "feedback": "В четверти направление на Луну перпендикулярно лучам Солнца — тени не пересекаются."
+        }
+      ],
+      "correctOptionId": "new-moon"
+    },
+    {
+      "id": "astro01-sim-1",
+      "type": "interactive_sim",
+      "title": "Поймай полнолуние и лунное затмение",
+      "description": "Поворачивай орбитальный угол Луны и следи за врезкой «Вид с Земли» и конусом земной тени. Достигнув цели, нажми «Проверить».",
+      "sceneId": "orbital_phases",
+      "mode": "explore",
+      "controls": [
+        {
+          "id": "phase_angle",
+          "label": "Орбитальный угол",
+          "unit": "°",
+          "min": 0,
+          "max": 360,
+          "step": 15,
+          "default": 45,
+          "symbolKey": "delta"
+        }
+      ],
+      "liveOutputs": [
+        {
+          "id": "illum",
+          "label": "Освещено",
+          "unit": "%",
+          "expr": "((1 - cos(phase_angle * PI / 180)) / 2) * 100",
+          "precision": 0,
+          "symbolKey": "Sun"
+        },
+        {
+          "id": "angle_out",
+          "label": "Угол",
+          "unit": "°",
+          "expr": "phase_angle",
+          "precision": 0,
+          "symbolKey": "h"
+        },
+        {
+          "id": "dist_full",
+          "label": "До 180°",
+          "unit": "°",
+          "expr": "abs(phase_angle - 180)",
+          "precision": 0,
+          "symbolKey": "Earth"
+        }
+      ],
+      "goal": {
+        "prompt": "Выставь Луну в положение Полнолуния / узла лунного затмения (180° ± 10°).",
+        "expr": "abs(phase_angle - 180) <= 10",
+        "successMessage": "Точно! При угле 180° Луна полностью освещена (100%) и при попадании в узел орбиты проходит через тень Земли."
+      }
+    },
+    {
+      "id": "astro01-builder-1",
+      "type": "formula_builder",
+      "title": "Собери формулу кульминации",
+      "prompt": "Собери формулу высоты светила h в верхней кульминации.",
+      "targetLeftLatex": "\\htmlClass{sym-h}{h} =",
+      "tokens": [
+        { "id": "right", "latex": "90^\\circ" },
+        { "id": "minus", "latex": "-" },
+        { "id": "phi", "latex": "\\htmlClass{sym-phi}{\\varphi}", "symbolKey": "phi" },
+        { "id": "plus", "latex": "+" },
+        { "id": "delta", "latex": "\\htmlClass{sym-delta}{\\delta}", "symbolKey": "delta" }
+      ],
+      "validTokenSequences": [
+        ["right", "minus", "phi", "plus", "delta"],
+        ["right", "plus", "delta", "minus", "phi"]
+      ],
+      "hint": "Из 90° вычти широту места φ и прибавь склонение светила δ.",
+      "successMessage": "Верно! h = 90° − φ + δ.",
+      "variants": [
+        {
+          "id": "build-h",
+          "prompt": "Собери формулу высоты светила h в верхней кульминации.",
+          "targetLeftLatex": "\\htmlClass{sym-h}{h} =",
+          "tokens": [
+            { "id": "right", "latex": "90^\\circ" },
+            { "id": "minus", "latex": "-" },
+            { "id": "phi", "latex": "\\htmlClass{sym-phi}{\\varphi}", "symbolKey": "phi" },
+            { "id": "plus", "latex": "+" },
+            { "id": "delta", "latex": "\\htmlClass{sym-delta}{\\delta}", "symbolKey": "delta" }
+          ],
+          "validTokenSequences": [
+            ["right", "minus", "phi", "plus", "delta"],
+            ["right", "plus", "delta", "minus", "phi"]
+          ],
+          "hint": "Из 90° вычти широту φ и прибавь склонение δ.",
+          "successMessage": "Верно! h = 90° − φ + δ."
+        },
+        {
+          "id": "build-phi",
+          "prompt": "Вырази географическую широту φ через h и склонение δ.",
+          "targetLeftLatex": "\\htmlClass{sym-phi}{\\varphi} =",
+          "tokens": [
+            { "id": "right", "latex": "90^\\circ" },
+            { "id": "minus", "latex": "-" },
+            { "id": "h", "latex": "\\htmlClass{sym-h}{h}", "symbolKey": "h" },
+            { "id": "plus", "latex": "+" },
+            { "id": "delta", "latex": "\\htmlClass{sym-delta}{\\delta}", "symbolKey": "delta" }
+          ],
+          "validTokenSequences": [
+            ["right", "minus", "h", "plus", "delta"],
+            ["right", "plus", "delta", "minus", "h"]
+          ],
+          "hint": "Поменяй местами h и φ в формуле кульминации.",
+          "successMessage": "Точно! φ = 90° − h + δ."
+        }
+      ]
+    },
+    {
+      "id": "astro01-task-1",
+      "type": "parametric_task",
+      "title": "Высота Солнца в полдень",
+      "prompt": "На широте φ = {{phi}}° с. ш. склонение Солнца равно δ = {{delta}}°. Найди высоту Солнца h над горизонтом в истинный полдень (в градусах).",
+      "params": [
+        { "name": "phi", "values": [40, 50, 60] },
+        { "name": "delta", "values": [-23.5, 0, 23.5] }
+      ],
+      "intermediates": [
+        { "id": "base", "expr": "90 - phi", "precision": 0 }
+      ],
+      "answerExpr": "90 - phi + delta",
+      "tolerance": 0.2,
+      "precision": 1,
+      "unit": "°",
+      "solutionSteps": [
+        {
+          "text": "Вычислим высоту небесного экватора над югом: 90° − {{phi}}° = {{base}}°.",
+          "latex": "\\htmlClass{sym-h}{h} = 90^\\circ - \\htmlClass{sym-phi}{\\varphi} + \\htmlClass{sym-delta}{\\delta}"
+        },
+        {
+          "text": "Прибавим склонение Солнца δ = {{delta}}°:",
+          "latex": "\\htmlClass{sym-h}{h} = {{base}}^\\circ + ({{delta}}^\\circ) = {{answer}}^\\circ"
+        }
+      ]
+    }
+  ]
+}

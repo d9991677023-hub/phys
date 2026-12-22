@@ -31,10 +31,16 @@ export const CatalogLessonSchema = z
     prerequisites: z.array(CatalogIdSchema),
     file: z.string().min(1).nullable(),
   })
-  .refine((lesson) => lesson.status !== 'available' || lesson.file !== null, {
-    message: 'У урока со status="available" должен быть указан file',
-    path: ['file'],
-  })
+  .refine(
+    (lesson) =>
+      lesson.status !== 'available' ||
+      lesson.kind === 'final_exam' ||
+      lesson.file !== null,
+    {
+      message: 'У урока со status="available" должен быть указан file',
+      path: ['file'],
+    },
+  )
   .refine((lesson) => lesson.file === null || lesson.file === `${lesson.id}.json`, {
     message:
       'file должен называться `${id}.json`: плеер и SRS загружают урок по его ID',

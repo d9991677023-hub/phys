@@ -1,0 +1,224 @@
+{
+  "id": "opt-01",
+  "title": "Прямолинейное распространение света, тень и полутень",
+  "subtitle": "Световой луч, точечный и протяжённый источник, камера-обскура",
+  "topic": "Оптика",
+  "durationMinutes": 3,
+  "difficulty": "basic",
+  "symbols": {
+    "H": {
+      "name": "Высота тени",
+      "unit": "м",
+      "color": "#c084fc",
+      "hint": "Размер полной тени предмета на экране: H = h · (L / l).",
+      "latex": "H"
+    },
+    "h": {
+      "name": "Высота препятствия",
+      "unit": "м",
+      "color": "#38bdf8",
+      "hint": "Высота непрозрачного предмета, отбрасывающего тень.",
+      "latex": "h"
+    },
+    "L": {
+      "name": "Расстояние до экрана",
+      "unit": "м",
+      "color": "#fbbf24",
+      "hint": "Полное расстояние от точечного источника света до экрана.",
+      "latex": "L"
+    },
+    "l": {
+      "name": "Расстояние до предмета",
+      "unit": "м",
+      "color": "#34d399",
+      "hint": "Расстояние от источника света до непрозрачного препятствия.",
+      "latex": "l"
+    }
+  },
+  "cards": [
+    {
+      "id": "opt01-concept-1",
+      "type": "concept",
+      "title": "Световой луч, тень и полутень",
+      "body": "В однородной прозрачной среде свет распространяется прямолинейно — вдоль воображаемых линий, называемых световыми лучами.\n\nЕсли источник точечный (очень маленький), за непрозрачным телом образуется чёткая полная тень. Если же источник протяжённый (как Солнце или лампа с абажуром), вокруг полной тени возникает полутень — зона, освещённая лишь частью источника.\n\nНа этом же законе работает камера-обскура: лучи от верха и низа предмета пересекаются в крошечном отверстии и дают на экране перевёрнутое действительное изображение.",
+      "formula": "\\frac{\\htmlClass{sym-H}{H}}{\\htmlClass{sym-h}{h}} = \\frac{\\htmlClass{sym-L}{L}}{\\htmlClass{sym-l}{l}} \\;\\Rightarrow\\; \\htmlClass{sym-H}{H} = \\htmlClass{sym-h}{h} \\cdot \\frac{\\htmlClass{sym-L}{L}}{\\htmlClass{sym-l}{l}}",
+      "formulaCaption": "Закон подобия треугольников для расчёта высоты тени от точечного источника",
+      "callout": "Солнечные и лунные затмения — наглядный космический пример полной тени и полутени."
+    },
+    {
+      "id": "opt01-quiz-1",
+      "type": "intuition_quiz",
+      "title": "Изображение в камере-обскуре",
+      "question": "Какое изображение предмета получается на задней стенке камеры-обскуры с малым отверстием?",
+      "options": [
+        {
+          "id": "real-inverted",
+          "label": "Действительное и перевёрнутое",
+          "feedback": "Верно! Луч от верхней точки предмета проходит через отверстие прямо вниз, а от нижней — вверх, поэтому изображение переворачивается."
+        },
+        {
+          "id": "upright",
+          "label": "Прямое и мнимое",
+          "feedback": "Нет, лучи физически пересекаются внутри отверстия и попадают на экран, образуя действительное перевёрнутое изображение."
+        },
+        {
+          "id": "no-image",
+          "label": "Только равномерное световое пятно",
+          "feedback": "Равномерное пятно получается при слишком большом отверстии; малое отверстие строит чёткий перевёрнутый силуэт."
+        }
+      ],
+      "correctOptionId": "real-inverted"
+    },
+    {
+      "id": "opt01-sim-1",
+      "type": "interactive_sim",
+      "title": "Получи чёткую тень 2,0 м без полутени",
+      "description": "Расстояние до экрана L = 4,0 м, высота препятствия h = 1,0 м. Убери полутень (сделай источник точечным) и подбери расстояние l до препятствия. Достигнув цели, нажми «Проверить».",
+      "sceneId": "shadow_optics",
+      "mode": "explore",
+      "initialParams": {
+        "h_obj": 1.0,
+        "L": 4.0
+      },
+      "controls": [
+        {
+          "id": "source_size",
+          "label": "Размер источника",
+          "unit": "м",
+          "min": 0,
+          "max": 1.0,
+          "step": 0.2,
+          "default": 0.4,
+          "symbolKey": "L"
+        },
+        {
+          "id": "x_obj",
+          "label": "Расстояние до предмета l",
+          "unit": "м",
+          "min": 1.0,
+          "max": 3.0,
+          "step": 0.25,
+          "default": 1.5,
+          "symbolKey": "l"
+        }
+      ],
+      "liveOutputs": [
+        {
+          "id": "H_umbra",
+          "label": "Полная тень",
+          "unit": "м",
+          "expr": "source_size + (h_obj - source_size) * (L / x_obj)",
+          "precision": 2,
+          "symbolKey": "H"
+        },
+        {
+          "id": "src_out",
+          "label": "Источник",
+          "unit": "м",
+          "expr": "source_size",
+          "precision": 1,
+          "symbolKey": "L"
+        },
+        {
+          "id": "l_out",
+          "label": "До предмета l",
+          "unit": "м",
+          "expr": "x_obj",
+          "precision": 2,
+          "symbolKey": "l"
+        }
+      ],
+      "goal": {
+        "prompt": "Сделай источник точечным (0 м) и получи полную тень высотой H = 2,0 м (±0,15 м).",
+        "expr": "source_size <= 0.01 and abs(H_umbra - 2.0) <= 0.15",
+        "successMessage": "Точно! При точечном источнике полутень исчезает, а при l = 2,0 м (середина до экрана) тень ровно вдвое выше предмета: H = 2,0 м."
+      }
+    },
+    {
+      "id": "opt01-builder-1",
+      "type": "formula_builder",
+      "title": "Собери формулу подобия треугольников",
+      "prompt": "Собери формулу высоты тени H от точечного источника света.",
+      "targetLeftLatex": "\\htmlClass{sym-H}{H} =",
+      "tokens": [
+        { "id": "h", "latex": "\\htmlClass{sym-h}{h}", "symbolKey": "h" },
+        { "id": "mul", "latex": "\\cdot" },
+        { "id": "L", "latex": "\\htmlClass{sym-L}{L}", "symbolKey": "L" },
+        { "id": "div", "latex": "\\div" },
+        { "id": "l", "latex": "\\htmlClass{sym-l}{l}", "symbolKey": "l" }
+      ],
+      "validTokenSequences": [
+        ["h", "mul", "L", "div", "l"],
+        ["L", "mul", "h", "div", "l"]
+      ],
+      "hint": "Умножь высоту предмета h на отношение L / l.",
+      "successMessage": "Верно! H = h · L ÷ l.",
+      "variants": [
+        {
+          "id": "build-H",
+          "prompt": "Вырази высоту тени H через h, L и l.",
+          "targetLeftLatex": "\\htmlClass{sym-H}{H} =",
+          "tokens": [
+            { "id": "h", "latex": "\\htmlClass{sym-h}{h}", "symbolKey": "h" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "L", "latex": "\\htmlClass{sym-L}{L}", "symbolKey": "L" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "l", "latex": "\\htmlClass{sym-l}{l}", "symbolKey": "l" }
+          ],
+          "validTokenSequences": [
+            ["h", "mul", "L", "div", "l"],
+            ["L", "mul", "h", "div", "l"]
+          ],
+          "hint": "Во сколько раз экран дальше предмета (L/l), во столько раз тень выше h.",
+          "successMessage": "Верно! H = h · L ÷ l."
+        },
+        {
+          "id": "build-h",
+          "prompt": "Вырази высоту предмета h через высоту тени H, l и L.",
+          "targetLeftLatex": "\\htmlClass{sym-h}{h} =",
+          "tokens": [
+            { "id": "H", "latex": "\\htmlClass{sym-H}{H}", "symbolKey": "H" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "l", "latex": "\\htmlClass{sym-l}{l}", "symbolKey": "l" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "L", "latex": "\\htmlClass{sym-L}{L}", "symbolKey": "L" }
+          ],
+          "validTokenSequences": [
+            ["H", "mul", "l", "div", "L"],
+            ["l", "mul", "H", "div", "L"]
+          ],
+          "hint": "Умножь высоту тени H на отношение l / L.",
+          "successMessage": "Точно! h = H · l ÷ L."
+        }
+      ]
+    },
+    {
+      "id": "opt01-task-1",
+      "type": "parametric_task",
+      "title": "Высота тени по подобию треугольников",
+      "prompt": "Точечный фонарь освещает щит высотой h = {{h}} м, стоящий на расстоянии l = {{l}} м от него. Экран находится на расстоянии L = {{L}} м от фонаря. Найди высоту тени H на экране в метрах (м).",
+      "params": [
+        { "name": "h", "values": [1.5, 2, 3] },
+        { "name": "l", "values": [1, 2] },
+        { "name": "L", "values": [4, 6, 8] }
+      ],
+      "intermediates": [
+        { "id": "ratio", "expr": "L / l", "precision": 1 }
+      ],
+      "answerExpr": "h * (L / l)",
+      "tolerance": 0.1,
+      "precision": 1,
+      "unit": "м",
+      "solutionSteps": [
+        {
+          "text": "Найдём коэффициент подобия: L / l = {{L}} / {{l}} = {{ratio}}.",
+          "latex": "\\htmlClass{sym-H}{H} = \\htmlClass{sym-h}{h} \\cdot \\frac{\\htmlClass{sym-L}{L}}{\\htmlClass{sym-l}{l}}"
+        },
+        {
+          "text": "Умножим высоту предмета на коэффициент подобия:",
+          "latex": "\\htmlClass{sym-H}{H} = {{h}} \\cdot {{ratio}} = {{answer}}\\text{ м}"
+        }
+      ]
+    }
+  ]
+}

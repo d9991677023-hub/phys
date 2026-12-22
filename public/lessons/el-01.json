@@ -1,0 +1,284 @@
+{
+  "id": "el-01",
+  "title": "Заряд, электризация и закон Кулона",
+  "subtitle": "Квантование и сохранение заряда, сила взаимодействия зарядов",
+  "topic": "Электростатика",
+  "durationMinutes": 4,
+  "difficulty": "basic",
+  "symbols": {
+    "q": {
+      "name": "Электрический заряд",
+      "unit": "Кл (или мкКл)",
+      "color": "#fb7185",
+      "hint": "Фундаментальное свойство частиц, определяющее силу их электромагнитного взаимодействия.",
+      "latex": "q"
+    },
+    "q1": {
+      "name": "Первый заряд",
+      "unit": "мкКл",
+      "color": "#fb7185",
+      "hint": "Величина и знак первого точечного заряда (1 мкКл = 10⁻⁶ Кл).",
+      "latex": "q_1"
+    },
+    "q2": {
+      "name": "Второй заряд",
+      "unit": "мкКл",
+      "color": "#38bdf8",
+      "hint": "Величина и знак второго точечного заряда.",
+      "latex": "q_2"
+    },
+    "n": {
+      "name": "Число элементарных зарядов",
+      "unit": "шт.",
+      "color": "#c084fc",
+      "hint": "Целое число избыточных или недостающих электронов.",
+      "latex": "n"
+    },
+    "e": {
+      "name": "Элементарный заряд",
+      "unit": "Кл",
+      "color": "#22d3ee",
+      "hint": "Минимальный свободный заряд в природе: e ≈ 1,6·10⁻¹⁹ Кл.",
+      "latex": "e"
+    },
+    "k": {
+      "name": "Коэффициент Кулона",
+      "unit": "Н·м²/Кл²",
+      "color": "#94a3b8",
+      "hint": "Электрическая постоянная закона Кулона в вакууме: k = 9·10⁹ Н·м²/Кл².",
+      "latex": "k"
+    },
+    "r": {
+      "name": "Расстояние между зарядами",
+      "unit": "м",
+      "color": "#34d399",
+      "hint": "Расстояние между центрами двух точечных зарядов.",
+      "latex": "r"
+    },
+    "F": {
+      "name": "Сила Кулона",
+      "unit": "Н",
+      "color": "#fbbf24",
+      "hint": "Сила электростатического притяжения или отталкивания между зарядами.",
+      "latex": "F"
+    }
+  },
+  "cards": [
+    {
+      "id": "el01-concept-1",
+      "type": "concept",
+      "title": "Электрический заряд и закон сохранения",
+      "body": "В природе существует два вида зарядов: положительные (+) и отрицательные (−). Одноимённые заряды отталкиваются, разноимённые — притягиваются.\n\nЗаряд дискретен (квантован): любой заряд тела равен целому числу элементарных зарядов e ≈ 1,6·10⁻¹⁹ Кл. В замкнутой системе при электризации трением или контактом заряды лишь перераспределяются, а их алгебраическая сумма остаётся постоянной.",
+      "formula": "\\htmlClass{sym-q}{q} = \\htmlClass{sym-n}{n} \\cdot \\htmlClass{sym-e}{e}, \\qquad \\sum \\htmlClass{sym-q}{q_i} = \\text{const}",
+      "formulaCaption": "Квантование и закон сохранения электрического заряда",
+      "callout": "При электризации переходят именно электроны, а положительные ядра остаются в кристаллической решётке."
+    },
+    {
+      "id": "el01-concept-2",
+      "type": "concept",
+      "title": "Закон Кулона",
+      "body": "Сила электростатического взаимодействия двух неподвижных точечных зарядов в вакууме прямо пропорциональна произведению модулей их зарядов и обратно пропорциональна квадрату расстояния между ними.\n\nКоэффициент пропорциональности равен k ≈ 9·10⁹ Н·м²/Кл². Силы всегда направлены вдоль прямой, соединяющей заряды, и равны по модулю (3-й закон Ньютона).",
+      "formula": "\\htmlClass{sym-F}{F} = \\htmlClass{sym-k}{k} \\cdot \\frac{|\\htmlClass{sym-q1}{q_1} \\htmlClass{sym-q2}{q_2}|}{\\htmlClass{sym-r}{r}^2}",
+      "formulaCaption": "Модуль силы взаимодействия двух точечных зарядов в вакууме",
+      "callout": "1 мкКл (микрокулон) = 10⁻⁶ Кл, а 1 нКл (нанокулон) = 10⁻⁹ Кл."
+    },
+    {
+      "id": "el01-quiz-1",
+      "type": "intuition_quiz",
+      "title": "Расстояние увеличили в 3 раза",
+      "question": "Как изменится сила взаимодействия двух точечных зарядов, если расстояние r между ними увеличить в 3 раза?",
+      "formula": "\\htmlClass{sym-F}{F} = \\htmlClass{sym-k}{k} \\cdot \\frac{|\\htmlClass{sym-q1}{q_1} \\htmlClass{sym-q2}{q_2}|}{\\htmlClass{sym-r}{r}^2}",
+      "options": [
+        {
+          "id": "div-9",
+          "label": "Уменьшится в 9 раз",
+          "feedback": "Верно! Расстояние стоит в знаменателе в квадрате: (3r)² = 9r², поэтому сила падает в 9 раз."
+        },
+        {
+          "id": "div-3",
+          "label": "Уменьшится в 3 раза",
+          "feedback": "Нет, закон Кулона — это закон обратных квадратов, а не первой степени расстояния."
+        },
+        {
+          "id": "mul-9",
+          "label": "Увеличится в 9 раз",
+          "feedback": "При удалении зарядов взаимодействие ослабевает, а не усиливается."
+        }
+      ],
+      "correctOptionId": "div-9"
+    },
+    {
+      "id": "el01-sim-1",
+      "type": "interactive_sim",
+      "title": "Подбери силу Кулона 1,6 Н",
+      "description": "Первый заряд зафиксирован: q₁ = +4 мкКл. Меняй величину и знак заряда q₂ и расстояние r, наблюдай за сменой притяжения/отталкивания и длиной векторов сил. Достигнув цели, нажми «Проверить».",
+      "sceneId": "electrostatics_2d",
+      "mode": "explore",
+      "visualOptions": {
+        "mode": "coulomb"
+      },
+      "initialParams": {
+        "q1": 4
+      },
+      "controls": [
+        {
+          "id": "q2",
+          "label": "Заряд q₂",
+          "unit": "мкКл",
+          "min": -10,
+          "max": 10,
+          "step": 1,
+          "default": -2,
+          "symbolKey": "q2"
+        },
+        {
+          "id": "r",
+          "label": "Расстояние r",
+          "unit": "м",
+          "min": 0.1,
+          "max": 0.6,
+          "step": 0.05,
+          "default": 0.3,
+          "symbolKey": "r"
+        }
+      ],
+      "liveOutputs": [
+        {
+          "id": "F",
+          "label": "Сила F",
+          "unit": "Н",
+          "expr": "(0.009 * abs(q1 * q2)) / (r * r)",
+          "precision": 2,
+          "symbolKey": "F"
+        },
+        {
+          "id": "q1_out",
+          "label": "Заряд q₁",
+          "unit": "мкКл",
+          "expr": "q1",
+          "precision": 0,
+          "symbolKey": "q1"
+        },
+        {
+          "id": "q2_out",
+          "label": "Заряд q₂",
+          "unit": "мкКл",
+          "expr": "q2",
+          "precision": 0,
+          "symbolKey": "q2"
+        }
+      ],
+      "goal": {
+        "prompt": "Подбери заряд q₂ и расстояние r так, чтобы модуль силы взаимодействия составил F = 1,6 Н (±0,15 Н).",
+        "expr": "abs(F - 1.6) <= 0.15",
+        "successMessage": "Точно! Например, при |q₂| = 4 мкКл и r = 0,30 м сила Кулона равна ровно 1,60 Н."
+      }
+    },
+    {
+      "id": "el01-builder-1",
+      "type": "formula_builder",
+      "title": "Собери закон Кулона",
+      "prompt": "Собери формулу силы Кулона F через k, произведение зарядов |q₁q₂| и r².",
+      "targetLeftLatex": "\\htmlClass{sym-F}{F} =",
+      "tokens": [
+        { "id": "k", "latex": "\\htmlClass{sym-k}{k}", "symbolKey": "k" },
+        { "id": "mul", "latex": "\\cdot" },
+        { "id": "qq", "latex": "|\\htmlClass{sym-q1}{q_1}\\htmlClass{sym-q2}{q_2}|" },
+        { "id": "div", "latex": "\\div" },
+        { "id": "r2", "latex": "\\htmlClass{sym-r}{r}^2", "symbolKey": "r" }
+      ],
+      "validTokenSequences": [
+        ["k", "mul", "qq", "div", "r2"],
+        ["qq", "mul", "k", "div", "r2"]
+      ],
+      "hint": "Умножь k на |q₁q₂| и раздели на квадрат расстояния r².",
+      "successMessage": "Верно! F = k · |q₁q₂| ÷ r².",
+      "variants": [
+        {
+          "id": "build-F",
+          "prompt": "Собери формулу силы Кулона F.",
+          "targetLeftLatex": "\\htmlClass{sym-F}{F} =",
+          "tokens": [
+            { "id": "k", "latex": "\\htmlClass{sym-k}{k}", "symbolKey": "k" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "qq", "latex": "|\\htmlClass{sym-q1}{q_1}\\htmlClass{sym-q2}{q_2}|" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "r2", "latex": "\\htmlClass{sym-r}{r}^2", "symbolKey": "r" }
+          ],
+          "validTokenSequences": [
+            ["k", "mul", "qq", "div", "r2"],
+            ["qq", "mul", "k", "div", "r2"]
+          ],
+          "hint": "Сила пропорциональна k и |q₁q₂| и обратно пропорциональна r².",
+          "successMessage": "Верно! F = k · |q₁q₂| ÷ r²."
+        },
+        {
+          "id": "build-q",
+          "prompt": "Собери формулу квантования электрического заряда q.",
+          "targetLeftLatex": "\\htmlClass{sym-q}{q} =",
+          "tokens": [
+            { "id": "n", "latex": "\\htmlClass{sym-n}{n}", "symbolKey": "n" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "e", "latex": "\\htmlClass{sym-e}{e}", "symbolKey": "e" },
+            { "id": "div", "latex": "\\div" }
+          ],
+          "validTokenSequences": [
+            ["n", "mul", "e"],
+            ["e", "mul", "n"]
+          ],
+          "hint": "Умножь число электронов n на элементарный заряд e.",
+          "successMessage": "Точно! q = n · e."
+        },
+        {
+          "id": "build-r2",
+          "prompt": "Вырази квадрат расстояния r² из закона Кулона.",
+          "targetLeftLatex": "\\htmlClass{sym-r}{r}^2 =",
+          "tokens": [
+            { "id": "k", "latex": "\\htmlClass{sym-k}{k}", "symbolKey": "k" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "qq", "latex": "|\\htmlClass{sym-q1}{q_1}\\htmlClass{sym-q2}{q_2}|" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "F", "latex": "\\htmlClass{sym-F}{F}", "symbolKey": "F" }
+          ],
+          "validTokenSequences": [
+            ["k", "mul", "qq", "div", "F"],
+            ["qq", "mul", "k", "div", "F"]
+          ],
+          "hint": "Поменяй местами F и r² в формуле закона Кулона.",
+          "successMessage": "Отлично! r² = k · |q₁q₂| ÷ F."
+        }
+      ]
+    },
+    {
+      "id": "el01-task-1",
+      "type": "parametric_task",
+      "title": "Расчёт силы Кулона",
+      "prompt": "Два точечных заряда q₁ = {{q1}} мкКл и q₂ = {{q2}} мкКл находятся в вакууме на расстоянии r = {{r}} м. Найди силу их взаимодействия F в ньютонах (k = 9·10⁹ Н·м²/Кл²).",
+      "params": [
+        { "name": "q1", "values": [2, 4, 6] },
+        { "name": "q2", "values": [3, 5] },
+        { "name": "r", "values": [0.1, 0.2, 0.3] }
+      ],
+      "constants": {
+        "k": 9000000000
+      },
+      "intermediates": [
+        { "id": "r_sq", "expr": "r * r", "precision": 2 }
+      ],
+      "answerExpr": "(0.009 * q1 * q2) / (r * r)",
+      "tolerance": 0.15,
+      "precision": 2,
+      "unit": "Н",
+      "solutionSteps": [
+        {
+          "text": "Переведём заряды из мкКл в Кл (×10⁻⁶): 9·10⁹ · 10⁻⁶ · 10⁻⁶ = 9·10⁻³ = 0,009. Вычислим r² = {{r}}² = {{r_sq}} м².",
+          "latex": "\\htmlClass{sym-F}{F} = \\htmlClass{sym-k}{k} \\cdot \\frac{|\\htmlClass{sym-q1}{q_1} \\htmlClass{sym-q2}{q_2}|}{\\htmlClass{sym-r}{r}^2}"
+        },
+        {
+          "text": "Подставим значения и найдём силу:",
+          "latex": "\\htmlClass{sym-F}{F} = \\frac{0{,}009 \\cdot {{q1}} \\cdot {{q2}}}{{{r_sq}}} = {{answer}}\\text{ Н}"
+        }
+      ]
+    }
+  ]
+}

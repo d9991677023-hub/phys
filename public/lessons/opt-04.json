@@ -1,0 +1,246 @@
+{
+  "id": "opt-04",
+  "title": "Тонкие линзы и оптические системы",
+  "subtitle": "Формула тонкой линзы, оптическая сила D, увеличение и аберрации",
+  "topic": "Оптика",
+  "durationMinutes": 5,
+  "difficulty": "basic",
+  "symbols": {
+    "F": {
+      "name": "Фокусное расстояние",
+      "unit": "см (или м)",
+      "color": "#38bdf8",
+      "hint": "Положительно для собирающей линзы и отрицательно для рассеивающей.",
+      "latex": "F"
+    },
+    "D": {
+      "name": "Оптическая сила линзы",
+      "unit": "дптр",
+      "color": "#fbbf24",
+      "hint": "Величина, обратная фокусному расстоянию (в метрах): D = 1 / F.",
+      "latex": "D"
+    },
+    "d": {
+      "name": "Расстояние до предмета",
+      "unit": "см (или м)",
+      "color": "#34d399",
+      "hint": "Расстояние от предмета до оптического центра тонкой линзы.",
+      "latex": "d"
+    },
+    "f": {
+      "name": "Расстояние до изображения",
+      "unit": "см (или м)",
+      "color": "#c084fc",
+      "hint": "При f > 0 изображение действительное, при f < 0 — мнимое (с той же стороны, что предмет).",
+      "latex": "f"
+    },
+    "Gamma": {
+      "name": "Линейное увеличение",
+      "unit": "×",
+      "color": "#fb7185",
+      "hint": "Отношение высоты изображения к высоте предмета: Γ = |f / d|.",
+      "latex": "\\Gamma"
+    }
+  },
+  "cards": [
+    {
+      "id": "opt04-concept-1",
+      "type": "concept",
+      "title": "Собирающие линзы и формула тонкой линзы",
+      "body": "Собирающая линза (выпуклая) фокусирует параллельные лучи в действительный фокус (F > 0), а рассеивающая (вогнутая) расходится так, будто лучи выходят из мнимого фокуса (F < 0).\n\nСпособность линзы преломлять лучи описывает оптическая сила D = 1/F (в диоптриях, дптр, при F в метрах). Связь между F, расстоянием до предмета d и до изображения f задаёт формула тонкой линзы.",
+      "formula": "\\htmlClass{sym-D}{D} = \\frac{1}{\\htmlClass{sym-F}{F}}, \\qquad \\frac{1}{\\htmlClass{sym-F}{F}} = \\frac{1}{\\htmlClass{sym-d}{d}} + \\frac{1}{\\htmlClass{sym-f}{f}}",
+      "formulaCaption": "Оптическая сила и основная формула тонкой линзы",
+      "callout": "При расчёте в диоптриях обязательно переводи фокусное расстояние в метры (15 см = 0,15 м)."
+    },
+    {
+      "id": "opt04-concept-2",
+      "type": "concept",
+      "title": "Увеличение и аберрации линз",
+      "body": "Линейное увеличение Γ показывает, во сколько раз изображение больше или меньше самого предмета: при d = 2F изображение действительное, перевёрнутое и в натуральную величину (Γ = 1). Если же предмет ближе фокуса (d < F), собирающая линза работает как лупа.\n\nРеальные линзы имеют искажения — аберрации: сферическую (краевые лучи фокусируются ближе центральных) и хроматическую (синие и красные лучи преломляются по-разному).",
+      "formula": "\\htmlClass{sym-Gamma}{\\Gamma} = \\left|\\frac{\\htmlClass{sym-f}{f}}{\\htmlClass{sym-d}{d}}\\right|",
+      "formulaCaption": "Линейное увеличение тонкой линзы",
+      "callout": "Чтобы уменьшить хроматическую аберрацию, в объективах склеивают несколько линз из разных сортов стекла."
+    },
+    {
+      "id": "opt04-quiz-1",
+      "type": "intuition_quiz",
+      "title": "Принцип работы лупы (d < F)",
+      "question": "Какое изображение даёт собирающая линза, если предмет расположен ближе её фокуса (d < F)?",
+      "formula": "\\frac{1}{\\htmlClass{sym-f}{f}} = \\frac{1}{\\htmlClass{sym-F}{F}} - \\frac{1}{\\htmlClass{sym-d}{d}} < 0",
+      "options": [
+        {
+          "id": "virtual-upright",
+          "label": "Мнимое, прямое и увеличенное",
+          "feedback": "Верно! При d < F лучи после линзы расходятся, а их продолжения пересекаются с той же стороны, образуя увеличенное прямое мнимое изображение — так работает лупа."
+        },
+        {
+          "id": "real-inverted",
+          "label": "Действительное, перевёрнутое и уменьшенное",
+          "feedback": "Такое изображение получается только при большом удалении предмета (d > 2F)."
+        },
+        {
+          "id": "same-size",
+          "label": "Действительное в натуральную величину",
+          "feedback": "Изображение в натуральную величину формируется строго в двойном фокусе (d = 2F)."
+        }
+      ],
+      "correctOptionId": "virtual-upright"
+    },
+    {
+      "id": "opt04-sim-1",
+      "type": "interactive_sim",
+      "title": "Получи изображение в натуральную величину",
+      "description": "Фокусное расстояние собирающей линзы F = 15 см. Перемещай предмет d, наблюдай за ходом двух лучей и размером изображения. Достигнув цели, нажми «Проверить».",
+      "sceneId": "thin_lens",
+      "mode": "explore",
+      "visualOptions": {
+        "mode": "single_lens"
+      },
+      "initialParams": {
+        "F": 15,
+        "h_obj": 8
+      },
+      "controls": [
+        {
+          "id": "d",
+          "label": "Расстояние до предмета d",
+          "unit": "см",
+          "min": 20,
+          "max": 60,
+          "step": 2,
+          "default": 46,
+          "symbolKey": "d"
+        }
+      ],
+      "liveOutputs": [
+        {
+          "id": "f",
+          "label": "Изображение f",
+          "unit": "см",
+          "expr": "(d * F) / (d - F)",
+          "precision": 1,
+          "symbolKey": "f"
+        },
+        {
+          "id": "gamma",
+          "label": "Увеличение Γ",
+          "unit": "×",
+          "expr": "abs(f / d)",
+          "precision": 2,
+          "symbolKey": "Gamma"
+        },
+        {
+          "id": "D_dptr",
+          "label": "Сила D",
+          "unit": "дптр",
+          "expr": "100 / F",
+          "precision": 1,
+          "symbolKey": "D"
+        }
+      ],
+      "goal": {
+        "prompt": "Поставь предмет так, чтобы получить действительное изображение в натуральную величину (Γ = 1,00 ± 0,08).",
+        "expr": "abs(gamma - 1) <= 0.08",
+        "successMessage": "Точно! В двойном фокусе (d = 2F = 30 см) изображение тоже формируется на f = 30 см и имеет увеличение Γ = 1,00."
+      }
+    },
+    {
+      "id": "opt04-builder-1",
+      "type": "formula_builder",
+      "title": "Собери формулы тонкой линзы",
+      "prompt": "Собери формулу тонкой линзы для 1/F через 1/d и 1/f.",
+      "targetLeftLatex": "\\frac{1}{\\htmlClass{sym-F}{F}} =",
+      "tokens": [
+        { "id": "invd", "latex": "\\frac{1}{\\htmlClass{sym-d}{d}}" },
+        { "id": "plus", "latex": "+" },
+        { "id": "minus", "latex": "-" },
+        { "id": "invf", "latex": "\\frac{1}{\\htmlClass{sym-f}{f}}" }
+      ],
+      "validTokenSequences": [
+        ["invd", "plus", "invf"],
+        ["invf", "plus", "invd"]
+      ],
+      "hint": "Сложи обратные расстояния 1/d и 1/f.",
+      "successMessage": "Верно! 1/F = 1/d + 1/f.",
+      "variants": [
+        {
+          "id": "build-lens",
+          "prompt": "Собери формулу тонкой линзы для 1/F.",
+          "targetLeftLatex": "\\frac{1}{\\htmlClass{sym-F}{F}} =",
+          "tokens": [
+            { "id": "invd", "latex": "\\frac{1}{\\htmlClass{sym-d}{d}}" },
+            { "id": "plus", "latex": "+" },
+            { "id": "minus", "latex": "-" },
+            { "id": "invf", "latex": "\\frac{1}{\\htmlClass{sym-f}{f}}" }
+          ],
+          "validTokenSequences": [
+            ["invd", "plus", "invf"],
+            ["invf", "plus", "invd"]
+          ],
+          "hint": "Сумма 1/d и 1/f равна 1/F.",
+          "successMessage": "Верно! 1/F = 1/d + 1/f."
+        },
+        {
+          "id": "build-D",
+          "prompt": "Собери формулу оптической силы линзы D.",
+          "targetLeftLatex": "\\htmlClass{sym-D}{D} =",
+          "tokens": [
+            { "id": "one", "latex": "1" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "F", "latex": "\\htmlClass{sym-F}{F}", "symbolKey": "F" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [
+            ["one", "div", "F"]
+          ],
+          "hint": "Оптическая сила обратна фокусному расстоянию F.",
+          "successMessage": "Точно! D = 1 ÷ F."
+        },
+        {
+          "id": "build-gamma",
+          "prompt": "Собери формулу линейного увеличения линзы Γ.",
+          "targetLeftLatex": "\\htmlClass{sym-Gamma}{\\Gamma} =",
+          "tokens": [
+            { "id": "f", "latex": "\\htmlClass{sym-f}{f}", "symbolKey": "f" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "d", "latex": "\\htmlClass{sym-d}{d}", "symbolKey": "d" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [
+            ["f", "div", "d"]
+          ],
+          "hint": "Раздели расстояние до изображения f на расстояние до предмета d.",
+          "successMessage": "Отлично! Γ = f ÷ d."
+        }
+      ]
+    },
+    {
+      "id": "opt04-task-1",
+      "type": "parametric_task",
+      "title": "Расстояние до изображения",
+      "prompt": "Предмет расположен на расстоянии d = {{d}} см перед собирающей линзой с фокусным расстоянием F = {{F}} см. На каком расстоянии f от линзы получится действительное изображение? Ответ дай в сантиметрах (см).",
+      "params": [
+        { "name": "F", "values": [10, 15, 20] },
+        { "name": "d", "values": [30, 40, 60] }
+      ],
+      "intermediates": [
+        { "id": "prod", "expr": "d * F", "precision": 0 },
+        { "id": "diff", "expr": "d - F", "precision": 0 }
+      ],
+      "answerExpr": "(d * F) / (d - F)",
+      "tolerance": 0.4,
+      "precision": 1,
+      "unit": "см",
+      "solutionSteps": [
+        {
+          "text": "Выразим f из формулы тонкой линзы 1/F = 1/d + 1/f:",
+          "latex": "\\htmlClass{sym-f}{f} = \\frac{\\htmlClass{sym-d}{d} \\cdot \\htmlClass{sym-F}{F}}{\\htmlClass{sym-d}{d} - \\htmlClass{sym-F}{F}}"
+        },
+        {
+          "text": "Подставим d = {{d}} см и F = {{F}} см:",
+          "latex": "\\htmlClass{sym-f}{f} = \\frac{{{prod}}}{{{diff}}} \\approx {{answer}}\\text{ см}"
+        }
+      ]
+    }
+  ]
+}

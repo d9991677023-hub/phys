@@ -80,6 +80,7 @@ export function App() {
         {activeLessonId ? (
           <LessonPlayer
             lessonId={activeLessonId}
+            catalog={catalog}
             onProgressChange={setProgress}
             onExit={() => {
               setActiveLessonId(null);

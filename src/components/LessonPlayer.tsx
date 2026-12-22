@@ -1,11 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { fetchLessonById } from '../engine/lessonLoader';
+import {
+  buildFinalExamLesson,
+  FINAL_EXAM_MODULE_LABELS,
+  FINAL_EXAM_MODULES,
+  type FinalExamModuleId,
+} from '../engine/finalExamGenerator';
+import { fetchCatalog, fetchLessonById } from '../engine/lessonLoader';
 import {
   markLessonCompleted,
   recordCardReview,
   type ProgressData,
   type SrsCardType,
 } from '../engine/progressStore';
+import type { Catalog } from '../schema/catalogSchema';
 import type { Lesson, LessonCard } from '../schema/lessonSchema';
 import { getSimScene } from '../sims/registry';
 import { BuilderCard } from './cards/BuilderCard';
@@ -17,6 +24,7 @@ import { ThemeToggleButton } from './ThemeToggleButton';
 
 interface LessonPlayerProps {
   lessonId: string;
+  catalog?: Catalog | null;
   onExit: () => void;
   onProgressChange?: (progress: ProgressData) => void;
 }
@@ -73,10 +81,12 @@ function isCardActionComplete(
 
 export function LessonPlayer({
   lessonId,
+  catalog,
   onExit,
   onProgressChange,
 }: LessonPlayerProps) {
   const [lesson, setLesson] = useState<Lesson | null>(null);
+  const [cardModuleMap, setCardModuleMap] = useState<Record<string, FinalExamModuleId>>({});
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [reloadToken, setReloadToken] = useState(0);
@@ -89,11 +99,16 @@ export function LessonPlayer({
   const [cardOutcomes, setCardOutcomes] = useState<Record<string, CardOutcome>>({});
   const recordedCompletionRef = useRef(false);
 
+  const isFinalExam =
+    lessonId === 'final-cert' ||
+    catalog?.lessons.find((entry) => entry.id === lessonId)?.kind === 'final_exam';
+
   useEffect(() => {
     const controller = new AbortController();
     setStatus('loading');
     setErrorMessage('');
     setLesson(null);
+    setCardModuleMap({});
     setCurrentIndex(0);
     setIsFinished(false);
     setQuizAnswers({});
@@ -102,12 +117,25 @@ export function LessonPlayer({
     setCardOutcomes({});
     recordedCompletionRef.current = false;
 
-    fetchLessonById(lessonId, controller.signal)
-      .then((loaded) => {
+    const loadPromise = isFinalExam
+      ? (catalog ? Promise.resolve(catalog) : fetchCatalog(controller.signal)).then(
+          (activeCatalog) =>
+            buildFinalExamLesson(activeCatalog, (id) =>
+              fetchLessonById(id, controller.signal),
+            ),
+        )
+      : fetchLessonById(lessonId, controller.signal).then((loaded) => ({
+          lesson: loaded,
+          cardModuleMap: {} as Record<string, FinalExamModuleId>,
+        }));
+
+    loadPromise
+      .then(({ lesson: loaded, cardModuleMap: moduleMap }) => {
         if (controller.signal.aborted) {
           return;
         }
         setLesson(loaded);
+        setCardModuleMap(moduleMap);
         setStatus('ready');
       })
       .catch((error: unknown) => {
@@ -123,9 +151,13 @@ export function LessonPlayer({
       });
 
     return () => controller.abort();
-  }, [lessonId, reloadToken]);
+  }, [lessonId, reloadToken, isFinalExam, catalog]);
 
   const handleRestart = useCallback(() => {
+    if (isFinalExam) {
+      setReloadToken((token) => token + 1);
+      return;
+    }
     setCurrentIndex(0);
     setIsFinished(false);
     setQuizAnswers({});
@@ -133,10 +165,15 @@ export function LessonPlayer({
     setCompletedSims({});
     setCardOutcomes({});
     recordedCompletionRef.current = false;
-  }, []);
+  }, [isFinalExam]);
 
   const persistCardReview = useCallback(
     (cardId: string, targetLessonId: string, cardType: SrsCardType, isCorrect: boolean) => {
+      // Dynamic final-cert cards use namespaced IDs and have no static JSON file,
+      // so skip SRS queue entries to prevent SrsReviewPlayer from failing to load them.
+      if (isFinalExam) {
+        return;
+      }
       void recordCardReview({
         cardId,
         lessonId: targetLessonId,
@@ -146,7 +183,7 @@ export function LessonPlayer({
         onProgressChange?.(updated);
       });
     },
-    [onProgressChange],
+    [isFinalExam, onProgressChange],
   );
 
   if (status === 'loading') {
@@ -320,7 +357,95 @@ export function LessonPlayer({
 
       <main className="safe-x flex flex-1 flex-col py-5">
         {isFinished ? (
-          <section className="my-auto flex flex-col gap-5 rounded-3xl border border-emerald-500/40 bg-white p-6 text-center shadow-lg dark:border-emerald-400/30 dark:bg-slate-900/80">
+          isFinalExam ? (
+            <section
+              data-testid="final-exam-summary"
+              className={`my-auto flex flex-col gap-5 rounded-3xl border bg-white p-6 text-center shadow-lg dark:bg-slate-900/80 ${
+                accuracyPercent >= 70
+                  ? 'border-emerald-500/40 dark:border-emerald-400/35'
+                  : 'border-amber-500/40 dark:border-amber-400/35'
+              }`}
+            >
+              <div>
+                <span
+                  className={`inline-block rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wide ${
+                    accuracyPercent >= 70
+                      ? 'border-emerald-500/40 bg-emerald-100 text-emerald-800 dark:border-emerald-400/40 dark:bg-emerald-500/15 dark:text-emerald-300'
+                      : 'border-amber-500/40 bg-amber-100 text-amber-800 dark:border-amber-400/40 dark:bg-amber-500/15 dark:text-amber-300'
+                  }`}
+                >
+                  {accuracyPercent >= 70
+                    ? 'Зачёт сдан'
+                    : 'Нужно подтянуть слабые темы'}
+                </span>
+                <h2 className="mt-3 text-2xl font-semibold text-slate-900 dark:text-white">
+                  {firstTryCorrectCount} из {gradedCards.length} ({accuracyPercent}%)
+                </h2>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                  Итоговый результат по всем 5 разделам курса
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-2.5 text-left">
+                {FINAL_EXAM_MODULES.map((moduleId) => {
+                  const modCards = gradedCards.filter(
+                    (c) => cardModuleMap[c.id] === moduleId,
+                  );
+                  const modCorrect = modCards.filter(
+                    (c) => cardOutcomes[c.id]?.firstTryCorrect,
+                  ).length;
+                  const modTotal = modCards.length;
+                  const modPct =
+                    modTotal > 0 ? Math.round((modCorrect / modTotal) * 100) : 0;
+                  const barColor =
+                    modPct >= 75
+                      ? 'bg-emerald-500 dark:bg-emerald-400'
+                      : modPct >= 50
+                        ? 'bg-amber-500 dark:bg-amber-400'
+                        : 'bg-rose-500 dark:bg-rose-400';
+
+                  return (
+                    <div
+                      key={moduleId}
+                      data-testid={`final-stat-${moduleId}`}
+                      className="rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-950/70"
+                    >
+                      <div className="flex items-center justify-between text-xs font-medium text-slate-800 dark:text-slate-200">
+                        <span>{FINAL_EXAM_MODULE_LABELS[moduleId]}</span>
+                        <span className="font-mono text-[11px] text-slate-600 dark:text-slate-400">
+                          {modCorrect} / {modTotal} ({modPct}%)
+                        </span>
+                      </div>
+                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                        <div
+                          className={`h-full rounded-full transition-all ${barColor}`}
+                          style={{ width: `${modPct}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="flex flex-col gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleRestart}
+                  className="w-full rounded-xl bg-sky-500 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 active:scale-[0.99]"
+                >
+                  Пройти новый вариант
+                </button>
+                <button
+                  type="button"
+                  onClick={onExit}
+                  className="w-full rounded-xl border border-slate-300 bg-slate-100 px-4 py-3 text-sm font-medium text-slate-800 transition hover:bg-slate-200 active:scale-[0.99] dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:bg-slate-700"
+                >
+                  К каталогу
+                </button>
+              </div>
+            </section>
+          ) : (
+            <section className="my-auto flex flex-col gap-5 rounded-3xl border border-emerald-500/40 bg-white p-6 text-center shadow-lg dark:border-emerald-400/30 dark:bg-slate-900/80">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-500/40 bg-emerald-100 text-emerald-700 dark:border-emerald-400/40 dark:bg-emerald-500/15 dark:text-emerald-300">
               <svg
                 aria-hidden="true"
@@ -389,6 +514,7 @@ export function LessonPlayer({
               </button>
             </div>
           </section>
+          )
         ) : currentCard.type === 'concept' ? (
           <ConceptCard card={currentCard} symbols={lesson.symbols} />
         ) : currentCard.type === 'intuition_quiz' ? (

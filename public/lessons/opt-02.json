@@ -1,0 +1,246 @@
+{
+  "id": "opt-02",
+  "title": "Фотометрия: световой поток, сила света, освещённость",
+  "subtitle": "Поток излучения, сила света I и закон обратных квадратов E",
+  "topic": "Оптика",
+  "durationMinutes": 4,
+  "difficulty": "basic",
+  "symbols": {
+    "Phi": {
+      "name": "Световой поток",
+      "unit": "лм",
+      "color": "#fbbf24",
+      "hint": "Мощность светового излучения, оцениваемая по зрительному ощущению человека (люмен).",
+      "latex": "\\Phi"
+    },
+    "I": {
+      "name": "Сила света",
+      "unit": "кд",
+      "color": "#fbbf24",
+      "hint": "Световой поток, приходящийся на единицу телесного угла: I = Φ / Ω (кандела).",
+      "latex": "I"
+    },
+    "Omega": {
+      "name": "Телесный угол",
+      "unit": "ср",
+      "color": "#94a3b8",
+      "hint": "Пространственный угол (стерадиан). Полная сфера вокруг источника равна 4π ср.",
+      "latex": "\\Omega"
+    },
+    "E": {
+      "name": "Освещённость",
+      "unit": "лк",
+      "color": "#22d3ee",
+      "hint": "Световой поток на единицу освещаемой площади: E = Φ / S = I·cos(α) / r² (люкс).",
+      "latex": "E"
+    },
+    "alpha": {
+      "name": "Угол падения лучей",
+      "unit": "°",
+      "color": "#c084fc",
+      "hint": "Угол между световым лучом и нормалью (перпендикуляром) к поверхности.",
+      "latex": "\\alpha"
+    },
+    "r": {
+      "name": "Расстояние от источника",
+      "unit": "м",
+      "color": "#34d399",
+      "hint": "Расстояние от точечной лампы до освещаемой площадки.",
+      "latex": "r"
+    }
+  },
+  "cards": [
+    {
+      "id": "opt02-concept-1",
+      "type": "concept",
+      "title": "Световой поток и сила света",
+      "body": "В фотометрии оценивают не всю энергию электромагнитного излучения, а только ту, которую воспринимает человеческий глаз.\n\n• Световой поток Φ (люмен, лм) — световая энергия, проходящая за секунду через поверхность.\n• Сила света I (кандела, кд) — световой поток в единичном телесном угле Ω.\n• Яркость показывает, насколько светлой кажется сама поверхность в направлении взгляда.",
+      "formula": "\\htmlClass{sym-I}{I} = \\frac{\\htmlClass{sym-Phi}{\\Phi}}{\\htmlClass{sym-Omega}{\\Omega}}",
+      "formulaCaption": "Определение силы света точечного источника",
+      "callout": "Бытовая LED-лампа излучает поток около 800–1000 лм во все стороны (полная сфера 4π ср)."
+    },
+    {
+      "id": "opt02-concept-2",
+      "type": "concept",
+      "title": "Закон освещённости и обратные квадраты",
+      "body": "Освещённость E (люкс, лк) показывает, какой световой поток падает на 1 м² поверхности. При удалении от точечной лампы площадь светового пятна растёт как r², поэтому освещённость падает обратно пропорционально квадрату расстояния.\n\nЕсли лучи падают под углом α к нормали, освещённость дополнительно умножается на cos(α).",
+      "formula": "\\htmlClass{sym-E}{E} = \\frac{\\htmlClass{sym-I}{I} \\cdot \\cos\\htmlClass{sym-alpha}{\\alpha}}{\\htmlClass{sym-r}{r}^2}",
+      "formulaCaption": "Закон освещённости площадки от точечного источника",
+      "callout": "При перпендикулярном падении (α = 0°, cos 0° = 1) освещённость максимальна: E = I / r²."
+    },
+    {
+      "id": "opt02-quiz-1",
+      "type": "intuition_quiz",
+      "title": "Лампу подняли вдвое выше",
+      "question": "Настольную лампу отодвинули от поверхности стола ровно в 2 раза дальше (угол падения остался 0°). Как изменилась освещённость прямо под ней?",
+      "formula": "\\htmlClass{sym-E}{E} = \\frac{\\htmlClass{sym-I}{I}}{\\htmlClass{sym-r}{r}^2}",
+      "options": [
+        {
+          "id": "div-4",
+          "label": "Уменьшилась в 4 раза",
+          "feedback": "Верно! Расстояние r стоит в знаменателе в квадрате: (2r)² = 4r², поэтому свет распределяется по вчетверо большей площади."
+        },
+        {
+          "id": "div-2",
+          "label": "Уменьшилась в 2 раза",
+          "feedback": "Нет, площадь светового пятна растёт не линейно, а пропорционально квадрату расстояния r²."
+        },
+        {
+          "id": "same",
+          "label": "Не изменилась",
+          "feedback": "Не меняется сила света I самой лампы, а освещённость E стола резко падает с расстоянием."
+        }
+      ],
+      "correctOptionId": "div-4"
+    },
+    {
+      "id": "opt02-sim-1",
+      "type": "interactive_sim",
+      "title": "Настрой освещённость 50 лк",
+      "description": "Сила света лампы I = 400 кд. Меняй расстояние r и угол наклона площадки α, наблюдай за расширением светового пятна (r²) и яркостью поверхности. Достигнув цели, нажми «Проверить».",
+      "sceneId": "photometry_law",
+      "mode": "explore",
+      "initialParams": {
+        "I": 400
+      },
+      "controls": [
+        {
+          "id": "r",
+          "label": "Расстояние r",
+          "unit": "м",
+          "min": 1.0,
+          "max": 4.0,
+          "step": 0.5,
+          "default": 2.0,
+          "symbolKey": "r"
+        },
+        {
+          "id": "alpha",
+          "label": "Угол наклона α",
+          "unit": "°",
+          "min": 0,
+          "max": 60,
+          "step": 15,
+          "default": 0,
+          "symbolKey": "alpha"
+        }
+      ],
+      "liveOutputs": [
+        {
+          "id": "E",
+          "label": "Освещённость E",
+          "unit": "лк",
+          "expr": "(I * cos(alpha * PI / 180)) / (r * r)",
+          "precision": 0,
+          "symbolKey": "E"
+        },
+        {
+          "id": "S_rel",
+          "label": "Площадь ∝ r²",
+          "unit": "×",
+          "expr": "r * r",
+          "precision": 2,
+          "symbolKey": "r"
+        },
+        {
+          "id": "cos_a",
+          "label": "cos(α)",
+          "unit": "б/р",
+          "expr": "cos(alpha * PI / 180)",
+          "precision": 2,
+          "symbolKey": "alpha"
+        }
+      ],
+      "goal": {
+        "prompt": "Подбери расстояние r и угол α так, чтобы освещённость площадки стала E = 50 лк (±5 лк).",
+        "expr": "abs(E - 50) <= 5",
+        "successMessage": "Точно! Например, при r = 2,0 м и α = 60° (cos 60° = 0,5) освещённость составляет ровно 50 лк."
+      }
+    },
+    {
+      "id": "opt02-builder-1",
+      "type": "formula_builder",
+      "title": "Собери закон освещённости",
+      "prompt": "Собери формулу освещённости E через силу света I, cos(α) и расстояние r.",
+      "targetLeftLatex": "\\htmlClass{sym-E}{E} =",
+      "tokens": [
+        { "id": "I", "latex": "\\htmlClass{sym-I}{I}", "symbolKey": "I" },
+        { "id": "mul", "latex": "\\cdot" },
+        { "id": "cosa", "latex": "\\cos\\htmlClass{sym-alpha}{\\alpha}" },
+        { "id": "div", "latex": "\\div" },
+        { "id": "r2", "latex": "\\htmlClass{sym-r}{r}^2", "symbolKey": "r" }
+      ],
+      "validTokenSequences": [
+        ["I", "mul", "cosa", "div", "r2"],
+        ["cosa", "mul", "I", "div", "r2"]
+      ],
+      "hint": "Умножь силу света I на cos(α) и раздели на квадрат расстояния r².",
+      "successMessage": "Верно! E = I · cos(α) ÷ r².",
+      "variants": [
+        {
+          "id": "build-E",
+          "prompt": "Собери закон освещённости E через I, cos(α) и r².",
+          "targetLeftLatex": "\\htmlClass{sym-E}{E} =",
+          "tokens": [
+            { "id": "I", "latex": "\\htmlClass{sym-I}{I}", "symbolKey": "I" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "cosa", "latex": "\\cos\\htmlClass{sym-alpha}{\\alpha}" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "r2", "latex": "\\htmlClass{sym-r}{r}^2", "symbolKey": "r" }
+          ],
+          "validTokenSequences": [
+            ["I", "mul", "cosa", "div", "r2"],
+            ["cosa", "mul", "I", "div", "r2"]
+          ],
+          "hint": "Умножь I на cos(α) и раздели на r².",
+          "successMessage": "Верно! E = I · cos(α) ÷ r²."
+        },
+        {
+          "id": "build-I",
+          "prompt": "Собери определение силы света I через световой поток Φ и телесный угол Ω.",
+          "targetLeftLatex": "\\htmlClass{sym-I}{I} =",
+          "tokens": [
+            { "id": "Phi", "latex": "\\htmlClass{sym-Phi}{\\Phi}", "symbolKey": "Phi" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "Omega", "latex": "\\htmlClass{sym-Omega}{\\Omega}", "symbolKey": "Omega" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [
+            ["Phi", "div", "Omega"]
+          ],
+          "hint": "Раздели световой поток Φ на телесный угол Ω.",
+          "successMessage": "Точно! I = Φ ÷ Ω."
+        }
+      ]
+    },
+    {
+      "id": "opt02-task-1",
+      "type": "parametric_task",
+      "title": "Расчёт освещённости площадки",
+      "prompt": "Точечный источник силой света I = {{I}} кд освещает площадку на расстоянии r = {{r}} м. Лучи падают под углом α = {{alpha}}° к нормали. Найди освещённость площадки E в люксах (лк).",
+      "params": [
+        { "name": "I", "values": [200, 400, 600, 800] },
+        { "name": "r", "values": [1, 2, 4] },
+        { "name": "alpha", "values": [0, 30, 45, 60] }
+      ],
+      "intermediates": [
+        { "id": "r_sq", "expr": "r * r", "precision": 0 },
+        { "id": "cos_a", "expr": "cos(alpha * PI / 180)", "precision": 2 }
+      ],
+      "answerExpr": "(I * cos(alpha * PI / 180)) / (r * r)",
+      "tolerance": 1.0,
+      "precision": 1,
+      "unit": "лк",
+      "solutionSteps": [
+        {
+          "text": "Найдём r² = {{r}}² = {{r_sq}} м² и cos({{alpha}}°) ≈ {{cos_a}}.",
+          "latex": "\\htmlClass{sym-E}{E} = \\frac{\\htmlClass{sym-I}{I} \\cdot \\cos\\htmlClass{sym-alpha}{\\alpha}}{\\htmlClass{sym-r}{r}^2}"
+        },
+        {
+          "text": "Подставим данные и вычислим освещённость:",
+          "latex": "\\htmlClass{sym-E}{E} = \\frac{{{I}} \\cdot {{cos_a}}}{{{r_sq}}} \\approx {{answer}}\\text{ лк}"
+        }
+      ]
+    }
+  ]
+}

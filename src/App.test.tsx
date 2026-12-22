@@ -142,7 +142,19 @@ describe('App lesson catalog, SRS banner, and settings', () => {
       'Пройдено 0 из 6 доступных',
     );
     expect(screen.getByTestId('module-progress-mol').textContent).toBe(
-      'Пока нет доступных уроков',
+      'Пройдено 0 из 9 доступных',
+    );
+    expect(screen.getByTestId('module-progress-el').textContent).toBe(
+      'Пройдено 0 из 5 доступных',
+    );
+    expect(screen.getByTestId('module-progress-opt').textContent).toBe(
+      'Пройдено 0 из 5 доступных',
+    );
+    expect(screen.getByTestId('module-progress-astro').textContent).toBe(
+      'Пройдено 0 из 4 доступных',
+    );
+    expect(screen.getByTestId('module-progress-final').textContent).toBe(
+      'Пройдено 0 из 1 доступных',
     );
 
     // Module with available lessons (mech) starts expanded; intro-01..mech-exam are playable
@@ -155,6 +167,30 @@ describe('App lesson catalog, SRS banner, and settings', () => {
       'mech-05',
       'mech-06',
       'mech-exam',
+      'mol-01',
+      'mol-02',
+      'mol-03',
+      'mol-04',
+      'mol-05',
+      'mol-06',
+      'mol-07',
+      'mol-08',
+      'mol-exam',
+      'el-01',
+      'el-02',
+      'el-03',
+      'el-04',
+      'el-exam',
+      'opt-01',
+      'opt-02',
+      'opt-03',
+      'opt-04',
+      'opt-exam',
+      'astro-01',
+      'astro-02',
+      'astro-03',
+      'astro-04',
+      'final-cert',
     ]) {
       expect((screen.getByTestId(`lesson-${id}`) as HTMLButtonElement).disabled).toBe(
         false,
@@ -166,32 +202,36 @@ describe('App lesson catalog, SRS banner, and settings', () => {
     expect(exam.textContent).toContain('Контрольная');
     expect(exam.className).toContain('border-amber-400');
 
-    // Modules without available lessons start collapsed
-    expect(screen.queryByTestId('lesson-mol-01')).toBeNull();
-    const molToggle = screen.getByRole('button', { name: /Раздел 2\. Молекулярная физика/ });
-    expect(molToggle.getAttribute('aria-expanded')).toBe('false');
-    fireEvent.click(molToggle);
-    expect(molToggle.getAttribute('aria-expanded')).toBe('true');
+    const molExam = screen.getByTestId('lesson-mol-exam');
+    expect(molExam.getAttribute('data-kind')).toBe('exam');
+    expect(molExam.textContent).toContain('Контрольная');
+    expect(molExam.className).toContain('border-amber-400');
 
-    // Coming soon lessons remain disabled and never trigger fetch
-    const comingSoon = screen.getByTestId('lesson-mol-01') as HTMLButtonElement;
+    const elExam = screen.getByTestId('lesson-el-exam');
+    expect(elExam.getAttribute('data-kind')).toBe('exam');
+    expect(elExam.textContent).toContain('Контрольная');
+    expect(elExam.className).toContain('border-amber-400');
+
+    const optExam = screen.getByTestId('lesson-opt-exam');
+    expect(optExam.getAttribute('data-kind')).toBe('exam');
+    expect(optExam.textContent).toContain('Контрольная');
+    expect(optExam.className).toContain('border-amber-400');
+
+    // final-cert is now enabled and highlighted as final_exam
+    const finalExam = screen.getByTestId('lesson-final-cert') as HTMLButtonElement;
+    expect(finalExam.getAttribute('data-kind')).toBe('final_exam');
+    expect(finalExam.textContent).toContain('Итоговый зачёт');
+    expect(finalExam.className).toContain('border-fuchsia-400');
+    expect(finalExam.disabled).toBe(false);
+
+    // Coming soon lessons (e.g. astro-05) remain disabled and never trigger fetch
+    const comingSoon = screen.getByTestId('lesson-astro-05') as HTMLButtonElement;
     expect(comingSoon.disabled).toBe(true);
     expect(comingSoon.textContent).toContain('Скоро');
     fireEvent.click(comingSoon);
     expect(screen.queryByRole('button', { name: '← Уроки' })).toBeNull();
     expect(
-      fetchMock.mock.calls.some(([input]) => String(input).endsWith('/mol-01.json')),
+      fetchMock.mock.calls.some(([input]) => String(input).endsWith('/astro-05.json')),
     ).toBe(false);
-
-    fireEvent.click(screen.getByRole('button', { name: /Итоговая аттестация/ }));
-    const finalExam = screen.getByTestId('lesson-final-cert') as HTMLButtonElement;
-    expect(finalExam.getAttribute('data-kind')).toBe('final_exam');
-    expect(finalExam.textContent).toContain('Итоговый зачёт');
-    expect(finalExam.className).toContain('border-fuchsia-400');
-    expect(finalExam.disabled).toBe(true);
-
-    // Collapse again
-    fireEvent.click(molToggle);
-    expect(screen.queryByTestId('lesson-mol-01')).toBeNull();
   });
 });
