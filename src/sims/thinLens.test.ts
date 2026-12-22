@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest';
 import type { SymbolDef } from '../schema/lessonSchema';
 import { createCanvasContextMock } from '../test/canvasMock';
 import { getSimScene } from './registry';
-import { computeThinLensMetrics, drawThinLensScene } from './thinLens';
+import {
+  computeTelescopeMetrics,
+  computeThinLensMetrics,
+  drawThinLensScene,
+} from './thinLens';
 
 const SYMBOLS: Record<string, SymbolDef> = {
   F: { name: 'F', unit: 'см', color: '#38bdf8', hint: 'F' },
@@ -38,15 +42,26 @@ describe('thinLens', () => {
     expect(darkLens.fillStyles).toContain('#091020');
     expect(darkLens.texts).toContain('Действительное, перевёрнутое изображение');
 
+    const telMetrics = computeTelescopeMetrics({
+      F: 800,
+      d: 100,
+      F_obj: 800,
+      F_eye: 20,
+      mode: 'telescope',
+    });
+    expect(telMetrics.magnification).toBeCloseTo(40, 2);
+    expect(telMetrics.tubeLengthMm).toBe(820);
+
     const lightTel = createCanvasContextMock();
     drawThinLensScene(lightTel.ctx, 340, 230, {
-      params: { F: 40, F2: 10, d: 100, mode: 'telescope' },
+      params: { F: 800, d: 100, F_obj: 800, F_eye: 20, mode: 'telescope' },
       symbols: SYMBOLS,
       theme: 'light',
     });
     expect(lightTel.fillStyles).toContain('#f8fafc');
-    expect(lightTel.texts).toContain('Рефрактор Кеплера');
-    expect(lightTel.texts).toContain('Γ = F₁/F₂ = 4,0×');
+    expect(lightTel.texts).toContain('Труба Кеплера');
+    expect(lightTel.texts).toContain('Γ = 40,0×');
+    expect(lightTel.texts).toContain('L = 820 мм');
   });
 
   it('is registered in SIM_REGISTRY as thin_lens', () => {

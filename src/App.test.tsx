@@ -151,7 +151,7 @@ describe('App lesson catalog, SRS banner, and settings', () => {
       'Пройдено 0 из 5 доступных',
     );
     expect(screen.getByTestId('module-progress-astro').textContent).toBe(
-      'Пройдено 0 из 4 доступных',
+      'Пройдено 0 из 6 доступных',
     );
     expect(screen.getByTestId('module-progress-final').textContent).toBe(
       'Пройдено 0 из 1 доступных',
@@ -190,6 +190,8 @@ describe('App lesson catalog, SRS banner, and settings', () => {
       'astro-02',
       'astro-03',
       'astro-04',
+      'astro-05',
+      'astro-exam',
       'final-cert',
     ]) {
       expect((screen.getByTestId(`lesson-${id}`) as HTMLButtonElement).disabled).toBe(
@@ -217,21 +219,25 @@ describe('App lesson catalog, SRS banner, and settings', () => {
     expect(optExam.textContent).toContain('Контрольная');
     expect(optExam.className).toContain('border-amber-400');
 
-    // final-cert is now enabled and highlighted as final_exam
+    const astroExam = screen.getByTestId('lesson-astro-exam');
+    expect(astroExam.getAttribute('data-kind')).toBe('exam');
+    expect(astroExam.textContent).toContain('Контрольная');
+    expect(astroExam.className).toContain('border-amber-400');
+
+    // final-cert is enabled and highlighted as final_exam
     const finalExam = screen.getByTestId('lesson-final-cert') as HTMLButtonElement;
     expect(finalExam.getAttribute('data-kind')).toBe('final_exam');
     expect(finalExam.textContent).toContain('Итоговый зачёт');
     expect(finalExam.className).toContain('border-fuchsia-400');
     expect(finalExam.disabled).toBe(false);
 
-    // Coming soon lessons (e.g. astro-05) remain disabled and never trigger fetch
-    const comingSoon = screen.getByTestId('lesson-astro-05') as HTMLButtonElement;
-    expect(comingSoon.disabled).toBe(true);
-    expect(comingSoon.textContent).toContain('Скоро');
-    fireEvent.click(comingSoon);
-    expect(screen.queryByRole('button', { name: '← Уроки' })).toBeNull();
-    expect(
-      fetchMock.mock.calls.some(([input]) => String(input).endsWith('/astro-05.json')),
-    ).toBe(false);
+    // Every catalog lesson is now available — verify accordion toggle still works
+    const astroToggle = screen.getByRole('button', { name: /Раздел 5\. Астрономия/ });
+    expect(astroToggle.getAttribute('aria-expanded')).toBe('true');
+    fireEvent.click(astroToggle);
+    expect(astroToggle.getAttribute('aria-expanded')).toBe('false');
+    expect(screen.queryByTestId('lesson-astro-05')).toBeNull();
+    fireEvent.click(astroToggle);
+    expect(screen.getByTestId('lesson-astro-05')).not.toBeNull();
   });
 });

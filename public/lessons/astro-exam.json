@@ -1,0 +1,286 @@
+{
+  "id": "astro-exam",
+  "title": "Контрольный срез: Астрономия",
+  "subtitle": "Параллакс, гравитация планет и закон Хаббла",
+  "topic": "Астрономия",
+  "durationMinutes": 7,
+  "difficulty": "intermediate",
+  "symbols": {
+    "h": {
+      "name": "Высота светила",
+      "unit": "°",
+      "color": "#22d3ee",
+      "hint": "Высота Солнца в верхней кульминации.",
+      "latex": "h"
+    },
+    "phi": {
+      "name": "Географическая широта",
+      "unit": "°",
+      "color": "#38bdf8",
+      "hint": "Широта места наблюдения.",
+      "latex": "\\varphi"
+    },
+    "delta": {
+      "name": "Склонение Солнца",
+      "unit": "°",
+      "color": "#fbbf24",
+      "hint": "Склонение светила от небесного экватора.",
+      "latex": "\\delta"
+    },
+    "P": {
+      "name": "Вес тела",
+      "unit": "Н",
+      "color": "#fbbf24",
+      "hint": "Сила давления тела на опору на планете.",
+      "latex": "P"
+    },
+    "m": {
+      "name": "Масса тела",
+      "unit": "кг",
+      "color": "#34d399",
+      "hint": "Масса не зависит от планеты.",
+      "latex": "m"
+    },
+    "g": {
+      "name": "Ускорение свободного падения",
+      "unit": "м/с²",
+      "color": "#38bdf8",
+      "hint": "Ускорение на поверхности планеты.",
+      "latex": "g"
+    },
+    "D": {
+      "name": "Расстояние до звезды",
+      "unit": "пк",
+      "color": "#c084fc",
+      "hint": "Расстояние в парсеках.",
+      "latex": "D"
+    },
+    "p": {
+      "name": "Годичный параллакс",
+      "unit": "″",
+      "color": "#22d3ee",
+      "hint": "Параллакс в угловых секундах.",
+      "latex": "p''"
+    },
+    "v": {
+      "name": "Скорость удаления",
+      "unit": "км/с",
+      "color": "#fb7185",
+      "hint": "Скорость удаления галактики.",
+      "latex": "v"
+    },
+    "H": {
+      "name": "Постоянная Хаббла",
+      "unit": "км/(с·Мпк)",
+      "color": "#fbbf24",
+      "hint": "H = 70 км/(с·Мпк).",
+      "latex": "H"
+    },
+    "r": {
+      "name": "Расстояние до галактики",
+      "unit": "Мпк",
+      "color": "#34d399",
+      "hint": "Расстояние в мегапарсеках.",
+      "latex": "r"
+    }
+  },
+  "cards": [
+    {
+      "id": "astro-exam-intro",
+      "type": "concept",
+      "title": "Правила контрольного среза",
+      "body": "Впереди 7 коротких заданий по всем темам Раздела 5 (Астрономия): кульминация, гравитация планет, параллакс, закон Хаббла и телескопы.\n\n• 2 качественных вопроса.\n• 1 сборка ключевой формулы.\n• 4 расчётные задачи с автопроверкой (в дробях можно вводить запятую или точку).\n\nПринимай g⊕ = 9,81 м/с² и H = 70 км/(с·Мпк). Успехов!",
+      "callout": "Подсказки и решения откроются только после двух неудачных попыток."
+    },
+    {
+      "id": "astro-exam-quiz-1",
+      "type": "intuition_quiz",
+      "title": "Масса и вес на другой планете",
+      "question": "На планете ускорение свободного падения вдвое меньше земного. Как изменятся масса и вес предмета, привезённого с Земли?",
+      "options": [
+        {
+          "id": "mass-same-weight-half",
+          "label": "Масса не изменится, вес уменьшится в 2 раза",
+          "feedback": "Верно! Масса — свойство самого тела, а вес P = m·g уменьшается пропорционально g."
+        },
+        {
+          "id": "both-half",
+          "label": "И масса, и вес уменьшатся в 2 раза",
+          "feedback": "Нет, масса остаётся прежней на любой планете."
+        },
+        {
+          "id": "weight-double",
+          "label": "Вес увеличится в 2 раза",
+          "feedback": "При более слабой гравитации тело давит на опору слабее, а не сильнее."
+        }
+      ],
+      "correctOptionId": "mass-same-weight-half"
+    },
+    {
+      "id": "astro-exam-quiz-2",
+      "type": "intuition_quiz",
+      "title": "Космические обсерватории",
+      "question": "Почему рентгеновские телескопы размещают на космических орбитах, а не на вершинах высоких гор?",
+      "options": [
+        {
+          "id": "atmosphere",
+          "label": "Земная атмосфера почти полностью поглощает рентгеновское излучение",
+          "feedback": "Верно! Даже на самых высоких горах над телескопом остаётся толстый слой воздуха, непрозрачный для рентгена."
+        },
+        {
+          "id": "temperature",
+          "label": "В горах слишком тепло для любых зеркал",
+          "feedback": "Главная причина — непрозрачность земной атмосферы для коротковолнового излучения."
+        },
+        {
+          "id": "gravity",
+          "label": "На орбите сильнее гравитация",
+          "feedback": "На орбите гравитация чуть слабее, а главное преимущество космоса — отсутствие атмосферы."
+        }
+      ],
+      "correctOptionId": "atmosphere"
+    },
+    {
+      "id": "astro-exam-builder-1",
+      "type": "formula_builder",
+      "title": "Ключевые формулы астрономии",
+      "prompt": "Собери закон Хаббла для скорости удаления галактики v.",
+      "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
+      "tokens": [
+        { "id": "H", "latex": "\\htmlClass{sym-H}{H}", "symbolKey": "H" },
+        { "id": "mul", "latex": "\\cdot" },
+        { "id": "r", "latex": "\\htmlClass{sym-r}{r}", "symbolKey": "r" },
+        { "id": "div", "latex": "\\div" }
+      ],
+      "validTokenSequences": [
+        ["H", "mul", "r"],
+        ["r", "mul", "H"]
+      ],
+      "hint": "Умножь постоянную Хаббла H на расстояние r.",
+      "successMessage": "Верно! v = H · r.",
+      "variants": [
+        {
+          "id": "exam-hubble",
+          "prompt": "Собери закон Хаббла для скорости удаления v.",
+          "targetLeftLatex": "\\htmlClass{sym-v}{v} =",
+          "tokens": [
+            { "id": "H", "latex": "\\htmlClass{sym-H}{H}", "symbolKey": "H" },
+            { "id": "mul", "latex": "\\cdot" },
+            { "id": "r", "latex": "\\htmlClass{sym-r}{r}", "symbolKey": "r" },
+            { "id": "div", "latex": "\\div" }
+          ],
+          "validTokenSequences": [
+            ["H", "mul", "r"],
+            ["r", "mul", "H"]
+          ],
+          "hint": "Умножь H на расстояние r.",
+          "successMessage": "Верно! v = H · r."
+        },
+        {
+          "id": "exam-parallax",
+          "prompt": "Собери формулу расстояния до звезды D (в пк) через параллакс p″.",
+          "targetLeftLatex": "\\htmlClass{sym-D}{D} =",
+          "tokens": [
+            { "id": "one", "latex": "1" },
+            { "id": "div", "latex": "\\div" },
+            { "id": "p", "latex": "\\htmlClass{sym-p}{p''}", "symbolKey": "p" },
+            { "id": "mul", "latex": "\\cdot" }
+          ],
+          "validTokenSequences": [
+            ["one", "div", "p"]
+          ],
+          "hint": "Раздели 1 на параллакс p″.",
+          "successMessage": "Точно! D = 1 ÷ p″."
+        }
+      ]
+    },
+    {
+      "id": "astro-exam-task-1",
+      "type": "parametric_task",
+      "title": "Задача 1. Высота Солнца в полдень",
+      "prompt": "На широте φ = {{phi}}° с. ш. склонение Солнца равно δ = {{delta}}°. Найди высоту Солнца h в истинный полдень (в градусах).",
+      "params": [
+        { "name": "phi", "values": [40, 50, 60] },
+        { "name": "delta", "values": [-23.5, 0, 23.5] }
+      ],
+      "answerExpr": "90 - phi + delta",
+      "tolerance": 0.2,
+      "precision": 1,
+      "unit": "°",
+      "solutionSteps": [
+        {
+          "text": "По формуле верхней кульминации:",
+          "latex": "\\htmlClass{sym-h}{h} = 90^\\circ - \\htmlClass{sym-phi}{\\varphi} + \\htmlClass{sym-delta}{\\delta} = 90^\\circ - {{phi}}^\\circ + ({{delta}}^\\circ) = {{answer}}^\\circ"
+        }
+      ]
+    },
+    {
+      "id": "astro-exam-task-2",
+      "type": "parametric_task",
+      "title": "Задача 2. Вес тела на планете",
+      "prompt": "На планете массой M = {{M_rel}} M⊕ и радиусом R = {{R_rel}} R⊕ поставили груз массой m = 10 кг (g⊕ = 9,81 м/с²). Найди вес груза P в ньютонах (Н).",
+      "params": [
+        { "name": "M_rel", "values": [0.5, 1, 2, 4] },
+        { "name": "R_rel", "values": [1, 2] }
+      ],
+      "constants": {
+        "m": 10,
+        "g0": 9.81
+      },
+      "intermediates": [
+        { "id": "g_p", "expr": "g0 * (M_rel / (R_rel * R_rel))", "precision": 2 }
+      ],
+      "answerExpr": "m * g0 * (M_rel / (R_rel * R_rel))",
+      "tolerance": 0.6,
+      "precision": 1,
+      "unit": "Н",
+      "solutionSteps": [
+        {
+          "text": "Найдём ускорение g на планете (g ≈ {{g_p}} м/с²) и умножим на массу:",
+          "latex": "\\htmlClass{sym-P}{P} = \\htmlClass{sym-m}{m} \\cdot \\htmlClass{sym-g}{g} = 10 \\cdot {{g_p}} \\approx {{answer}}\\text{ Н}"
+        }
+      ]
+    },
+    {
+      "id": "astro-exam-task-3",
+      "type": "parametric_task",
+      "title": "Задача 3. Расстояние по параллаксу",
+      "prompt": "Годичный параллакс звезды p″ = {{p}} угловой секунды. Найди расстояние D до звезды в парсеках (пк).",
+      "params": [
+        { "name": "p", "values": [0.05, 0.1, 0.2, 0.25, 0.4, 0.5] }
+      ],
+      "answerExpr": "1 / p",
+      "tolerance": 0.1,
+      "precision": 1,
+      "unit": "пк",
+      "solutionSteps": [
+        {
+          "text": "По определению парсека:",
+          "latex": "\\htmlClass{sym-D}{D} = \\frac{1}{\\htmlClass{sym-p}{p''}} = \\frac{1}{{{p}}} = {{answer}}\\text{ пк}"
+        }
+      ]
+    },
+    {
+      "id": "astro-exam-task-4",
+      "type": "parametric_task",
+      "title": "Задача 4. Закон Хаббла",
+      "prompt": "Галактика удалена от нас на r = {{r}} Мпк. Найди скорость её удаления v в км/с (H = 70 км/(с·Мпк)).",
+      "params": [
+        { "name": "r", "values": [50, 100, 150, 200, 300, 400] }
+      ],
+      "constants": {
+        "H": 70
+      },
+      "answerExpr": "H * r",
+      "tolerance": 10,
+      "precision": 0,
+      "unit": "км/с",
+      "solutionSteps": [
+        {
+          "text": "По закону Хаббла:",
+          "latex": "\\htmlClass{sym-v}{v} = \\htmlClass{sym-H}{H} \\cdot \\htmlClass{sym-r}{r} = 70 \\cdot {{r}} = {{answer}}\\text{ км/с}"
+        }
+      ]
+    }
+  ]
+}

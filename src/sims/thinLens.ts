@@ -8,8 +8,17 @@ export interface ThinLensParams {
   F: number; // focal length in cm (>0 converging, <0 diverging)
   d: number; // object distance in cm (>0)
   h_obj?: number; // object height in cm (default 8)
-  F2?: number; // eyepiece focal length in cm (telescope mode)
+  F2?: number; // eyepiece focal length in cm (legacy telescope mode)
+  F_obj?: number; // objective focal length in mm (telescope mode)
+  F_eye?: number; // eyepiece focal length in mm (telescope mode)
   mode?: ThinLensMode;
+}
+
+export interface TelescopeMetrics {
+  fObjMm: number;
+  fEyeMm: number;
+  magnification: number; // Gamma = F_obj / F_eye
+  tubeLengthMm: number; // L = F_obj + F_eye
 }
 
 export interface ThinLensMetrics {
@@ -82,6 +91,27 @@ function drawLensSymbol(
   ctx.restore();
 }
 
+export function computeTelescopeMetrics(
+  params: ThinLensParams,
+): TelescopeMetrics {
+  const fObjMm = Number.isFinite(params.F_obj)
+    ? Math.max(100, params.F_obj!)
+    : params.F > 100
+      ? params.F
+      : Math.max(10, Math.abs(params.F || 40)) * 10;
+  const fEyeMm = Number.isFinite(params.F_eye)
+    ? Math.max(5, params.F_eye!)
+    : params.F2 !== undefined
+      ? Math.max(5, params.F2 * 10)
+      : 100;
+  return {
+    fObjMm,
+    fEyeMm,
+    magnification: fObjMm / fEyeMm,
+    tubeLengthMm: fObjMm + fEyeMm,
+  };
+}
+
 function drawTelescopeMode(
   ctx: CanvasRenderingContext2D,
   width: number,
@@ -90,10 +120,10 @@ function drawTelescopeMode(
 ): void {
   const { params, symbols, theme = 'dark' } = options;
   const palette = getCanvasPalette(theme);
-  const f1 = Math.max(10, Math.abs(params.F || 40));
-  const f2 = Math.max(5, Math.abs(params.F2 ?? 10));
-  const mag = f1 / f2;
-  const lensColor = getReadableColor(symbols.F?.color ?? '#38bdf8', theme);
+  const metrics = computeTelescopeMetrics(params);
+  const lensColor = getReadableColor(symbols.F_obj?.color ?? symbols.F?.color ?? '#38bdf8', theme);
+  const eyeColor = getReadableColor(symbols.F_eye?.color ?? '#c084fc', theme);
+  const magColor = getReadableColor(symbols.Gamma?.color ?? '#22d3ee', theme);
   const rayColor = getReadableColor('#fbbf24', theme);
 
   ctx.clearRect(0, 0, width, height);
@@ -101,56 +131,104 @@ function drawTelescopeMode(
   ctx.fillRect(0, 0, width, height);
 
   const axisY = Math.floor(height * 0.54);
-  const objX = 56;
-  const eyeX = width - 58;
-  const focusX = objX + ((eyeX - objX) * f1) / (f1 + f2);
+  const tubeScale = Math.max(0.65, Math.min(1, metrics.tubeLengthMm / 1240));
+  const objX = 48;
+  const maxSpan = width - 98;
+  const span = Math.max(140, maxSpan * tubeScale);
+  const eyeX = objX + span;
+  // Keep focus marker readable even at large magnifications
+  const rawFrac = metrics.fObjMm / metrics.tubeLengthMm;
+  const focusFrac = Math.min(0.84, Math.max(0.55, rawFrac));
+  const focusX = objX + span * focusFrac;
 
-  // Header
+  // Header telemetry
   ctx.save();
   ctx.font = 'bold 11px system-ui, -apple-system, sans-serif';
   ctx.textBaseline = 'top';
   ctx.textAlign = 'left';
   ctx.fillStyle = palette.text;
-  ctx.fillText('Рефрактор Кеплера', 12, 9);
+  ctx.fillText('Труба Кеплера', 12, 9);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = palette.textMuted;
+  ctx.fillText(`L = ${formatRu(metrics.tubeLengthMm, 0)} мм`, width * 0.5, 9);
+
   ctx.textAlign = 'right';
-  ctx.fillStyle = lensColor;
-  ctx.fillText(`Γ = F₁/F₂ = ${formatRu(mag, 1)}×`, width - 12, 9);
+  ctx.fillStyle = magColor;
+  ctx.fillText(`Γ = ${formatRu(metrics.magnification, 1)}×`, width - 12, 9);
 
   // Optical axis
   ctx.strokeStyle = palette.axis;
   ctx.lineWidth = 1.2;
   ctx.setLineDash([4, 4]);
   ctx.beginPath();
-  ctx.moveTo(12, axisY);
-  ctx.lineTo(width - 12, axisY);
+  ctx.moveTo(10, axisY);
+  ctx.lineTo(width - 10, axisY);
+  ctx.stroke();
+
+  // Common focal plane marker
+  ctx.strokeStyle = palette.gridMinor;
+  ctx.beginPath();
+  ctx.moveTo(focusX, axisY - 46);
+  ctx.lineTo(focusX, axisY + 46);
   ctx.stroke();
   ctx.setLineDash([]);
 
-  // Parallel rays from distant star
+  // Parallel beam from distant star entering at small angle alpha, exiting at magnified angle beta
+  const alphaSlope = 0.08;
+  const focusY = axisY + Math.min(18, (focusX - objX) * alphaSlope);
+  const exitSlope = Math.max(-0.95, Math.min(-0.18, -(alphaSlope * Math.min(8, Math.sqrt(metrics.magnification)))));
+
   ctx.strokeStyle = rayColor;
-  ctx.lineWidth = 1.5;
-  for (const offset of [-26, 26]) {
+  ctx.lineWidth = 1.45;
+  for (const offset of [-24, 0, 24]) {
+    const enterY = axisY + offset;
+    const hitEyeY = focusY + ((focusY - enterY) / Math.max(12, focusX - objX)) * (eyeX - focusX);
+    const clampedEyeY = Math.max(axisY - 34, Math.min(axisY + 34, hitEyeY));
+    const exitEndY = Math.max(28, Math.min(height - 28, clampedEyeY + exitSlope * (width - 12 - eyeX)));
+
     ctx.beginPath();
-    ctx.moveTo(12, axisY + offset);
-    ctx.lineTo(objX, axisY + offset);
-    ctx.lineTo(focusX, axisY);
-    ctx.lineTo(eyeX, axisY - offset * (f2 / f1));
-    ctx.lineTo(width - 12, axisY - offset * (f2 / f1));
+    ctx.moveTo(10, enterY - alphaSlope * (objX - 10));
+    ctx.lineTo(objX, enterY);
+    ctx.lineTo(focusX, focusY);
+    ctx.lineTo(eyeX, clampedEyeY);
+    ctx.lineTo(width - 12, exitEndY);
     ctx.stroke();
   }
   ctx.restore();
 
+  // Objective & Eyepiece converging lenses
   drawLensSymbol(ctx, objX, axisY, 54, true, lensColor);
-  drawLensSymbol(ctx, eyeX, axisY, 34, true, lensColor);
+  drawLensSymbol(ctx, eyeX, axisY, 36, true, eyeColor);
 
+  // Common focus dot
   ctx.save();
+  ctx.fillStyle = rayColor;
+  ctx.beginPath();
+  ctx.arc(focusX, axisY, 3, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.font = 'bold 9px system-ui, -apple-system, sans-serif';
   ctx.fillStyle = palette.textMuted;
-  ctx.font = '10px system-ui, -apple-system, sans-serif';
   ctx.textAlign = 'center';
+  ctx.textBaseline = 'bottom';
+  ctx.fillText('Fоб = Fок', focusX, axisY - 49);
+
+  // Lens labels below
   ctx.textBaseline = 'top';
-  ctx.fillText(`F₁ = ${formatRu(f1, 0)} см`, objX, axisY + 58);
-  ctx.fillText(`F₂ = ${formatRu(f2, 0)} см`, eyeX, axisY + 40);
-  ctx.fillText(`L = F₁ + F₂ = ${formatRu(f1 + f2, 0)} см`, width / 2, height - 18);
+  ctx.fillStyle = lensColor;
+  ctx.fillText(`Fоб = ${formatRu(metrics.fObjMm, 0)}`, objX, axisY + 58);
+  ctx.fillStyle = eyeColor;
+  ctx.fillText(`Fок = ${formatRu(metrics.fEyeMm, 0)}`, eyeX, axisY + 41);
+
+  ctx.font = '10px system-ui, -apple-system, sans-serif';
+  ctx.fillStyle = palette.textMuted;
+  ctx.textBaseline = 'bottom';
+  ctx.fillText(
+    `L = Fоб + Fок = ${formatRu(metrics.tubeLengthMm, 0)} мм · β = Γ·α`,
+    width / 2,
+    height - 6,
+  );
   ctx.restore();
 }
 
