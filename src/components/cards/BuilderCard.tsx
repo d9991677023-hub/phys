@@ -1,11 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { renderFormulaHtml } from '../../engine/formula';
+import { useTheme } from '../../engine/theme';
 import type {
   FormulaBuilderCardData,
   FormulaBuilderVariant,
   FormulaToken,
   SymbolDef,
 } from '../../schema/lessonSchema';
+import { getReadableColor } from '../../sims/canvasTheme';
 
 export function validateTokenSequence(
   selectedIds: string[],
@@ -93,6 +95,7 @@ function ColoredKatex({
   symbols: Record<string, SymbolDef>;
 }) {
   const ref = useRef<HTMLSpanElement | null>(null);
+  const { theme } = useTheme();
   const html = useMemo(
     () => renderFormulaHtml(latex, { displayMode: false }),
     [latex],
@@ -109,10 +112,10 @@ function ColoredKatex({
         `.${escapeCssId(`sym-${key}`)}`,
       );
       for (const node of nodes) {
-        node.style.color = sym.color;
+        node.style.color = getReadableColor(sym.color, theme);
       }
     }
-  }, [html, symbols]);
+  }, [html, symbols, theme]);
 
   return <span ref={ref} />;
 }
@@ -130,6 +133,7 @@ export function BuilderCard({
   isCompleted,
   onComplete,
 }: BuilderCardProps) {
+  const { theme } = useTheme();
   const variants = useMemo(() => getBuilderVariants(card), [card]);
 
   const [activeVariant, setActiveVariant] = useState<FormulaBuilderVariant>(() =>
@@ -250,9 +254,9 @@ export function BuilderCard({
   const solved = status === 'correct';
 
   return (
-    <article className="flex flex-col gap-4 rounded-3xl border border-slate-800 bg-slate-900/75 p-5 shadow-lg">
+    <article className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/75 dark:shadow-lg">
       <div className="flex items-center justify-between gap-2">
-        <span className="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-cyan-300 uppercase">
+        <span className="rounded-full border border-cyan-500/35 bg-cyan-50 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-cyan-700 uppercase dark:border-cyan-400/30 dark:bg-cyan-500/10 dark:text-cyan-300">
           Конструктор формулы
         </span>
 
@@ -260,7 +264,7 @@ export function BuilderCard({
           <button
             type="button"
             onClick={handleSwitchVariant}
-            className="rounded-xl border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-[11px] font-medium text-slate-200 transition hover:bg-slate-700 active:scale-95"
+            className="rounded-xl border border-slate-300 bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-700 transition hover:bg-slate-200 active:scale-95 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             Другая переменная
           </button>
@@ -268,17 +272,17 @@ export function BuilderCard({
       </div>
 
       <div>
-        <h2 className="text-xl font-semibold leading-snug text-white">
+        <h2 className="text-xl font-semibold leading-snug text-slate-900 dark:text-white">
           {card.title}
         </h2>
         <p
           data-testid="builder-prompt"
-          className="mt-1.5 text-sm leading-relaxed text-slate-300"
+          className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300"
         >
           {activeVariant.prompt}
         </p>
         {variants.length > 1 ? (
-          <p className="mt-1 text-[11px] text-slate-400">
+          <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
             Вариантов в конструкторе: {variants.length} (выбираются случайно)
           </p>
         ) : null}
@@ -289,20 +293,20 @@ export function BuilderCard({
         data-testid="builder-assembly"
         data-variant-id={activeVariant.id}
         data-shaking={isShaking ? 'true' : 'false'}
-        className={`flex min-h-[72px] flex-wrap items-center gap-2 rounded-2xl border bg-slate-950/90 px-4 py-3 transition ${
+        className={`flex min-h-[72px] flex-wrap items-center gap-2 rounded-2xl border bg-slate-50 px-4 py-3 transition dark:bg-slate-950/90 ${
           solved
-            ? 'border-emerald-400/60 bg-emerald-500/10'
+            ? 'border-emerald-500/60 bg-emerald-50 dark:border-emerald-400/60 dark:bg-emerald-500/10'
             : status === 'error'
-              ? 'border-rose-400/70 bg-rose-500/10'
-              : 'border-slate-700'
+              ? 'border-rose-500/70 bg-rose-50 dark:border-rose-400/70 dark:bg-rose-500/10'
+              : 'border-slate-300 dark:border-slate-700'
         } ${isShaking ? 'animate-builder-shake' : ''}`}
       >
-        <span className="shrink-0 text-xl font-semibold text-slate-100">
+        <span className="shrink-0 text-xl font-semibold text-slate-900 dark:text-slate-100">
           <ColoredKatex latex={activeVariant.targetLeftLatex} symbols={symbols} />
         </span>
 
         {selectedIds.length === 0 ? (
-          <span className="rounded-xl border border-dashed border-slate-700 px-3 py-1.5 text-xs text-slate-500">
+          <span className="rounded-xl border border-dashed border-slate-300 px-3 py-1.5 text-xs text-slate-500 dark:border-slate-700">
             Нажимай на плитки ниже…
           </span>
         ) : (
@@ -314,6 +318,7 @@ export function BuilderCard({
             const symColor = token.symbolKey
               ? symbols[token.symbolKey]?.color
               : undefined;
+            const readable = symColor ? getReadableColor(symColor, theme) : undefined;
 
             return (
               <button
@@ -322,11 +327,12 @@ export function BuilderCard({
                 disabled={solved}
                 onClick={() => handleRemoveAt(index)}
                 aria-label={`Убрать элемент ${token.latex}`}
-                className="inline-flex min-h-[42px] items-center justify-center rounded-xl border bg-slate-900 px-3 py-1.5 text-lg font-medium text-white shadow-sm transition hover:bg-slate-800 active:scale-95 disabled:cursor-default"
-                style={{
-                  borderColor: symColor ?? '#475569',
-                  color: symColor ?? '#f8fafc',
-                }}
+                className="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-lg font-medium text-slate-900 shadow-sm transition hover:bg-slate-100 active:scale-95 disabled:cursor-default dark:border-slate-600 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
+                style={
+                  readable
+                    ? ({ borderColor: readable, color: readable } as CSSProperties)
+                    : undefined
+                }
               >
                 <ColoredKatex latex={token.latex} symbols={symbols} />
               </button>
@@ -337,12 +343,12 @@ export function BuilderCard({
 
       {/* Token tray */}
       <div>
-        <p className="mb-2 text-[11px] font-medium text-slate-400">
+        <p className="mb-2 text-[11px] font-medium text-slate-500 dark:text-slate-400">
           Доступные элементы
         </p>
         <div
           data-testid="builder-tray"
-          className="flex min-h-[56px] flex-wrap gap-2 rounded-2xl border border-slate-800/90 bg-slate-950/50 p-3"
+          className="flex min-h-[56px] flex-wrap gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800/90 dark:bg-slate-950/50"
         >
           {availableTokens.length === 0 ? (
             <span className="text-xs text-slate-500">
@@ -353,6 +359,7 @@ export function BuilderCard({
               const symColor = token.symbolKey
                 ? symbols[token.symbolKey]?.color
                 : undefined;
+              const readable = symColor ? getReadableColor(symColor, theme) : undefined;
 
               return (
                 <button
@@ -362,13 +369,18 @@ export function BuilderCard({
                   onClick={() => handleAddToken(token.id)}
                   data-token-id={token.id}
                   aria-label={`Добавить элемент ${token.latex}`}
-                  className="inline-flex min-h-[44px] min-w-[48px] items-center justify-center rounded-xl border bg-slate-900 px-3.5 py-2 text-lg font-medium text-slate-100 shadow transition hover:bg-slate-800 active:scale-95 disabled:cursor-default disabled:opacity-50"
-                  style={{
-                    borderColor: symColor
-                      ? `color-mix(in srgb, ${symColor} 55%, #334155)`
-                      : '#475569',
-                    color: symColor ?? '#f8fafc',
-                  }}
+                  className="inline-flex min-h-[44px] min-w-[48px] items-center justify-center rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-lg font-medium text-slate-900 shadow-sm transition hover:bg-slate-100 active:scale-95 disabled:cursor-default disabled:opacity-50 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:shadow dark:hover:bg-slate-800"
+                  style={
+                    readable
+                      ? ({
+                          borderColor:
+                            theme === 'dark'
+                              ? `color-mix(in srgb, ${readable} 55%, #334155)`
+                              : `color-mix(in srgb, ${readable} 55%, #cbd5e1)`,
+                          color: readable,
+                        } as CSSProperties)
+                      : undefined
+                  }
                 >
                   <ColoredKatex latex={token.latex} symbols={symbols} />
                 </button>
@@ -385,7 +397,7 @@ export function BuilderCard({
             type="button"
             onClick={handleClear}
             disabled={selectedIds.length === 0}
-            className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             Очистить
           </button>
@@ -393,7 +405,7 @@ export function BuilderCard({
             type="button"
             onClick={handleCheck}
             disabled={selectedIds.length === 0}
-            className="flex-1 rounded-xl bg-sky-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-500"
+            className="flex-1 rounded-xl bg-sky-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-slate-800"
           >
             Проверить
           </button>
@@ -405,9 +417,9 @@ export function BuilderCard({
         <div
           role="status"
           aria-live="polite"
-          className="rounded-2xl border border-rose-400/40 bg-rose-500/10 p-3.5 text-sm text-rose-100"
+          className="rounded-2xl border border-rose-500/40 bg-rose-50 p-3.5 text-sm text-rose-950 dark:border-rose-400/40 dark:bg-rose-500/10 dark:text-rose-100"
         >
-          <p className="text-xs font-semibold tracking-wide text-rose-300 uppercase">
+          <p className="text-xs font-semibold tracking-wide text-rose-700 uppercase dark:text-rose-300">
             Пока неверно
           </p>
           <p className="mt-1">
@@ -417,7 +429,7 @@ export function BuilderCard({
           <button
             type="button"
             onClick={() => setShowHint((prev) => !prev)}
-            className="mt-3 rounded-xl border border-amber-400/40 bg-amber-500/15 px-3 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/25"
+            className="mt-3 rounded-xl border border-amber-500/40 bg-amber-100 px-3 py-1.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-200 dark:border-amber-400/40 dark:bg-amber-500/15 dark:text-amber-200 dark:hover:bg-amber-500/25"
           >
             {showHint ? 'Скрыть подсказку' : 'Показать подсказку'}
           </button>
@@ -427,9 +439,9 @@ export function BuilderCard({
       {showHint && !solved ? (
         <div
           data-testid="builder-hint"
-          className="rounded-2xl border border-amber-400/30 bg-amber-500/10 p-3.5 text-xs leading-relaxed text-amber-100"
+          className="rounded-2xl border border-amber-500/35 bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-950 dark:border-amber-400/30 dark:bg-amber-500/10 dark:text-amber-100"
         >
-          <span className="font-semibold text-amber-300">Подсказка: </span>
+          <span className="font-semibold text-amber-800 dark:text-amber-300">Подсказка: </span>
           {activeVariant.hint}
         </div>
       ) : null}
@@ -439,9 +451,9 @@ export function BuilderCard({
           role="status"
           aria-live="polite"
           data-testid="builder-success"
-          className="rounded-2xl border border-emerald-400/40 bg-emerald-500/15 p-3.5 text-sm leading-relaxed text-emerald-100"
+          className="rounded-2xl border border-emerald-500/40 bg-emerald-50 p-3.5 text-sm leading-relaxed text-emerald-950 dark:border-emerald-400/40 dark:bg-emerald-500/15 dark:text-emerald-100"
         >
-          <p className="text-xs font-semibold tracking-wide text-emerald-300 uppercase">
+          <p className="text-xs font-semibold tracking-wide text-emerald-700 uppercase dark:text-emerald-300">
             Верно!
           </p>
           <p className="mt-1">

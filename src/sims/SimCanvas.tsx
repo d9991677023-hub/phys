@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTheme } from '../engine/theme';
 
 export const MAX_SIM_DT = 0.05;
 
@@ -49,6 +50,7 @@ export function SimCanvas({
   const onStepRef = useRef(onStep);
   const onDrawRef = useRef(onDraw);
   const [containerWidth, setContainerWidth] = useState(340);
+  const { theme } = useTheme();
 
   onStepRef.current = onStep;
   onDrawRef.current = onDraw;
@@ -116,7 +118,7 @@ export function SimCanvas({
   useEffect(() => {
     drawFrame(containerWidth);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [containerWidth, height, isRunning, ...drawDeps]);
+  }, [containerWidth, height, isRunning, theme, ...drawDeps]);
 
   useEffect(() => {
     if (!isRunning) {
@@ -190,7 +192,7 @@ export function SimCanvas({
   return (
     <div
       ref={containerRef}
-      className={`w-full overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 ${className}`}
+      className={`w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950 ${className}`}
       data-testid="sim-canvas-wrapper"
     >
       <canvas

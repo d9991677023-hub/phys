@@ -1,4 +1,6 @@
+import type { Theme } from '../engine/theme';
 import type { SymbolDef } from '../schema/lessonSchema';
+import { getCanvasPalette, getReadableColor } from './canvasTheme';
 
 export interface VectorProjParams {
   A: number;
@@ -17,6 +19,7 @@ export interface VectorProjectionResult {
 export interface DrawVectorProjOptions {
   params: VectorProjParams;
   symbols: Record<string, SymbolDef>;
+  theme?: Theme;
 }
 
 const DEFAULT_COLORS = {
@@ -77,20 +80,21 @@ export function drawVectorProjScene(
   height: number,
   options: DrawVectorProjOptions,
 ): void {
-  const { params, symbols } = options;
+  const { params, symbols, theme = 'dark' } = options;
+  const palette = getCanvasPalette(theme);
   const proj = computeVectorProjection(params);
   const maxVal =
     Number.isFinite(params.maxA) && (params.maxA ?? 0) > 0
       ? params.maxA!
       : Math.max(10, Math.ceil(proj.A / 2) * 2);
 
-  const colorA = symbols.A?.color ?? DEFAULT_COLORS.A;
-  const colorAx = symbols.Ax?.color ?? DEFAULT_COLORS.Ax;
-  const colorAy = symbols.Ay?.color ?? DEFAULT_COLORS.Ay;
-  const colorAlpha = symbols.alpha?.color ?? DEFAULT_COLORS.alpha;
+  const colorA = getReadableColor(symbols.A?.color ?? DEFAULT_COLORS.A, theme);
+  const colorAx = getReadableColor(symbols.Ax?.color ?? DEFAULT_COLORS.Ax, theme);
+  const colorAy = getReadableColor(symbols.Ay?.color ?? DEFAULT_COLORS.Ay, theme);
+  const colorAlpha = getReadableColor(symbols.alpha?.color ?? DEFAULT_COLORS.alpha, theme);
 
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = '#091020';
+  ctx.fillStyle = palette.bg;
   ctx.fillRect(0, 0, width, height);
 
   const normAlpha = ((proj.alphaDeg % 360) + 360) % 360;
@@ -137,7 +141,7 @@ export function drawVectorProjScene(
 
   // Grid
   ctx.save();
-  ctx.strokeStyle = DEFAULT_COLORS.grid;
+  ctx.strokeStyle = palette.grid;
   ctx.lineWidth = 1;
   for (let gx = gridMinX; gx <= gridMaxX; gx += gridStep) {
     const cx = toCanvasX(gx);
@@ -162,7 +166,7 @@ export function drawVectorProjScene(
   const yAxisTop = toCanvasY(gridMaxY) - 12;
 
   ctx.save();
-  ctx.strokeStyle = DEFAULT_COLORS.axis;
+  ctx.strokeStyle = palette.axis;
   ctx.lineWidth = 1.6;
   ctx.beginPath();
   ctx.moveTo(xAxisLeft, originY);
@@ -172,12 +176,12 @@ export function drawVectorProjScene(
   ctx.stroke();
   ctx.restore();
 
-  drawArrowHead(ctx, xAxisRight, originY, 0, 7, DEFAULT_COLORS.axis);
-  drawArrowHead(ctx, originX, yAxisTop, -Math.PI / 2, 7, DEFAULT_COLORS.axis);
+  drawArrowHead(ctx, xAxisRight, originY, 0, 7, palette.axis);
+  drawArrowHead(ctx, originX, yAxisTop, -Math.PI / 2, 7, palette.axis);
 
   // Axis labels & ticks
   ctx.save();
-  ctx.fillStyle = DEFAULT_COLORS.text;
+  ctx.fillStyle = palette.axisText;
   ctx.font = '10px system-ui, -apple-system, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'top';
@@ -202,7 +206,7 @@ export function drawVectorProjScene(
     ctx.fillText(String(gy), originX - 6, toCanvasY(gy));
   }
   ctx.font = 'bold 11px system-ui, -apple-system, sans-serif';
-  ctx.fillStyle = '#cbd5e1';
+  ctx.fillStyle = palette.text;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillText('x', xAxisRight + 4, originY);
@@ -239,7 +243,7 @@ export function drawVectorProjScene(
     const sx = proj.Ax >= 0 ? -1 : 1;
     const sy = proj.Ay >= 0 ? -1 : 1;
     ctx.save();
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+    ctx.strokeStyle = palette.gridMinor;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(tipX + sx * marker, originY);

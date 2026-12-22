@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useTheme } from '../engine/theme';
 import {
   computeEnergyTrackEnergies,
   createInitialEnergyTrackState,
@@ -15,6 +16,7 @@ export function EnergyTrackScene({
   symbols,
   onSimulationStateChange,
 }: SimSceneProps) {
+  const { theme } = useTheme();
   const trackParams: EnergyTrackParams = useMemo(
     () => ({
       h: params.h ?? 5,
@@ -65,9 +67,10 @@ export function EnergyTrackScene({
         params: trackParams,
         state,
         symbols,
+        theme,
       });
     },
-    [trackParams, state, symbols],
+    [trackParams, state, symbols, theme],
   );
 
   const energies = computeEnergyTrackEnergies(trackParams, state);
@@ -86,7 +89,7 @@ export function EnergyTrackScene({
         ariaLabel="Движение тележки по горке с живыми столбиками энергий Ep, Ek и Q"
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300">
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full" style={{ backgroundColor: colorEp }} />
@@ -102,7 +105,7 @@ export function EnergyTrackScene({
           </span>
         </div>
 
-        <span className="font-mono text-slate-400">
+        <span className="font-mono text-slate-500 dark:text-slate-400">
           Ep+Ek+Q = {energies.E_total.toFixed(0)} Дж
         </span>
       </div>

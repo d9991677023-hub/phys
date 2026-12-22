@@ -1,4 +1,6 @@
+import type { Theme } from '../engine/theme';
 import type { SymbolDef } from '../schema/lessonSchema';
+import { getCanvasPalette, getReadableColor } from './canvasTheme';
 import { clampSimDt } from './SimCanvas';
 
 export interface NewtonDynamicsParams {
@@ -26,6 +28,7 @@ export interface DrawNewtonDynamicsOptions {
   params: NewtonDynamicsParams;
   state: NewtonDynamicsState;
   symbols: Record<string, SymbolDef>;
+  theme?: Theme;
 }
 
 const DEFAULT_COLORS = {
@@ -181,18 +184,21 @@ export function drawNewtonDynamicsScene(
   height: number,
   options: DrawNewtonDynamicsOptions,
 ): void {
-  const { params, state, symbols } = options;
+  const { params, state, symbols, theme = 'dark' } = options;
+  const palette = getCanvasPalette(theme);
   const safe = sanitizeParams(params);
   const { F_res, a, isBalanced } = computeNewtonDynamics(safe);
 
-  const colorF1 = symbols.F1?.color ?? DEFAULT_COLORS.F1;
-  const colorF2 = symbols.F2?.color ?? DEFAULT_COLORS.F2;
-  const colorFres = symbols.F_res?.color ?? symbols.F?.color ?? DEFAULT_COLORS.F_res;
-  const colorA = symbols.a?.color ?? DEFAULT_COLORS.a;
-  const colorM = symbols.m?.color ?? DEFAULT_COLORS.m;
+  const colorF1 = getReadableColor(symbols.F1?.color ?? DEFAULT_COLORS.F1, theme);
+  const colorF2 = getReadableColor(symbols.F2?.color ?? DEFAULT_COLORS.F2, theme);
+  const colorFres = getReadableColor(symbols.F_res?.color ?? symbols.F?.color ?? DEFAULT_COLORS.F_res, theme);
+  const colorA = getReadableColor(symbols.a?.color ?? DEFAULT_COLORS.a, theme);
+  const colorM = symbols.m?.color
+    ? getReadableColor(symbols.m.color, theme)
+    : palette.blockStroke;
 
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = '#091020';
+  ctx.fillStyle = palette.bg;
   ctx.fillRect(0, 0, width, height);
 
   const padL = 24;
@@ -211,23 +217,23 @@ export function drawNewtonDynamicsScene(
   const tickStep = safe.trackLength <= 20 ? 5 : 10;
   for (let xm = -halfTrack; xm <= halfTrack + 1e-6; xm += tickStep) {
     const cx = centerOriginX + xm * pxPerMeter;
-    ctx.strokeStyle = Math.abs(xm) < 1e-6 ? 'rgba(148, 163, 184, 0.55)' : DEFAULT_COLORS.grid;
+    ctx.strokeStyle = Math.abs(xm) < 1e-6 ? palette.axis : palette.grid;
     ctx.lineWidth = Math.abs(xm) < 1e-6 ? 1.4 : 1;
     ctx.beginPath();
     ctx.moveTo(cx, 32);
     ctx.lineTo(cx, trackY + 5);
     ctx.stroke();
 
-    ctx.fillStyle = DEFAULT_COLORS.text;
+    ctx.fillStyle = palette.axisText;
     ctx.fillText(`${Math.round(xm)} м`, cx, trackY + 9);
   }
   ctx.restore();
 
   // Surface
   ctx.save();
-  ctx.fillStyle = 'rgba(30, 41, 59, 0.8)';
+  ctx.fillStyle = palette.surface;
   ctx.fillRect(0, trackY, width, height - trackY);
-  ctx.strokeStyle = DEFAULT_COLORS.track;
+  ctx.strokeStyle = palette.axis;
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(10, trackY);
@@ -245,7 +251,7 @@ export function drawNewtonDynamicsScene(
   const blockCenterY = blockTop + blockH / 2;
 
   ctx.save();
-  ctx.fillStyle = '#1e293b';
+  ctx.fillStyle = palette.blockFill;
   ctx.strokeStyle = colorM;
   ctx.lineWidth = 2.4;
   ctx.beginPath();
@@ -345,7 +351,7 @@ export function drawNewtonDynamicsScene(
   ctx.fillStyle = colorA;
   ctx.fillText(`a = ${formatRu(a, 2)} м/с²`, width / 2, 10);
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#cbd5e1';
+  ctx.fillStyle = palette.text;
   ctx.fillText(`v = ${formatRu(state.v, 1)} м/с`, width - 12, 10);
   ctx.restore();
 }

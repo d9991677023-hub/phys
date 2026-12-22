@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useTheme } from '../engine/theme';
 import {
   computeInclinedPlaneForces,
   createInitialInclinedPlaneState,
@@ -15,6 +16,7 @@ export function InclinedPlaneScene({
   symbols,
   onSimulationStateChange,
 }: SimSceneProps) {
+  const { theme } = useTheme();
   const planeParams: InclinedPlaneParams = useMemo(
     () => ({
       angleDeg: params.alpha ?? 30,
@@ -66,9 +68,10 @@ export function InclinedPlaneScene({
         params: planeParams,
         state,
         symbols,
+        theme,
       });
     },
-    [planeParams, state, symbols],
+    [planeParams, state, symbols, theme],
   );
 
   const forces = useMemo(
@@ -95,7 +98,7 @@ export function InclinedPlaneScene({
         ariaLabel="Тело на наклонной плоскости с векторами сил mg, N и F_тр"
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300">
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1.5">
             <span
@@ -120,7 +123,7 @@ export function InclinedPlaneScene({
           </span>
         </div>
 
-        <span className="font-mono text-slate-400">
+        <span className="font-mono text-slate-500 dark:text-slate-400">
           {forces.isSliding
             ? `s = ${state.s.toFixed(1).replace('.', ',')} м`
             : 'Равновесие'}

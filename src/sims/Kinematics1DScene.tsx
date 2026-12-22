@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useTheme } from '../engine/theme';
 import {
   computeKinematicsAt,
   createInitialKinematics1DState,
@@ -21,6 +22,7 @@ export function Kinematics1DScene({
   visualOptions,
   onSimulationStateChange,
 }: SimSceneProps) {
+  const { theme } = useTheme();
   const kParams: Kinematics1DParams = useMemo(
     () => ({
       v0: params.v0 ?? 0,
@@ -81,9 +83,10 @@ export function Kinematics1DScene({
         state,
         symbols,
         graphMode,
+        theme,
       });
     },
-    [kParams, state, symbols, graphMode],
+    [kParams, state, symbols, graphMode, theme],
   );
 
   const colorX = symbols.x?.color ?? '#38bdf8';
@@ -101,7 +104,7 @@ export function Kinematics1DScene({
         ariaLabel="Движение тела по оси X и синхронный график скорости или координаты"
       />
 
-      <div className="flex items-center justify-between gap-2 text-[11px] text-slate-300">
+      <div className="flex items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300">
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full" style={{ backgroundColor: colorX }} />
@@ -118,7 +121,7 @@ export function Kinematics1DScene({
         </div>
 
         <div
-          className="inline-flex rounded-lg border border-slate-700 bg-slate-900 p-0.5"
+          className="inline-flex rounded-lg border border-slate-300 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-900"
           role="group"
           aria-label="Выбор графика"
         >
@@ -128,8 +131,8 @@ export function Kinematics1DScene({
             aria-pressed={graphMode === 'v'}
             className={`rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold transition ${
               graphMode === 'v'
-                ? 'bg-emerald-500/20 text-emerald-300'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+                : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
             }`}
           >
             v(t)
@@ -140,8 +143,8 @@ export function Kinematics1DScene({
             aria-pressed={graphMode === 'x'}
             className={`rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold transition ${
               graphMode === 'x'
-                ? 'bg-sky-500/20 text-sky-300'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-sky-500/20 text-sky-700 dark:text-sky-300'
+                : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
             }`}
           >
             x(t)

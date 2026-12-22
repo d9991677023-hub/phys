@@ -1,4 +1,6 @@
+import type { Theme } from '../engine/theme';
 import type { SymbolDef } from '../schema/lessonSchema';
+import { getCanvasPalette, getReadableColor } from './canvasTheme';
 import { clampSimDt } from './SimCanvas';
 
 export type CollisionType = 'inelastic' | 'elastic';
@@ -36,6 +38,7 @@ export interface DrawCollision1DOptions {
   params: Collision1DParams;
   state: Collision1DState;
   symbols: Record<string, SymbolDef>;
+  theme?: Theme;
 }
 
 const CART_HALF_WIDTH_M = 0.55;
@@ -235,20 +238,21 @@ export function drawCollision1DScene(
   height: number,
   options: DrawCollision1DOptions,
 ): void {
-  const { params, state, symbols } = options;
+  const { params, state, symbols, theme = 'dark' } = options;
+  const palette = getCanvasPalette(theme);
   const safe = sanitizeParams(params);
   const metrics = computeCollision1DMetrics(safe);
 
-  const colorM1 = symbols.m1?.color ?? '#f59e0b';
-  const colorM2 = symbols.m2?.color ?? '#c084fc';
-  const colorV1 = symbols.v1?.color ?? '#22d3ee';
-  const colorV2 = symbols.v2?.color ?? '#fb7185';
-  const colorU = symbols.u?.color ?? '#4ade80';
-  const colorP = symbols.p?.color ?? '#38bdf8';
-  const colorEk = symbols.Ek?.color ?? '#fbbf24';
+  const colorM1 = getReadableColor(symbols.m1?.color ?? '#f59e0b', theme);
+  const colorM2 = getReadableColor(symbols.m2?.color ?? '#c084fc', theme);
+  const colorV1 = getReadableColor(symbols.v1?.color ?? '#22d3ee', theme);
+  const colorV2 = getReadableColor(symbols.v2?.color ?? '#fb7185', theme);
+  const colorU = getReadableColor(symbols.u?.color ?? '#4ade80', theme);
+  const colorP = getReadableColor(symbols.p?.color ?? '#38bdf8', theme);
+  const colorEk = getReadableColor(symbols.Ek?.color ?? '#fbbf24', theme);
 
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = '#091020';
+  ctx.fillStyle = palette.bg;
   ctx.fillRect(0, 0, width, height);
 
   const padX = 20;
@@ -258,8 +262,8 @@ export function drawCollision1DScene(
 
   // Scale ticks
   ctx.save();
-  ctx.strokeStyle = 'rgba(51, 65, 85, 0.5)';
-  ctx.fillStyle = '#94a3b8';
+  ctx.strokeStyle = palette.grid;
+  ctx.fillStyle = palette.axisText;
   ctx.lineWidth = 1;
   ctx.font = '10px system-ui, -apple-system, sans-serif';
   ctx.textAlign = 'center';
@@ -276,9 +280,9 @@ export function drawCollision1DScene(
 
   // Track
   ctx.save();
-  ctx.fillStyle = 'rgba(30, 41, 59, 0.85)';
+  ctx.fillStyle = palette.surface;
   ctx.fillRect(0, trackY, width, height - trackY);
-  ctx.strokeStyle = '#64748b';
+  ctx.strokeStyle = palette.axis;
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(padX - 6, trackY);
@@ -293,7 +297,7 @@ export function drawCollision1DScene(
     const top = trackY - h - 8;
 
     ctx.save();
-    ctx.fillStyle = '#1e293b';
+    ctx.fillStyle = palette.blockFill;
     ctx.strokeStyle = borderColor;
     ctx.lineWidth = 2.5;
     ctx.beginPath();
@@ -307,8 +311,8 @@ export function drawCollision1DScene(
     ctx.textBaseline = 'middle';
     ctx.fillText(`${label}:${mass}`, cx, top + h / 2);
 
-    ctx.fillStyle = '#0f172a';
-    ctx.strokeStyle = '#94a3b8';
+    ctx.fillStyle = palette.wheelFill;
+    ctx.strokeStyle = palette.wheelStroke;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(cx - w * 0.26, trackY - 5, 5, 0, Math.PI * 2);

@@ -15,6 +15,7 @@ import type {
 import { BuilderCard } from './cards/BuilderCard';
 import { TaskCard } from './cards/TaskCard';
 import { IntuitionQuizCard } from './IntuitionQuizCard';
+import { ThemeToggleButton } from './ThemeToggleButton';
 
 type ReviewableCard =
   | IntuitionQuizCardData
@@ -131,18 +132,19 @@ export function SrsReviewPlayer({
   if (status === 'loading') {
     return (
       <div className="flex min-h-dvh flex-col">
-        <header className="safe-top safe-x flex items-center gap-3 border-b border-slate-800/80 bg-[#0F172A]/95 pb-3">
+        <header className="safe-top safe-x flex items-center gap-3 border-b border-slate-200 bg-slate-50/95 pb-3 dark:border-slate-800/80 dark:bg-[#0F172A]/95">
           <button
             type="button"
             onClick={onExit}
-            className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200"
+            className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
           >
             ← Уроки
           </button>
-          <span className="text-sm text-slate-400">Подготовка разминки…</span>
+          <span className="flex-1 text-sm text-slate-500 dark:text-slate-400">Подготовка разминки…</span>
+          <ThemeToggleButton />
         </header>
         <main className="safe-x flex flex-1 items-center justify-center">
-          <div className="h-36 w-full animate-pulse rounded-3xl border border-slate-800 bg-slate-900/60" />
+          <div className="h-36 w-full animate-pulse rounded-3xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/60" />
         </main>
       </div>
     );
@@ -151,24 +153,25 @@ export function SrsReviewPlayer({
   if (status === 'error' || items.length === 0) {
     return (
       <div className="flex min-h-dvh flex-col">
-        <header className="safe-top safe-x flex items-center gap-3 border-b border-slate-800/80 bg-[#0F172A]/95 pb-3">
+        <header className="safe-top safe-x flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-50/95 pb-3 dark:border-slate-800/80 dark:bg-[#0F172A]/95">
           <button
             type="button"
             onClick={onExit}
-            className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200"
+            className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
           >
             ← Уроки
           </button>
+          <ThemeToggleButton />
         </header>
         <main className="safe-x flex flex-1 flex-col justify-center py-8">
-          <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-6 text-center">
-            <h2 className="text-lg font-semibold text-white">
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 text-center dark:border-slate-800 dark:bg-slate-900/80">
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
               {status === 'error'
                 ? 'Не удалось загрузить разминку'
                 : 'Очередь повторения пуста'}
             </h2>
             {errorMessage ? (
-              <p className="mt-2 text-sm text-slate-300">{errorMessage}</p>
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{errorMessage}</p>
             ) : null}
             <button
               type="button"
@@ -192,7 +195,7 @@ export function SrsReviewPlayer({
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="safe-top safe-x sticky top-0 z-10 border-b border-slate-800/80 bg-[#0F172A]/95 pb-3 backdrop-blur">
+      <header className="safe-top safe-x sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 pb-3 backdrop-blur dark:border-slate-800/80 dark:bg-[#0F172A]/95">
         <div
           role="progressbar"
           aria-label="Прогресс разминки"
@@ -204,7 +207,7 @@ export function SrsReviewPlayer({
           {items.map((item, idx) => (
             <div
               key={item.entry.cardId}
-              className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-800"
+              className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"
             >
               <div
                 className={`h-full rounded-full bg-amber-400 transition-all duration-300 ${
@@ -215,35 +218,38 @@ export function SrsReviewPlayer({
           ))}
         </div>
 
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={onExit}
-            className="shrink-0 rounded-xl border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-800"
+            className="shrink-0 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             ← Выйти
           </button>
-          <div className="min-w-0 text-center">
-            <p className="truncate text-xs font-semibold text-amber-300">
+          <div className="min-w-0 flex-1 text-center">
+            <p className="truncate text-xs font-semibold text-amber-700 dark:text-amber-300">
               Разминка SRS
             </p>
-            <p className="truncate text-[11px] text-slate-400">
+            <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
               {currentItem.lessonTitle}
             </p>
           </div>
-          <span className="shrink-0 font-mono text-xs text-slate-400">
-            {isFinished ? total : currentIndex + 1} / {total}
-          </span>
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+              {isFinished ? total : currentIndex + 1} / {total}
+            </span>
+            <ThemeToggleButton />
+          </div>
         </div>
       </header>
 
       <main className="safe-x flex flex-1 flex-col py-5">
         {isFinished ? (
-          <section className="my-auto flex flex-col gap-5 rounded-3xl border border-emerald-400/30 bg-slate-900/80 p-6 text-center shadow-lg">
-            <h2 className="text-2xl font-semibold text-white">
+          <section className="my-auto flex flex-col gap-5 rounded-3xl border border-emerald-500/40 bg-white p-6 text-center shadow-lg dark:border-emerald-400/30 dark:bg-slate-900/80">
+            <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">
               Разминка завершена!
             </h2>
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-slate-600 dark:text-slate-300">
               Повторено карточек: {total}. Точность с 1-й попытки: {accuracy}%.
             </p>
             <button
@@ -293,7 +299,7 @@ export function SrsReviewPlayer({
       </main>
 
       {!isFinished ? (
-        <footer className="safe-bottom safe-x sticky bottom-0 z-10 border-t border-slate-800/80 bg-[#0F172A]/95 pt-3 backdrop-blur">
+        <footer className="safe-bottom safe-x sticky bottom-0 z-10 border-t border-slate-200 bg-slate-50/95 pt-3 backdrop-blur dark:border-slate-800/80 dark:bg-[#0F172A]/95">
           <button
             type="button"
             disabled={!isCurrentDone}
@@ -304,7 +310,7 @@ export function SrsReviewPlayer({
                 setCurrentIndex((i) => Math.min(i + 1, total - 1));
               }
             }}
-            className="w-full rounded-xl bg-sky-500 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-500"
+            className="w-full rounded-xl bg-sky-500 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-slate-800"
           >
             {isLast ? 'Завершить разминку' : 'Далее'}
           </button>

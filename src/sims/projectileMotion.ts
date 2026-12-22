@@ -1,4 +1,6 @@
+import type { Theme } from '../engine/theme';
 import type { SimMode, SymbolDef } from '../schema/lessonSchema';
+import { getCanvasPalette, getReadableColor } from './canvasTheme';
 import { clampSimDt } from './SimCanvas';
 
 export interface ProjectileParams {
@@ -49,6 +51,7 @@ export interface DrawProjectileOptions {
   mode?: SimMode;
   targetDistance?: number | null;
   comparisonTolerance?: number;
+  theme?: Theme;
 }
 
 const DEFAULT_COLORS = {
@@ -277,15 +280,21 @@ export function drawProjectileScene(
     mode = 'explore',
     targetDistance = null,
     comparisonTolerance = 2,
+    theme = 'dark',
   } = options;
 
+  const palette = getCanvasPalette(theme);
   const safeParams = sanitizeParams(params);
   const metrics = computeProjectileMetrics(safeParams);
 
-  const colorV = symbols.v0?.color ?? symbols.v?.color ?? DEFAULT_COLORS.v;
-  const colorVx = symbols.vx?.color ?? DEFAULT_COLORS.vx;
-  const colorVy = symbols.vy?.color ?? DEFAULT_COLORS.vy;
-  const colorTrail = symbols.L?.color ?? DEFAULT_COLORS.trail;
+  const colorV = symbols.v0?.color
+    ? getReadableColor(symbols.v0.color, theme)
+    : symbols.v?.color
+      ? getReadableColor(symbols.v.color, theme)
+      : palette.text;
+  const colorVx = getReadableColor(symbols.vx?.color ?? DEFAULT_COLORS.vx, theme);
+  const colorVy = getReadableColor(symbols.vy?.color ?? DEFAULT_COLORS.vy, theme);
+  const colorTrail = getReadableColor(symbols.L?.color ?? DEFAULT_COLORS.trail, theme);
 
   const padLeft = 36;
   const padRight = 18;
@@ -322,14 +331,14 @@ export function drawProjectileScene(
   ctx.clearRect(0, 0, width, height);
 
   // Background
-  ctx.fillStyle = '#091020';
+  ctx.fillStyle = palette.bg;
   ctx.fillRect(0, 0, width, height);
 
   // Metric grid
   ctx.save();
-  ctx.strokeStyle = DEFAULT_COLORS.grid;
+  ctx.strokeStyle = palette.grid;
   ctx.lineWidth = 1;
-  ctx.fillStyle = DEFAULT_COLORS.axisText;
+  ctx.fillStyle = palette.axisText;
   ctx.font = '10px system-ui, -apple-system, sans-serif';
 
   ctx.textAlign = 'center';
@@ -361,10 +370,10 @@ export function drawProjectileScene(
 
   // Axes and ground
   ctx.save();
-  ctx.fillStyle = 'rgba(30, 41, 59, 0.75)';
+  ctx.fillStyle = palette.surface;
   ctx.fillRect(0, originY, width, height - originY);
 
-  ctx.strokeStyle = DEFAULT_COLORS.axis;
+  ctx.strokeStyle = palette.axis;
   ctx.lineWidth = 1.75;
   ctx.beginPath();
   ctx.moveTo(originX, padTop - 4);
@@ -372,7 +381,7 @@ export function drawProjectileScene(
   ctx.lineTo(width - padRight + 4, originY);
   ctx.stroke();
 
-  ctx.fillStyle = DEFAULT_COLORS.axisText;
+  ctx.fillStyle = palette.axisText;
   ctx.font = '10px system-ui, -apple-system, sans-serif';
   ctx.textAlign = 'right';
   ctx.textBaseline = 'top';
@@ -390,7 +399,7 @@ export function drawProjectileScene(
     const previewPoints = samplePreviewTrajectory(safeParams, 48);
     if (previewPoints.length > 1) {
       ctx.save();
-      ctx.strokeStyle = DEFAULT_COLORS.preview;
+      ctx.strokeStyle = palette.preview;
       ctx.lineWidth = 1.75;
       ctx.setLineDash([5, 5]);
       ctx.beginPath();
@@ -495,7 +504,7 @@ export function drawProjectileScene(
 
     // Dashed projection guides
     ctx.save();
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+    ctx.strokeStyle = palette.gridMinor;
     ctx.lineWidth = 1;
     ctx.setLineDash([3, 3]);
     ctx.beginPath();
@@ -529,7 +538,7 @@ export function drawProjectileScene(
   // Body circle
   ctx.save();
   ctx.fillStyle = colorTrail;
-  ctx.strokeStyle = '#0f172a';
+  ctx.strokeStyle = palette.bg;
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.arc(bodyX, bodyY, 6, 0, Math.PI * 2);

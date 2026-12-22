@@ -1,6 +1,12 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
+  color-scheme: light;
+}
+
+html.dark {
   color-scheme: dark;
 }
 
@@ -8,8 +14,8 @@ html,
 body {
   margin: 0;
   min-height: 100dvh;
-  background-color: #0f172a;
-  color: #f1f5f9;
+  background-color: #f8fafc;
+  color: #0f172a;
   font-family:
     system-ui,
     -apple-system,
@@ -18,6 +24,12 @@ body {
     Roboto,
     sans-serif;
   -webkit-tap-highlight-color: transparent;
+}
+
+html.dark,
+html.dark body {
+  background-color: #0f172a;
+  color: #f1f5f9;
 }
 
 .app-safe-shell {
@@ -51,6 +63,16 @@ body {
     transform 120ms ease;
 }
 
+/* Darken bright symbol colors on light backgrounds so KaTeX variables stay legible */
+html:not(.dark) .formula-symbol-interactive {
+  color: color-mix(in srgb, var(--sym-color, currentColor) 62%, #0f172a) !important;
+}
+
+html:not(.dark) .builder-token-sym {
+  color: color-mix(in srgb, var(--token-sym-color, #0f172a) 62%, #0f172a) !important;
+  border-color: color-mix(in srgb, var(--token-sym-color, #94a3b8) 65%, #cbd5e1) !important;
+}
+
 .formula-symbol-interactive:hover,
 .formula-symbol-interactive:focus-visible,
 .formula-symbol-active {
@@ -58,7 +80,7 @@ body {
 }
 
 .formula-symbol-interactive:focus-visible {
-  outline: 2px solid var(--sym-color, #38bdf8);
+  outline: 2px solid var(--sym-color, #0284c7);
   outline-offset: 2px;
 }
 

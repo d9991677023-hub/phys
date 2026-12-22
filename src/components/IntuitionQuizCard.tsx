@@ -23,18 +23,18 @@ export function IntuitionQuizCard({
     selectedOption !== null && selectedOption.id === card.correctOptionId;
 
   return (
-    <article className="flex flex-col gap-4 rounded-3xl border border-slate-800 bg-slate-900/75 p-5 shadow-lg">
+    <article className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/75 dark:shadow-lg">
       <div className="flex items-center gap-2">
-        <span className="rounded-full border border-violet-400/30 bg-violet-500/10 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-violet-300 uppercase">
+        <span className="rounded-full border border-violet-500/35 bg-violet-50 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-violet-700 uppercase dark:border-violet-400/30 dark:bg-violet-500/10 dark:text-violet-300">
           Проверка интуиции
         </span>
       </div>
 
-      <h2 className="text-xl font-semibold leading-snug text-white">
+      <h2 className="text-xl font-semibold leading-snug text-slate-900 dark:text-white">
         {card.title}
       </h2>
 
-      <p className="text-sm leading-relaxed text-slate-200">{card.question}</p>
+      <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-200">{card.question}</p>
 
       {card.formula ? (
         <FormulaBlock latex={card.formula} symbols={symbols} />
@@ -52,17 +52,17 @@ export function IntuitionQuizCard({
 
           const statusClasses =
             status === 'correct'
-              ? 'border-emerald-400/70 bg-emerald-500/15 text-emerald-50'
+              ? 'border-emerald-500/70 bg-emerald-50 text-emerald-950 dark:border-emerald-400/70 dark:bg-emerald-500/15 dark:text-emerald-50'
               : status === 'incorrect'
-                ? 'border-rose-400/70 bg-rose-500/15 text-rose-50'
-                : 'border-slate-700/90 bg-slate-950/60 text-slate-100 hover:border-slate-500 hover:bg-slate-800/70';
+                ? 'border-rose-500/70 bg-rose-50 text-rose-950 dark:border-rose-400/70 dark:bg-rose-500/15 dark:text-rose-50'
+                : 'border-slate-200 bg-slate-50 text-slate-900 hover:border-slate-400 hover:bg-slate-100 dark:border-slate-700/90 dark:bg-slate-950/60 dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-slate-800/70';
 
           const badgeClasses =
             status === 'correct'
-              ? 'border-emerald-400 bg-emerald-500 text-slate-950'
+              ? 'border-emerald-500 bg-emerald-500 text-slate-950 dark:border-emerald-400'
               : status === 'incorrect'
-                ? 'border-rose-400 bg-rose-500 text-white'
-                : 'border-slate-600 bg-slate-800 text-slate-300';
+                ? 'border-rose-500 bg-rose-500 text-white dark:border-rose-400'
+                : 'border-slate-300 bg-white text-slate-600 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300';
 
           return (
             <button
@@ -101,13 +101,13 @@ export function IntuitionQuizCard({
           aria-live="polite"
           className={`rounded-2xl border p-4 text-sm leading-relaxed ${
             isSelectedCorrect
-              ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-100'
-              : 'border-rose-400/40 bg-rose-500/10 text-rose-100'
+              ? 'border-emerald-500/40 bg-emerald-50 text-emerald-950 dark:border-emerald-400/40 dark:bg-emerald-500/10 dark:text-emerald-100'
+              : 'border-rose-500/40 bg-rose-50 text-rose-950 dark:border-rose-400/40 dark:bg-rose-500/10 dark:text-rose-100'
           }`}
         >
           <p
             className={`text-xs font-semibold tracking-wide uppercase ${
-              isSelectedCorrect ? 'text-emerald-300' : 'text-rose-300'
+              isSelectedCorrect ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'
             }`}
           >
             {isSelectedCorrect ? 'Верно!' : 'Не совсем так'}
@@ -115,7 +115,7 @@ export function IntuitionQuizCard({
           <p className="mt-1">{selectedOption.feedback}</p>
         </div>
       ) : (
-        <p className="text-center text-xs text-slate-400">
+        <p className="text-center text-xs text-slate-500 dark:text-slate-400">
           Выбери вариант ответа, чтобы продолжить урок
         </p>
       )}

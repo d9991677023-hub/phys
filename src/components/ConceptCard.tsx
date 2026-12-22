@@ -1,8 +1,10 @@
+import { useTheme } from '../engine/theme';
 import type {
   ConceptCardData,
   ConceptIllustration as ConceptIllustrationData,
   SymbolDef,
 } from '../schema/lessonSchema';
+import { getCanvasPalette, getReadableColor } from '../sims/canvasTheme';
 import { FormulaBlock } from './FormulaBlock';
 
 interface ConceptCardProps {
@@ -17,13 +19,15 @@ function ConceptIllustration({
   illustration: ConceptIllustrationData;
   symbols: Record<string, SymbolDef>;
 }) {
-  const colorF = symbols.F?.color ?? '#38bdf8';
-  const colorM = symbols.m?.color ?? '#fbbf24';
-  const colorA = symbols.a?.color ?? '#34d399';
-  const colorS = symbols.s?.color ?? '#38bdf8';
-  const colorV = symbols.v?.color ?? '#a78bfa';
-  const colorT = symbols.t?.color ?? '#fbbf24';
-  const colorDr = symbols.dr?.color ?? '#34d399';
+  const { theme } = useTheme();
+  const palette = getCanvasPalette(theme);
+  const colorF = getReadableColor(symbols.F?.color ?? '#38bdf8', theme);
+  const colorM = getReadableColor(symbols.m?.color ?? '#fbbf24', theme);
+  const colorA = getReadableColor(symbols.a?.color ?? '#34d399', theme);
+  const colorS = getReadableColor(symbols.s?.color ?? '#38bdf8', theme);
+  const colorV = getReadableColor(symbols.v?.color ?? '#a78bfa', theme);
+  const colorT = getReadableColor(symbols.t?.color ?? '#fbbf24', theme);
+  const colorDr = getReadableColor(symbols.dr?.color ?? '#34d399', theme);
 
   const renderGraphic = () => {
     if (illustration.kind === 'svg_file' && illustration.src) {
@@ -72,7 +76,7 @@ function ConceptIllustration({
             y1="96"
             x2="304"
             y2="96"
-            stroke="#334155"
+            stroke={palette.axis}
             strokeWidth="2"
             strokeLinecap="round"
           />
@@ -83,7 +87,7 @@ function ConceptIllustration({
             width="86"
             height="38"
             rx="10"
-            fill="#1e293b"
+            fill={palette.blockFill}
             stroke={colorM}
             strokeWidth="2.5"
           />
@@ -97,8 +101,8 @@ function ConceptIllustration({
           >
             m
           </text>
-          <circle cx="104" cy="89" r="7" fill="#0f172a" stroke="#94a3b8" strokeWidth="2.5" />
-          <circle cx="150" cy="89" r="7" fill="#0f172a" stroke="#94a3b8" strokeWidth="2.5" />
+          <circle cx="104" cy="89" r="7" fill={palette.wheelFill} stroke={palette.wheelStroke} strokeWidth="2.5" />
+          <circle cx="150" cy="89" r="7" fill={palette.wheelFill} stroke={palette.wheelStroke} strokeWidth="2.5" />
 
           <line
             x1="176"
@@ -169,7 +173,7 @@ function ConceptIllustration({
             width="48"
             height="34"
             rx="8"
-            fill="#1e293b"
+            fill={palette.blockFill}
             stroke={colorM}
             strokeWidth="2"
           />
@@ -202,7 +206,7 @@ function ConceptIllustration({
             большое a
           </text>
 
-          <line x1="20" y1="72" x2="300" y2="72" stroke="#1e293b" strokeWidth="1.5" />
+          <line x1="20" y1="72" x2="300" y2="72" stroke={palette.divider} strokeWidth="1.5" />
 
           <rect
             x="16"
@@ -210,7 +214,7 @@ function ConceptIllustration({
             width="76"
             height="42"
             rx="8"
-            fill="#1e293b"
+            fill={palette.blockFill}
             stroke={colorM}
             strokeWidth="2.5"
           />
@@ -290,12 +294,12 @@ function ConceptIllustration({
           />
 
           {/* Points A and B */}
-          <circle cx="46" cy="106" r="6" fill="#0f172a" stroke="#f8fafc" strokeWidth="2.5" />
-          <text x="36" y="128" textAnchor="middle" fill="#f8fafc" fontSize="13" fontWeight="700">
+          <circle cx="46" cy="106" r="6" fill={palette.bg} stroke={palette.text} strokeWidth="2.5" />
+          <text x="36" y="128" textAnchor="middle" fill={palette.text} fontSize="13" fontWeight="700">
             A
           </text>
-          <circle cx="272" cy="56" r="6" fill="#0f172a" stroke="#f8fafc" strokeWidth="2.5" />
-          <text x="284" y="52" textAnchor="start" fill="#f8fafc" fontSize="13" fontWeight="700">
+          <circle cx="272" cy="56" r="6" fill={palette.bg} stroke={palette.text} strokeWidth="2.5" />
+          <text x="284" y="52" textAnchor="start" fill={palette.text} fontSize="13" fontWeight="700">
             B
           </text>
 
@@ -329,12 +333,12 @@ function ConceptIllustration({
           </marker>
         </defs>
 
-        <line x1="48" y1="122" x2="292" y2="122" stroke="#64748b" strokeWidth="2" markerEnd="url(#arrow-axis)" />
-        <line x1="48" y1="122" x2="48" y2="18" stroke="#64748b" strokeWidth="2" markerEnd="url(#arrow-axis)" />
+        <line x1="48" y1="122" x2="292" y2="122" stroke={palette.axis} strokeWidth="2" markerEnd="url(#arrow-axis)" />
+        <line x1="48" y1="122" x2="48" y2="18" stroke={palette.axis} strokeWidth="2" markerEnd="url(#arrow-axis)" />
 
-        <line x1="120" y1="122" x2="120" y2="90" stroke="#334155" strokeWidth="1.5" strokeDasharray="4 4" />
-        <line x1="192" y1="122" x2="192" y2="58" stroke="#334155" strokeWidth="1.5" strokeDasharray="4 4" />
-        <line x1="264" y1="122" x2="264" y2="26" stroke="#334155" strokeWidth="1.5" strokeDasharray="4 4" />
+        <line x1="120" y1="122" x2="120" y2="90" stroke={palette.gridMinor} strokeWidth="1.5" strokeDasharray="4 4" />
+        <line x1="192" y1="122" x2="192" y2="58" stroke={palette.gridMinor} strokeWidth="1.5" strokeDasharray="4 4" />
+        <line x1="264" y1="122" x2="264" y2="26" stroke={palette.gridMinor} strokeWidth="1.5" strokeDasharray="4 4" />
 
         <line
           x1="48"
@@ -364,10 +368,10 @@ function ConceptIllustration({
   };
 
   return (
-    <figure className="rounded-2xl border border-slate-800 bg-slate-950/70 p-3">
+    <figure className="rounded-2xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/70">
       {renderGraphic()}
       {illustration.caption ? (
-        <figcaption className="mt-2 text-center text-xs text-slate-400">
+        <figcaption className="mt-2 text-center text-xs text-slate-600 dark:text-slate-400">
           {illustration.caption}
         </figcaption>
       ) : null}
@@ -382,14 +386,14 @@ export function ConceptCard({ card, symbols }: ConceptCardProps) {
     .filter(Boolean);
 
   return (
-    <article className="flex flex-col gap-4 rounded-3xl border border-slate-800 bg-slate-900/75 p-5 shadow-lg">
+    <article className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/75 dark:shadow-lg">
       <div className="flex items-center gap-2">
-        <span className="rounded-full border border-sky-400/30 bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-sky-300 uppercase">
+        <span className="rounded-full border border-sky-500/35 bg-sky-50 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-sky-700 uppercase dark:border-sky-400/30 dark:bg-sky-500/10 dark:text-sky-300">
           Концепция
         </span>
       </div>
 
-      <h2 className="text-xl font-semibold leading-snug text-white">
+      <h2 className="text-xl font-semibold leading-snug text-slate-900 dark:text-white">
         {card.title}
       </h2>
 
@@ -397,7 +401,7 @@ export function ConceptCard({ card, symbols }: ConceptCardProps) {
         <ConceptIllustration illustration={card.illustration} symbols={symbols} />
       ) : null}
 
-      <div className="space-y-3 text-sm leading-relaxed text-slate-200">
+      <div className="space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
         {paragraphs.map((paragraph, index) => (
           <p key={index}>{paragraph}</p>
         ))}
@@ -412,8 +416,8 @@ export function ConceptCard({ card, symbols }: ConceptCardProps) {
       ) : null}
 
       {card.callout ? (
-        <div className="rounded-2xl border border-amber-400/25 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed text-amber-100">
-          <span className="font-semibold text-amber-300">Запомни: </span>
+        <div className="rounded-2xl border border-amber-500/35 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-950 dark:border-amber-400/25 dark:bg-amber-500/10 dark:text-amber-100">
+          <span className="font-semibold text-amber-800 dark:text-amber-300">Запомни: </span>
           {card.callout}
         </div>
       ) : null}

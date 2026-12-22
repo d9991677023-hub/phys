@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { parseLocalizedNumber } from '../engine/expr';
+import { useTheme } from '../engine/theme';
 import {
   compareTargetDistance,
   computeProjectileMetrics,
@@ -25,6 +26,7 @@ export function ProjectileMotionScene({
   hideGuessInput = false,
   comparisonTolerance = DEFAULT_COMPARISON_TOLERANCE_METERS,
 }: SimSceneProps) {
+  const { theme } = useTheme();
   const projectileParams: ProjectileParams = useMemo(
     () => ({
       v0: params.v0 ?? 20,
@@ -98,9 +100,10 @@ export function ProjectileMotionScene({
         mode,
         targetDistance,
         comparisonTolerance,
+        theme,
       });
     },
-    [projectileParams, state, symbols, mode, targetDistance, comparisonTolerance],
+    [projectileParams, state, symbols, mode, targetDistance, comparisonTolerance, theme],
   );
 
   const handleLaunch = () => {
@@ -150,7 +153,7 @@ export function ProjectileMotionScene({
         ariaLabel="Траектория броска под углом к горизонту"
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300">
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1.5">
             <span
@@ -175,21 +178,21 @@ export function ProjectileMotionScene({
           </span>
         </div>
 
-        <span className="font-mono text-slate-400">
+        <span className="font-mono text-slate-500 dark:text-slate-400">
           t = {state.t.toFixed(2).replace('.', ',')} с
         </span>
       </div>
 
       {mode === 'compare_target_distance' && (!hideGuessInput || comparison) ? (
-        <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-3">
+        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/70">
           {!hideGuessInput ? (
             <>
               <label
                 htmlFor="projectile-guess-input"
-                className="flex items-center justify-between gap-3 text-xs font-medium text-slate-200"
+                className="flex items-center justify-between gap-3 text-xs font-medium text-slate-700 dark:text-slate-200"
               >
                 <span>Твоя оценка дальности L_guess (м)</span>
-                <span className="text-[11px] text-slate-400">флажок</span>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">флажок</span>
               </label>
               <input
                 id="projectile-guess-input"
@@ -198,7 +201,7 @@ export function ProjectileMotionScene({
                 value={guessInput}
                 onChange={(event) => handleGuessChange(event.target.value)}
                 placeholder="Например: 35,3"
-                className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm font-medium text-white outline-none transition placeholder:text-slate-500 focus:border-sky-400"
+                className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-sky-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400"
               />
             </>
           ) : null}
@@ -209,8 +212,8 @@ export function ProjectileMotionScene({
               aria-live="polite"
               className={`${hideGuessInput ? '' : 'mt-2.5 '}rounded-xl border px-3 py-2 text-xs leading-relaxed ${
                 comparison.status === 'hit'
-                  ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-200'
-                  : 'border-rose-400/40 bg-rose-500/10 text-rose-200'
+                  ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:border-emerald-400/40 dark:text-emerald-200'
+                  : 'border-rose-500/40 bg-rose-500/10 text-rose-800 dark:border-rose-400/40 dark:text-rose-200'
               }`}
             >
               {comparison.status === 'hit' ? (

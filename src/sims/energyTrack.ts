@@ -1,4 +1,6 @@
+import type { Theme } from '../engine/theme';
 import type { SymbolDef } from '../schema/lessonSchema';
+import { getCanvasPalette, getReadableColor } from './canvasTheme';
 import { clampSimDt } from './SimCanvas';
 
 export interface EnergyTrackParams {
@@ -27,6 +29,7 @@ export interface DrawEnergyTrackOptions {
   params: EnergyTrackParams;
   state: EnergyTrackState;
   symbols: Record<string, SymbolDef>;
+  theme?: Theme;
 }
 
 const TRACK_LENGTH = 10;
@@ -160,18 +163,19 @@ export function drawEnergyTrackScene(
   height: number,
   options: DrawEnergyTrackOptions,
 ): void {
-  const { params, state, symbols } = options;
+  const { params, state, symbols, theme = 'dark' } = options;
+  const palette = getCanvasPalette(theme);
   const safe = sanitizeParams(params);
   const energies = computeEnergyTrackEnergies(safe, state);
 
-  const colorEp = symbols.Ep?.color ?? DEFAULT_COLORS.Ep;
-  const colorEk = symbols.Ek?.color ?? DEFAULT_COLORS.Ek;
-  const colorQ = symbols.Q?.color ?? DEFAULT_COLORS.Q;
-  const colorV = symbols.v?.color ?? DEFAULT_COLORS.v;
-  const colorH = symbols.h?.color ?? DEFAULT_COLORS.h;
+  const colorEp = getReadableColor(symbols.Ep?.color ?? DEFAULT_COLORS.Ep, theme);
+  const colorEk = getReadableColor(symbols.Ek?.color ?? DEFAULT_COLORS.Ek, theme);
+  const colorQ = getReadableColor(symbols.Q?.color ?? DEFAULT_COLORS.Q, theme);
+  const colorV = getReadableColor(symbols.v?.color ?? DEFAULT_COLORS.v, theme);
+  const colorH = getReadableColor(symbols.h?.color ?? DEFAULT_COLORS.h, theme);
 
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = '#091020';
+  ctx.fillStyle = palette.bg;
   ctx.fillRect(0, 0, width, height);
 
   // Split: left 66% curved track, right 34% energy bar chart
@@ -208,7 +212,7 @@ export function drawEnergyTrackScene(
   // Ramp fill
   const samples = 36;
   ctx.save();
-  ctx.fillStyle = 'rgba(30, 41, 59, 0.8)';
+  ctx.fillStyle = palette.surface;
   ctx.beginPath();
   ctx.moveTo(toTrackX(0), floorY);
   for (let i = 0; i <= samples; i += 1) {
@@ -220,7 +224,7 @@ export function drawEnergyTrackScene(
   ctx.fill();
 
   // Track rail stroke
-  ctx.strokeStyle = safe.mu > 0.01 ? '#fbbf24' : DEFAULT_COLORS.track;
+  ctx.strokeStyle = safe.mu > 0.01 ? getReadableColor('#fbbf24', theme) : palette.axis;
   ctx.lineWidth = 2.6;
   ctx.beginPath();
   for (let i = 0; i <= samples; i += 1) {
@@ -233,7 +237,7 @@ export function drawEnergyTrackScene(
   ctx.stroke();
 
   // Floor baseline
-  ctx.strokeStyle = '#475569';
+  ctx.strokeStyle = palette.border;
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(tPadL - 6, floorY);
@@ -252,7 +256,7 @@ export function drawEnergyTrackScene(
   ctx.save();
   ctx.translate(cartX, cartTrackY);
   ctx.rotate(angle);
-  ctx.fillStyle = '#0f172a';
+  ctx.fillStyle = palette.blockFill;
   ctx.strokeStyle = colorV;
   ctx.lineWidth = 2.2;
   ctx.beginPath();
@@ -260,7 +264,7 @@ export function drawEnergyTrackScene(
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = '#e2e8f0';
+  ctx.fillStyle = palette.text;
   ctx.font = 'bold 9px system-ui, -apple-system, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -280,7 +284,7 @@ export function drawEnergyTrackScene(
   ctx.textAlign = 'left';
   ctx.textBaseline = 'top';
   ctx.fillText(`v = ${formatRu(state.v, 1)} м/с`, 12, 10);
-  ctx.fillStyle = '#94a3b8';
+  ctx.fillStyle = palette.textMuted;
   ctx.font = '10px system-ui, -apple-system, sans-serif';
   ctx.fillText(
     safe.mu > 0.005 ? `μ = ${formatRu(safe.mu, 2)}` : 'Без трения',
@@ -291,7 +295,7 @@ export function drawEnergyTrackScene(
 
   // Divider line
   ctx.save();
-  ctx.strokeStyle = 'rgba(51, 65, 85, 0.7)';
+  ctx.strokeStyle = palette.divider;
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(dividerX, 8);
@@ -308,14 +312,14 @@ export function drawEnergyTrackScene(
   const chartH = Math.max(50, chartBottom - chartTop);
 
   ctx.save();
-  ctx.fillStyle = '#cbd5e1';
+  ctx.fillStyle = palette.text;
   ctx.font = 'bold 10px system-ui, -apple-system, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'top';
   ctx.fillText(`E = ${formatRu(energies.E_total, 0)} Дж`, chartPadL + chartW / 2, 10);
 
   // Dashed E_total reference line
-  ctx.strokeStyle = 'rgba(203, 213, 225, 0.35)';
+  ctx.strokeStyle = palette.gridMinor;
   ctx.setLineDash([3, 3]);
   ctx.lineWidth = 1;
   ctx.beginPath();
@@ -325,7 +329,7 @@ export function drawEnergyTrackScene(
   ctx.setLineDash([]);
 
   // Baseline
-  ctx.strokeStyle = '#475569';
+  ctx.strokeStyle = palette.border;
   ctx.lineWidth = 1.4;
   ctx.beginPath();
   ctx.moveTo(chartPadL, chartBottom);
@@ -345,7 +349,7 @@ export function drawEnergyTrackScene(
     const ratio = energies.E_total > 0 ? bar.value / energies.E_total : 0;
     const bh = Math.max(0, Math.min(chartH, ratio * chartH));
 
-    ctx.fillStyle = 'rgba(30, 41, 59, 0.6)';
+    ctx.fillStyle = palette.surface;
     ctx.fillRect(cx - barW / 2, chartTop, barW, chartH);
 
     if (bh > 0.5) {
@@ -359,7 +363,7 @@ export function drawEnergyTrackScene(
     ctx.textBaseline = 'top';
     ctx.fillText(bar.label, cx, chartBottom + 6);
 
-    ctx.fillStyle = '#e2e8f0';
+    ctx.fillStyle = palette.text;
     ctx.font = '9px system-ui, -apple-system, sans-serif';
     ctx.textBaseline = 'bottom';
     ctx.fillText(

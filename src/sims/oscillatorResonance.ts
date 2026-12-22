@@ -1,4 +1,6 @@
+import type { Theme } from '../engine/theme';
 import type { SymbolDef } from '../schema/lessonSchema';
+import { getCanvasPalette, getReadableColor } from './canvasTheme';
 import { clampSimDt } from './SimCanvas';
 
 export interface OscillatorParams {
@@ -26,6 +28,7 @@ export interface DrawOscillatorOptions {
   params: OscillatorParams;
   state: OscillatorState;
   symbols: Record<string, SymbolDef>;
+  theme?: Theme;
 }
 
 const DEFAULT_COLORS = {
@@ -108,18 +111,21 @@ export function drawOscillatorResonanceScene(
   height: number,
   options: DrawOscillatorOptions,
 ): void {
-  const { params, state, symbols } = options;
+  const { params, state, symbols, theme = 'dark' } = options;
+  const palette = getCanvasPalette(theme);
   const safe = sanitizeParams(params);
   const metrics = computeOscillatorMetrics(safe);
 
-  const colorK = symbols.k?.color ?? DEFAULT_COLORS.k;
-  const colorM = symbols.m?.color ?? DEFAULT_COLORS.m;
-  const colorF0 = symbols.f0?.color ?? DEFAULT_COLORS.f0;
-  const colorFext = symbols.f_ext?.color ?? DEFAULT_COLORS.f_ext;
-  const colorA = symbols.A?.color ?? DEFAULT_COLORS.A;
+  const colorK = getReadableColor(symbols.k?.color ?? DEFAULT_COLORS.k, theme);
+  const colorM = symbols.m?.color
+    ? getReadableColor(symbols.m.color, theme)
+    : palette.blockStroke;
+  const colorF0 = getReadableColor(symbols.f0?.color ?? DEFAULT_COLORS.f0, theme);
+  const colorFext = getReadableColor(symbols.f_ext?.color ?? DEFAULT_COLORS.f_ext, theme);
+  const colorA = getReadableColor(symbols.A?.color ?? DEFAULT_COLORS.A, theme);
 
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = '#091020';
+  ctx.fillStyle = palette.bg;
   ctx.fillRect(0, 0, width, height);
 
   // Split: left 36% spring pendulum, right 64% resonance curve
@@ -140,7 +146,7 @@ export function drawOscillatorResonanceScene(
 
   // Ceiling hatch
   ctx.save();
-  ctx.strokeStyle = '#64748b';
+  ctx.strokeStyle = palette.axis;
   ctx.lineWidth = 2.2;
   ctx.beginPath();
   ctx.moveTo(anchorX - 30, ceilingY);
@@ -156,7 +162,7 @@ export function drawOscillatorResonanceScene(
   }
 
   // Equilibrium dashed line
-  ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+  ctx.strokeStyle = palette.gridMinor;
   ctx.setLineDash([4, 4]);
   ctx.lineWidth = 1;
   ctx.beginPath();
@@ -188,7 +194,7 @@ export function drawOscillatorResonanceScene(
   ctx.stroke();
 
   // Mass block
-  ctx.fillStyle = '#1e293b';
+  ctx.fillStyle = palette.blockFill;
   ctx.strokeStyle = metrics.isResonance ? colorF0 : colorM;
   ctx.lineWidth = metrics.isResonance ? 2.6 : 2;
   ctx.beginPath();
@@ -203,7 +209,7 @@ export function drawOscillatorResonanceScene(
   ctx.fillText(`${formatRu(safe.m, Number.isInteger(safe.m) ? 0 : 1)} кг`, anchorX, massY);
 
   // Label under pendulum
-  ctx.fillStyle = metrics.isResonance ? colorF0 : '#94a3b8';
+  ctx.fillStyle = metrics.isResonance ? colorF0 : palette.textMuted;
   ctx.font = 'bold 10px system-ui, -apple-system, sans-serif';
   ctx.textBaseline = 'bottom';
   ctx.fillText(
@@ -215,7 +221,7 @@ export function drawOscillatorResonanceScene(
 
   // Divider
   ctx.save();
-  ctx.strokeStyle = 'rgba(51, 65, 85, 0.7)';
+  ctx.strokeStyle = palette.divider;
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(dividerX, 8);
@@ -253,10 +259,10 @@ export function drawOscillatorResonanceScene(
 
   // Grid & Axes
   ctx.save();
-  ctx.strokeStyle = DEFAULT_COLORS.grid;
+  ctx.strokeStyle = palette.grid;
   ctx.lineWidth = 1;
   ctx.font = '9.5px system-ui, -apple-system, sans-serif';
-  ctx.fillStyle = DEFAULT_COLORS.text;
+  ctx.fillStyle = palette.axisText;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'top';
 
@@ -272,11 +278,11 @@ export function drawOscillatorResonanceScene(
   }
 
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#cbd5e1';
+  ctx.fillStyle = palette.text;
   ctx.font = '10px system-ui, -apple-system, sans-serif';
   ctx.fillText('fвн, Гц', gPadL + gW / 2, gPadT + gH + 18);
 
-  ctx.strokeStyle = DEFAULT_COLORS.axis;
+  ctx.strokeStyle = palette.axis;
   ctx.lineWidth = 1.4;
   ctx.beginPath();
   ctx.moveTo(gPadL, gPadT);
@@ -352,7 +358,7 @@ export function drawOscillatorResonanceScene(
   ctx.setLineDash([]);
 
   ctx.fillStyle = metrics.isResonance ? colorF0 : colorFext;
-  ctx.strokeStyle = '#091020';
+  ctx.strokeStyle = palette.bg;
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.arc(curX, curY, 5.5, 0, Math.PI * 2);

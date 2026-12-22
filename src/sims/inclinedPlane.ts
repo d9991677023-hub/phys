@@ -1,4 +1,6 @@
+import type { Theme } from '../engine/theme';
 import type { SymbolDef } from '../schema/lessonSchema';
+import { getCanvasPalette, getReadableColor } from './canvasTheme';
 import { clampSimDt } from './SimCanvas';
 
 export interface InclinedPlaneParams {
@@ -33,6 +35,7 @@ export interface DrawInclinedPlaneOptions {
   params: InclinedPlaneParams;
   state: InclinedPlaneState;
   symbols: Record<string, SymbolDef>;
+  theme?: Theme;
 }
 
 const DEFAULT_COLORS = {
@@ -201,18 +204,19 @@ export function drawInclinedPlaneScene(
   height: number,
   options: DrawInclinedPlaneOptions,
 ): void {
-  const { params, state, symbols } = options;
+  const { params, state, symbols, theme = 'dark' } = options;
+  const palette = getCanvasPalette(theme);
   const safeParams = sanitizeParams(params);
   const forces = computeInclinedPlaneForces(safeParams);
   const rad = (safeParams.angleDeg * Math.PI) / 180;
 
-  const colorMg = symbols.mg?.color ?? symbols.m?.color ?? DEFAULT_COLORS.mg;
-  const colorN = symbols.N?.color ?? DEFAULT_COLORS.N;
-  const colorFtr = symbols.F_tr?.color ?? DEFAULT_COLORS.F_tr;
-  const colorAlpha = symbols.alpha?.color ?? DEFAULT_COLORS.alpha;
+  const colorMg = getReadableColor(symbols.mg?.color ?? symbols.m?.color ?? DEFAULT_COLORS.mg, theme);
+  const colorN = getReadableColor(symbols.N?.color ?? DEFAULT_COLORS.N, theme);
+  const colorFtr = getReadableColor(symbols.F_tr?.color ?? DEFAULT_COLORS.F_tr, theme);
+  const colorAlpha = getReadableColor(symbols.alpha?.color ?? DEFAULT_COLORS.alpha, theme);
 
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = '#091020';
+  ctx.fillStyle = palette.bg;
   ctx.fillRect(0, 0, width, height);
 
   const groundY = height - 28;
@@ -239,8 +243,8 @@ export function drawInclinedPlaneScene(
 
   // Wedge triangle
   ctx.save();
-  ctx.fillStyle = DEFAULT_COLORS.slopeFill;
-  ctx.strokeStyle = DEFAULT_COLORS.slopeStroke;
+  ctx.fillStyle = palette.surface;
+  ctx.strokeStyle = palette.axis;
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(leftX, groundY);
@@ -287,14 +291,14 @@ export function drawInclinedPlaneScene(
   ctx.save();
   ctx.translate(centerX, centerY);
   ctx.rotate(rad);
-  ctx.fillStyle = DEFAULT_COLORS.blockFill;
-  ctx.strokeStyle = DEFAULT_COLORS.blockStroke;
+  ctx.fillStyle = palette.blockFill;
+  ctx.strokeStyle = palette.blockStroke;
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.rect(-blockW / 2, -blockH / 2, blockW, blockH);
   ctx.fill();
   ctx.stroke();
-  ctx.fillStyle = '#e2e8f0';
+  ctx.fillStyle = palette.text;
   ctx.font = 'bold 11px system-ui, -apple-system, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -357,7 +361,7 @@ export function drawInclinedPlaneScene(
   ctx.font = 'bold 11px system-ui, -apple-system, sans-serif';
   ctx.textAlign = 'right';
   ctx.textBaseline = 'top';
-  ctx.fillStyle = forces.isSliding ? DEFAULT_COLORS.parallel : colorFtr;
+  ctx.fillStyle = forces.isSliding ? getReadableColor(DEFAULT_COLORS.parallel, theme) : colorFtr;
   ctx.fillText(statusText, width - 14, 12);
   ctx.restore();
 }

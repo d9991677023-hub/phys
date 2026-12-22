@@ -68,7 +68,7 @@ function ChevronIcon({ expanded }: { expanded: boolean }) {
       strokeWidth={2}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={`h-5 w-5 shrink-0 text-slate-400 transition-transform ${
+      className={`h-5 w-5 shrink-0 text-slate-500 transition-transform dark:text-slate-400 ${
         expanded ? 'rotate-180' : ''
       }`}
       aria-hidden="true"
@@ -83,40 +83,40 @@ function lessonCardClass(lesson: CatalogLesson, playable: boolean): string {
     'group flex w-full items-start gap-3 rounded-2xl p-3.5 text-left transition';
   const interactive = playable
     ? 'active:scale-[0.99]'
-    : 'cursor-not-allowed opacity-55';
+    : 'cursor-not-allowed opacity-65 dark:opacity-55';
 
   if (lesson.kind === 'final_exam') {
-    return `${base} ${interactive} border-2 border-fuchsia-400/60 bg-linear-to-br from-fuchsia-500/15 via-slate-900/80 to-amber-500/10 ${
-      playable ? 'hover:border-fuchsia-300' : 'border-dashed'
+    return `${base} ${interactive} border-2 border-fuchsia-500/50 bg-linear-to-br from-fuchsia-50 via-white to-amber-50 dark:border-fuchsia-400/60 dark:from-fuchsia-500/15 dark:via-slate-900/80 dark:to-amber-500/10 ${
+      playable ? 'hover:border-fuchsia-400 dark:hover:border-fuchsia-300' : 'border-dashed'
     }`;
   }
   if (lesson.kind === 'exam') {
-    return `${base} ${interactive} border border-amber-400/50 bg-amber-500/[0.07] ${
-      playable ? 'hover:border-amber-300' : 'border-dashed'
+    return `${base} ${interactive} border border-amber-500/50 bg-amber-50/80 dark:border-amber-400/50 dark:bg-amber-500/[0.07] ${
+      playable ? 'hover:border-amber-500 dark:hover:border-amber-300' : 'border-dashed'
     }`;
   }
-  return `${base} ${interactive} border border-slate-800 bg-slate-900/75 ${
-    playable ? 'hover:border-sky-400/50 hover:bg-slate-900' : ''
+  return `${base} ${interactive} border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/75 ${
+    playable ? 'hover:border-sky-400/70 hover:bg-sky-50/40 dark:hover:border-sky-400/50 dark:hover:bg-slate-900' : ''
   }`;
 }
 
 function LessonMarker({ lesson }: { lesson: CatalogLesson }) {
   if (lesson.kind === 'final_exam') {
     return (
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-fuchsia-400/50 bg-fuchsia-500/20 text-fuchsia-200">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-fuchsia-400/50 bg-fuchsia-100 text-fuchsia-700 dark:bg-fuchsia-500/20 dark:text-fuchsia-200">
         <TrophyIcon className="h-5 w-5" />
       </span>
     );
   }
   if (lesson.kind === 'exam') {
     return (
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-400/50 bg-amber-500/20 text-amber-200">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-500/50 bg-amber-100 text-amber-800 dark:border-amber-400/50 dark:bg-amber-500/20 dark:text-amber-200">
         <ExamIcon className="h-5 w-5" />
       </span>
     );
   }
   return (
-    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-700 bg-slate-800/80 font-mono text-sm font-semibold text-sky-300">
+    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 font-mono text-sm font-semibold text-sky-700 dark:border-slate-700 dark:bg-slate-800/80 dark:text-sky-300">
       {lesson.order}
     </span>
   );
@@ -154,22 +154,22 @@ function LessonRow({ lesson, progress, onOpenLesson }: LessonRowProps) {
               <span
                 className={`rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-wide uppercase ${
                   lesson.kind === 'final_exam'
-                    ? 'border border-fuchsia-400/50 bg-fuchsia-500/15 text-fuchsia-200'
-                    : 'border border-amber-400/50 bg-amber-500/15 text-amber-200'
+                    ? 'border border-fuchsia-500/40 bg-fuchsia-100 text-fuchsia-800 dark:border-fuchsia-400/50 dark:bg-fuchsia-500/15 dark:text-fuchsia-200'
+                    : 'border border-amber-500/40 bg-amber-100 text-amber-800 dark:border-amber-400/50 dark:bg-amber-500/15 dark:text-amber-200'
                 }`}
               >
                 {KIND_LABELS[lesson.kind]}
               </span>
             ) : null}
             {!playable ? (
-              <span className="rounded-full border border-slate-600 bg-slate-800 px-2 py-0.5 text-[10px] font-semibold text-slate-300">
+              <span className="rounded-full border border-slate-300 bg-slate-200/80 px-2 py-0.5 text-[10px] font-semibold text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300">
                 Скоро
               </span>
             ) : null}
             {isCompleted ? (
               <span
                 data-testid={`lesson-status-${lesson.id}`}
-                className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300"
+                className="rounded-full border border-emerald-500/40 bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-800 dark:border-emerald-400/40 dark:bg-emerald-500/15 dark:text-emerald-300"
               >
                 Пройдено
                 {entry.bestAccuracy !== undefined ? ` • ${entry.bestAccuracy}%` : ''}
@@ -178,22 +178,22 @@ function LessonRow({ lesson, progress, onOpenLesson }: LessonRowProps) {
           </span>
 
           <span
-            className={`text-sm leading-snug font-semibold text-white ${
-              playable ? 'transition group-hover:text-sky-200' : ''
+            className={`text-sm leading-snug font-semibold text-slate-900 dark:text-white ${
+              playable ? 'transition group-hover:text-sky-700 dark:group-hover:text-sky-200' : ''
             }`}
           >
             {lesson.title}
           </span>
           {lesson.subtitle ? (
-            <span className="text-xs leading-relaxed text-slate-400">
+            <span className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
               {lesson.subtitle}
             </span>
           ) : null}
 
-          <span className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
+          <span className="mt-1 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
             <span>≈ {lesson.estimatedMinutes} мин</span>
             {playable ? (
-              <span className="font-semibold text-sky-400">
+              <span className="font-semibold text-sky-600 dark:text-sky-400">
                 {isCompleted ? 'Повторить →' : 'Открыть →'}
               </span>
             ) : null}
@@ -227,7 +227,7 @@ function ModuleSection({
   return (
     <section
       data-testid={`module-${module.id}`}
-      className="overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/50"
+      className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-100/70 dark:border-slate-800 dark:bg-slate-900/50"
     >
       <h2>
         <button
@@ -235,19 +235,19 @@ function ModuleSection({
           aria-expanded={expanded}
           aria-controls={panelId}
           onClick={onToggle}
-          className="flex w-full items-center gap-3 p-4 text-left transition hover:bg-slate-900/80"
+          className="flex w-full items-center gap-3 p-4 text-left transition hover:bg-slate-200/50 dark:hover:bg-slate-900/80"
         >
           <span className="flex min-w-0 flex-1 flex-col gap-1">
-            <span className="text-base font-semibold text-white">{module.title}</span>
+            <span className="text-base font-semibold text-slate-900 dark:text-white">{module.title}</span>
             {module.description ? (
-              <span className="text-xs leading-relaxed text-slate-400">
+              <span className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                 {module.description}
               </span>
             ) : null}
             <span
               data-testid={`module-progress-${module.id}`}
               className={`text-[11px] font-medium ${
-                availableCount > 0 ? 'text-sky-300' : 'text-slate-500'
+                availableCount > 0 ? 'text-sky-700 dark:text-sky-300' : 'text-slate-500'
               }`}
             >
               {formatModuleProgress(completedCount, availableCount)}
@@ -258,9 +258,9 @@ function ModuleSection({
       </h2>
 
       {availableCount > 0 ? (
-        <div className="mx-4 -mt-1 mb-3 h-1.5 overflow-hidden rounded-full bg-slate-800">
+        <div className="mx-4 -mt-1 mb-3 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
           <div
-            className="h-full rounded-full bg-sky-400 transition-[width]"
+            className="h-full rounded-full bg-sky-500 transition-[width] dark:bg-sky-400"
             style={{ width: `${percent}%` }}
           />
         </div>

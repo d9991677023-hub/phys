@@ -13,6 +13,7 @@ import { SimCard } from './cards/SimCard';
 import { TaskCard } from './cards/TaskCard';
 import { ConceptCard } from './ConceptCard';
 import { IntuitionQuizCard } from './IntuitionQuizCard';
+import { ThemeToggleButton } from './ThemeToggleButton';
 
 interface LessonPlayerProps {
   lessonId: string;
@@ -53,6 +54,9 @@ function isCardActionComplete(
   }
 
   if (card.type === 'interactive_sim' && getSimScene(card.sceneId)) {
+    if (!card.goal) {
+      return true;
+    }
     return Boolean(completedSims[card.id]);
   }
 
@@ -148,23 +152,24 @@ export function LessonPlayer({
   if (status === 'loading') {
     return (
       <div className="flex min-h-dvh flex-col">
-        <header className="safe-top safe-x flex items-center gap-3 border-b border-slate-800/80 bg-[#0F172A]/95 pb-3">
+        <header className="safe-top safe-x flex items-center gap-3 border-b border-slate-200 bg-slate-50/95 pb-3 dark:border-slate-800/80 dark:bg-[#0F172A]/95">
           <button
             type="button"
             onClick={onExit}
-            className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-800"
+            className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             ← Уроки
           </button>
-          <span className="text-sm text-slate-400">Загрузка урока…</span>
+          <span className="flex-1 text-sm text-slate-500 dark:text-slate-400">Загрузка урока…</span>
+          <ThemeToggleButton />
         </header>
 
         <main className="safe-x flex flex-1 flex-col justify-center gap-4 py-8">
-          <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-6">
-            <div className="h-4 w-24 animate-pulse rounded-full bg-slate-800" />
-            <div className="mt-4 h-7 w-3/4 animate-pulse rounded-xl bg-slate-800" />
-            <div className="mt-4 h-32 w-full animate-pulse rounded-2xl bg-slate-800/70" />
-            <div className="mt-4 h-16 w-full animate-pulse rounded-2xl bg-slate-800/70" />
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/60">
+            <div className="h-4 w-24 animate-pulse rounded-full bg-slate-200 dark:bg-slate-800" />
+            <div className="mt-4 h-7 w-3/4 animate-pulse rounded-xl bg-slate-200 dark:bg-slate-800" />
+            <div className="mt-4 h-32 w-full animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-800/70" />
+            <div className="mt-4 h-16 w-full animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-800/70" />
           </div>
         </main>
       </div>
@@ -174,22 +179,23 @@ export function LessonPlayer({
   if (status === 'error' || !lesson) {
     return (
       <div className="flex min-h-dvh flex-col">
-        <header className="safe-top safe-x flex items-center gap-3 border-b border-slate-800/80 bg-[#0F172A]/95 pb-3">
+        <header className="safe-top safe-x flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-50/95 pb-3 dark:border-slate-800/80 dark:bg-[#0F172A]/95">
           <button
             type="button"
             onClick={onExit}
-            className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-800"
+            className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             ← Уроки
           </button>
+          <ThemeToggleButton />
         </header>
 
         <main className="safe-x flex flex-1 flex-col justify-center py-8">
-          <div className="rounded-3xl border border-rose-500/30 bg-slate-900/80 p-6 text-center">
-            <h2 className="text-lg font-semibold text-white">
+          <div className="rounded-3xl border border-rose-500/35 bg-white p-6 text-center dark:border-rose-500/30 dark:bg-slate-900/80">
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
               Не удалось открыть урок
             </h2>
-            <p className="mt-2 text-sm text-slate-300">{errorMessage}</p>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{errorMessage}</p>
             <div className="mt-5 flex flex-col gap-2.5">
               <button
                 type="button"
@@ -201,7 +207,7 @@ export function LessonPlayer({
               <button
                 type="button"
                 onClick={onExit}
-                className="w-full rounded-xl border border-slate-700 bg-slate-800/70 px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-slate-700"
+                className="w-full rounded-xl border border-slate-300 bg-slate-100 px-4 py-3 text-sm font-medium text-slate-800 transition hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:bg-slate-700"
               >
                 К списку уроков
               </button>
@@ -263,7 +269,7 @@ export function LessonPlayer({
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="safe-top safe-x sticky top-0 z-10 border-b border-slate-800/80 bg-[#0F172A]/95 pb-3 backdrop-blur">
+      <header className="safe-top safe-x sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 pb-3 backdrop-blur dark:border-slate-800/80 dark:bg-[#0F172A]/95">
         <div
           data-testid="stories-progress"
           role="progressbar"
@@ -278,11 +284,11 @@ export function LessonPlayer({
             return (
               <div
                 key={card.id}
-                className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-800"
+                className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"
               >
                 <div
                   className={`h-full rounded-full transition-all duration-300 ${
-                    isFilled ? 'w-full bg-sky-400' : 'w-0 bg-sky-400'
+                    isFilled ? 'w-full bg-sky-500 dark:bg-sky-400' : 'w-0 bg-sky-500 dark:bg-sky-400'
                   }`}
                 />
               </div>
@@ -290,29 +296,32 @@ export function LessonPlayer({
           })}
         </div>
 
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={onExit}
-            className="shrink-0 rounded-xl border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-800 active:scale-95"
+            className="shrink-0 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 active:scale-95 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             ← Уроки
           </button>
 
-          <h1 className="truncate text-center text-sm font-semibold text-slate-100">
+          <h1 className="min-w-0 flex-1 truncate text-center text-sm font-semibold text-slate-900 dark:text-slate-100">
             {lesson.title}
           </h1>
 
-          <span className="shrink-0 font-mono text-xs text-slate-400">
-            {completedStepCount} / {totalCards}
-          </span>
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+              {completedStepCount} / {totalCards}
+            </span>
+            <ThemeToggleButton />
+          </div>
         </div>
       </header>
 
       <main className="safe-x flex flex-1 flex-col py-5">
         {isFinished ? (
-          <section className="my-auto flex flex-col gap-5 rounded-3xl border border-emerald-400/30 bg-slate-900/80 p-6 text-center shadow-lg">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-400/40 bg-emerald-500/15 text-emerald-300">
+          <section className="my-auto flex flex-col gap-5 rounded-3xl border border-emerald-500/40 bg-white p-6 text-center shadow-lg dark:border-emerald-400/30 dark:bg-slate-900/80">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-500/40 bg-emerald-100 text-emerald-700 dark:border-emerald-400/40 dark:bg-emerald-500/15 dark:text-emerald-300">
               <svg
                 aria-hidden="true"
                 className="h-7 w-7"
@@ -328,29 +337,29 @@ export function LessonPlayer({
             </div>
 
             <div>
-              <h2 className="text-2xl font-semibold text-white">
+              <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">
                 Урок пройден!
               </h2>
-              <p className="mt-1.5 text-sm text-slate-300">{lesson.title}</p>
+              <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">{lesson.title}</p>
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-left">
-              <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-3.5">
-                <p className="text-xs text-slate-400">Карточек пройдено</p>
-                <p className="mt-1 text-lg font-semibold text-white">
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-950/70">
+                <p className="text-xs text-slate-500 dark:text-slate-400">Карточек пройдено</p>
+                <p className="mt-1 text-lg font-semibold text-slate-900 dark:text-white">
                   {totalCards}
                 </p>
               </div>
               <div
                 data-testid="lesson-accuracy"
-                className="rounded-2xl border border-slate-800 bg-slate-950/70 p-3.5"
+                className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-950/70"
               >
-                <p className="text-xs text-slate-400">Точность</p>
-                <p className="mt-1 text-lg font-semibold text-emerald-300">
+                <p className="text-xs text-slate-500 dark:text-slate-400">Точность</p>
+                <p className="mt-1 text-lg font-semibold text-emerald-700 dark:text-emerald-300">
                   {accuracyPercent}%
                 </p>
                 {gradedCards.length > 0 ? (
-                  <p className="mt-0.5 text-[11px] text-slate-400">
+                  <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
                     {firstTryCorrectCount} из {gradedCards.length} с 1-й попытки
                   </p>
                 ) : null}
@@ -358,7 +367,7 @@ export function LessonPlayer({
             </div>
 
             {skippedCount > 0 ? (
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Пропущено будущих интерактивных модулей: {skippedCount}
               </p>
             ) : null}
@@ -374,7 +383,7 @@ export function LessonPlayer({
               <button
                 type="button"
                 onClick={handleRestart}
-                className="w-full rounded-xl border border-slate-700 bg-slate-800/70 px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-slate-700 active:scale-[0.99]"
+                className="w-full rounded-xl border border-slate-300 bg-slate-100 px-4 py-3 text-sm font-medium text-slate-800 transition hover:bg-slate-200 active:scale-[0.99] dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:bg-slate-700"
               >
                 Пройти заново
               </button>
@@ -483,18 +492,18 @@ export function LessonPlayer({
             }}
           />
         ) : (
-          <article className="flex flex-col gap-4 rounded-3xl border border-dashed border-slate-700 bg-slate-900/65 p-5 text-center shadow-lg">
+          <article className="flex flex-col gap-4 rounded-3xl border border-dashed border-slate-300 bg-white p-5 text-center shadow-lg dark:border-slate-700 dark:bg-slate-900/65">
             <div className="flex justify-center">
-              <span className="rounded-full border border-slate-600 bg-slate-800/80 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-slate-300 uppercase">
+              <span className="rounded-full border border-slate-300 bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-slate-700 uppercase dark:border-slate-600 dark:bg-slate-800/80 dark:text-slate-300">
                 {UNSUPPORTED_CARD_LABELS[currentCard.type]}
               </span>
             </div>
 
-            <h2 className="text-xl font-semibold text-white">
+            <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
               {currentCard.title}
             </h2>
 
-            <p className="text-sm leading-relaxed text-slate-300">
+            <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               {currentCard.type === 'interactive_sim' && currentCard.description
                 ? currentCard.description
                 : currentCard.type === 'parametric_task' && currentCard.prompt
@@ -502,7 +511,7 @@ export function LessonPlayer({
                   : 'Этот тип карточки появится в следующем обновлении.'}
             </p>
 
-            <div className="rounded-2xl border border-slate-800 bg-slate-950/70 px-4 py-3 text-xs text-slate-400">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-400">
               Интерактивный модуль скоро появится. Можно пропустить шаг и
               продолжить урок.
             </div>
@@ -519,13 +528,13 @@ export function LessonPlayer({
       </main>
 
       {!isFinished ? (
-        <footer className="safe-bottom safe-x sticky bottom-0 z-10 border-t border-slate-800/80 bg-[#0F172A]/95 pt-3 backdrop-blur">
+        <footer className="safe-bottom safe-x sticky bottom-0 z-10 border-t border-slate-200 bg-slate-50/95 pt-3 backdrop-blur dark:border-slate-800/80 dark:bg-[#0F172A]/95">
           <div className="flex gap-3">
             <button
               type="button"
               onClick={handleBack}
               disabled={currentIndex === 0}
-              className="flex-1 rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-800 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               Назад
             </button>
@@ -534,7 +543,7 @@ export function LessonPlayer({
               type="button"
               onClick={goToNext}
               disabled={!isCurrentCardReady}
-              className="flex-[1.6] rounded-xl bg-sky-500 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-500"
+              className="flex-[1.6] rounded-xl bg-sky-500 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-slate-800"
             >
               {isLastCard ? 'Завершить' : 'Далее'}
             </button>

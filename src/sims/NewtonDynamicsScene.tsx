@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useTheme } from '../engine/theme';
 import {
   computeNewtonDynamics,
   createInitialNewtonDynamicsState,
@@ -15,6 +16,7 @@ export function NewtonDynamicsScene({
   symbols,
   onSimulationStateChange,
 }: SimSceneProps) {
+  const { theme } = useTheme();
   const nParams: NewtonDynamicsParams = useMemo(
     () => ({
       m: params.m ?? 2,
@@ -66,9 +68,10 @@ export function NewtonDynamicsScene({
         params: nParams,
         state,
         symbols,
+        theme,
       });
     },
-    [nParams, state, symbols],
+    [nParams, state, symbols, theme],
   );
 
   const metrics = computeNewtonDynamics(nParams);
@@ -88,7 +91,7 @@ export function NewtonDynamicsScene({
         ariaLabel="Брусок на гладкой поверхности под действием двух противоположных горизонтальных сил"
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300">
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full" style={{ backgroundColor: colorF1 }} />
@@ -108,7 +111,7 @@ export function NewtonDynamicsScene({
           </span>
         </div>
 
-        <span className="font-mono text-slate-400">
+        <span className="font-mono text-slate-500 dark:text-slate-400">
           {metrics.isBalanced ? 'Силы скомпенсированы' : `t = ${state.t.toFixed(2).replace('.', ',')} с`}
         </span>
       </div>

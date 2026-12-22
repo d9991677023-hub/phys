@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useTheme } from '../engine/theme';
 import {
   computeCartAcceleration,
   createInitialCartState,
@@ -15,6 +16,7 @@ export function CartAccelerationScene({
   symbols,
   onSimulationStateChange,
 }: SimSceneProps) {
+  const { theme } = useTheme();
   const cartParams: CartParams = useMemo(
     () => ({
       F: params.F ?? 0,
@@ -65,9 +67,10 @@ export function CartAccelerationScene({
         params: cartParams,
         state,
         symbols,
+        theme,
       });
     },
-    [cartParams, state, symbols],
+    [cartParams, state, symbols, theme],
   );
 
   const a = computeCartAcceleration(cartParams);
@@ -87,7 +90,7 @@ export function CartAccelerationScene({
         ariaLabel="Движение тележки по горизонтальному рельсу"
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300">
         <div className="flex items-center gap-3">
           {Math.abs(cartParams.F) > 0.01 ? (
             <>
@@ -112,7 +115,7 @@ export function CartAccelerationScene({
           )}
         </div>
 
-        <span className="font-mono text-slate-400">
+        <span className="font-mono text-slate-500 dark:text-slate-400">
           t = {state.t.toFixed(2).replace('.', ',')} с
           {Math.abs(a) > 0.01 ? ` • a = ${a.toFixed(1).replace('.', ',')}` : ''}
         </span>

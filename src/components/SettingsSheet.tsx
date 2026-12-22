@@ -87,23 +87,23 @@ export function SettingsSheet({
         role="dialog"
         aria-modal="true"
         aria-labelledby="settings-sheet-title"
-        className="safe-bottom safe-x w-full max-w-md rounded-t-3xl border-t border-slate-700/80 bg-slate-900 pt-3 shadow-2xl"
+        className="safe-bottom safe-x w-full max-w-md rounded-t-3xl border-t border-slate-200 bg-white pt-3 shadow-2xl dark:border-slate-700/80 dark:bg-slate-900"
         onClick={(event) => event.stopPropagation()}
       >
         <div
           aria-hidden="true"
-          className="mx-auto mb-4 h-1 w-10 rounded-full bg-slate-700"
+          className="mx-auto mb-4 h-1 w-10 rounded-full bg-slate-300 dark:bg-slate-700"
         />
 
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2
               id="settings-sheet-title"
-              className="text-base font-semibold text-white"
+              className="text-base font-semibold text-slate-900 dark:text-white"
             >
               Экспорт / Импорт прогресса
             </h2>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
               Пройдено уроков: {completedCount} • В очереди SRS: {srsCount}
             </p>
           </div>
@@ -111,7 +111,7 @@ export function SettingsSheet({
             type="button"
             onClick={onClose}
             aria-label="Закрыть настройки"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-700 bg-slate-800 text-slate-300 transition hover:bg-slate-700 hover:text-white"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-slate-100 text-slate-600 transition hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
           >
             <svg
               aria-hidden="true"
@@ -127,7 +127,7 @@ export function SettingsSheet({
           </button>
         </div>
 
-        <p className="mt-3 rounded-2xl border border-slate-800 bg-slate-950/70 p-3 text-xs leading-relaxed text-slate-300">
+        <p className="mt-3 rounded-2xl border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-700 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-300">
           В iOS Safari хранилище браузера может очищаться после долгого перерыва.
           Сохраняй резервную копию `.json`, чтобы не потерять прогресс и
           расписание повторений.
@@ -145,7 +145,7 @@ export function SettingsSheet({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-sm font-medium text-slate-100 transition hover:bg-slate-700"
+            className="w-full rounded-xl border border-slate-300 bg-slate-100 px-4 py-3 text-sm font-medium text-slate-800 transition hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
           >
             Импортировать прогресс (.json)
           </button>
@@ -166,8 +166,8 @@ export function SettingsSheet({
             aria-live="polite"
             className={`mt-3 rounded-xl border px-3 py-2 text-xs ${
               statusMessage.kind === 'success'
-                ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-200'
-                : 'border-rose-400/40 bg-rose-500/10 text-rose-200'
+                ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:border-emerald-400/40 dark:text-emerald-200'
+                : 'border-rose-500/40 bg-rose-500/10 text-rose-800 dark:border-rose-400/40 dark:text-rose-200'
             }`}
           >
             {statusMessage.text}

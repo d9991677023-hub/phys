@@ -1,4 +1,5 @@
 import { useCallback, useMemo } from 'react';
+import { useTheme } from '../engine/theme';
 import type { SimSceneProps } from './registry';
 import { SimCanvas } from './SimCanvas';
 import {
@@ -10,6 +11,7 @@ import {
 const NOOP_STEP = () => {};
 
 export function VectorProjScene({ params, symbols }: SimSceneProps) {
+  const { theme } = useTheme();
   const vecParams: VectorProjParams = useMemo(
     () => ({
       A: params.A ?? 10,
@@ -26,9 +28,10 @@ export function VectorProjScene({ params, symbols }: SimSceneProps) {
       drawVectorProjScene(ctx, width, height, {
         params: vecParams,
         symbols,
+        theme,
       });
     },
-    [vecParams, symbols],
+    [vecParams, symbols, theme],
   );
 
   const colorA = symbols.A?.color ?? '#38bdf8';
@@ -46,7 +49,7 @@ export function VectorProjScene({ params, symbols }: SimSceneProps) {
         ariaLabel="Вектор на координатной сетке и его проекции Ax и Ay"
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300">
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full" style={{ backgroundColor: colorA }} />
@@ -62,7 +65,7 @@ export function VectorProjScene({ params, symbols }: SimSceneProps) {
           </span>
         </div>
 
-        <span className="font-mono text-slate-400">
+        <span className="font-mono text-slate-500 dark:text-slate-400">
           |Ax − Ay| = {Math.abs(proj.Ax - proj.Ay).toFixed(2).replace('.', ',')}
         </span>
       </div>

@@ -96,22 +96,22 @@ export function FormulaBlock({
   return (
     <>
       <div
-        className={`rounded-2xl border border-slate-800 bg-slate-950/85 px-4 py-3.5 text-center ${className}`}
+        className={`rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-center dark:border-slate-800 dark:bg-slate-950/85 ${className}`}
       >
         <div
           ref={containerRef}
           onClick={handleClick}
           onKeyDown={handleKeyDown}
-          className="overflow-x-auto py-1 text-lg text-slate-100"
+          className="overflow-x-auto py-1 text-lg text-slate-900 dark:text-slate-100"
           data-testid="formula-container"
         />
 
         {caption ? (
-          <p className="mt-1.5 text-xs text-slate-400">{caption}</p>
+          <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400">{caption}</p>
         ) : null}
 
         {hasInteractiveSymbols ? (
-          <p className="mt-1 text-[11px] font-medium text-sky-400/90">
+          <p className="mt-1 text-[11px] font-medium text-sky-700 dark:text-sky-400/90">
             Нажми на выделенную переменную в формуле
           </p>
         ) : null}

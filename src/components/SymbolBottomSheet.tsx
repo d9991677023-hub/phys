@@ -1,6 +1,8 @@
 import { useEffect, useMemo } from 'react';
 import { renderFormulaHtml } from '../engine/formula';
+import { useTheme } from '../engine/theme';
 import type { SymbolDef } from '../schema/lessonSchema';
+import { getReadableColor } from '../sims/canvasTheme';
 
 interface SymbolBottomSheetProps {
   symbolKey: string;
@@ -13,6 +15,8 @@ export function SymbolBottomSheet({
   symbol,
   onClose,
 }: SymbolBottomSheetProps) {
+  const { theme } = useTheme();
+  const readableColor = getReadableColor(symbol.color, theme);
   const symbolHtml = useMemo(
     () => renderFormulaHtml(symbol.latex ?? symbolKey, { displayMode: false }),
     [symbol.latex, symbolKey],
@@ -39,12 +43,12 @@ export function SymbolBottomSheet({
         role="dialog"
         aria-modal="true"
         aria-labelledby="symbol-sheet-title"
-        className="safe-bottom safe-x w-full max-w-md rounded-t-3xl border-t border-slate-700/80 bg-slate-900 pt-3 shadow-2xl"
+        className="safe-bottom safe-x w-full max-w-md rounded-t-3xl border-t border-slate-200 bg-white pt-3 shadow-2xl dark:border-slate-700/80 dark:bg-slate-900"
         onClick={(event) => event.stopPropagation()}
       >
         <div
           aria-hidden="true"
-          className="mx-auto mb-4 h-1 w-10 rounded-full bg-slate-700"
+          className="mx-auto mb-4 h-1 w-10 rounded-full bg-slate-300 dark:bg-slate-700"
         />
 
         <div className="flex items-start justify-between gap-3">
@@ -52,22 +56,22 @@ export function SymbolBottomSheet({
             <div
               className="flex h-12 min-w-12 shrink-0 items-center justify-center rounded-2xl border px-3 text-xl font-semibold"
               style={{
-                color: symbol.color,
-                borderColor: `color-mix(in srgb, ${symbol.color} 45%, transparent)`,
-                backgroundColor: `color-mix(in srgb, ${symbol.color} 14%, transparent)`,
+                color: readableColor,
+                borderColor: `color-mix(in srgb, ${readableColor} 45%, transparent)`,
+                backgroundColor: `color-mix(in srgb, ${readableColor} 14%, transparent)`,
               }}
               dangerouslySetInnerHTML={{ __html: symbolHtml }}
             />
             <div>
               <h3
                 id="symbol-sheet-title"
-                className="text-base font-semibold text-white"
+                className="text-base font-semibold text-slate-900 dark:text-white"
               >
                 {symbol.name}
               </h3>
-              <p className="mt-0.5 text-xs font-medium text-slate-400">
+              <p className="mt-0.5 text-xs font-medium text-slate-500 dark:text-slate-400">
                 Единицы СИ:{' '}
-                <span className="text-slate-200">{symbol.unit}</span>
+                <span className="text-slate-800 dark:text-slate-200">{symbol.unit}</span>
               </p>
             </div>
           </div>
@@ -76,7 +80,7 @@ export function SymbolBottomSheet({
             type="button"
             onClick={onClose}
             aria-label="Закрыть подсказку"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-700 bg-slate-800 text-slate-300 transition hover:bg-slate-700 hover:text-white active:scale-95"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-slate-100 text-slate-600 transition hover:bg-slate-200 hover:text-slate-900 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
           >
             <svg
               aria-hidden="true"
@@ -92,14 +96,14 @@ export function SymbolBottomSheet({
           </button>
         </div>
 
-        <p className="mt-4 rounded-2xl border border-slate-800 bg-slate-950/70 p-3.5 text-sm leading-relaxed text-slate-200">
+        <p className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-sm leading-relaxed text-slate-800 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-200">
           {symbol.hint}
         </p>
 
         <button
           type="button"
           onClick={onClose}
-          className="mt-4 w-full rounded-xl bg-slate-800 py-2.5 text-sm font-medium text-slate-100 transition hover:bg-slate-700 active:scale-[0.99]"
+          className="mt-4 w-full rounded-xl bg-slate-900 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800 active:scale-[0.99] dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
         >
           Понятно
         </button>

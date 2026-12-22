@@ -136,6 +136,9 @@ describe('LessonPlayer', () => {
     fireEvent.change(screen.getByLabelText(/Скорость v/i), {
       target: { value: '5' },
     });
+    // Must stay disabled until explicit verification via "Проверить"
+    expect(simNextBtn.disabled).toBe(true);
+    fireEvent.click(screen.getByTestId('sim-verify-button'));
     await waitFor(() => expect(simNextBtn.disabled).toBe(false));
     fireEvent.click(simNextBtn);
 
@@ -235,7 +238,10 @@ describe('LessonPlayer', () => {
 
     const alphaSlider = screen.getByLabelText(/Угол броска/i);
     fireEvent.change(alphaSlider, { target: { value: '45' } });
+    // Moving slider to target must NOT unlock "Далее" without clicking "Проверить"
+    expect(nextBtn.disabled).toBe(true);
 
+    fireEvent.click(screen.getByTestId('sim-verify-button'));
     await waitFor(() => {
       expect(nextBtn.disabled).toBe(false);
     });

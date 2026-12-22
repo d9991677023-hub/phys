@@ -1,4 +1,6 @@
+import type { Theme } from '../engine/theme';
 import type { SymbolDef } from '../schema/lessonSchema';
+import { getCanvasPalette, getReadableColor } from './canvasTheme';
 import { clampSimDt } from './SimCanvas';
 
 export interface CartParams {
@@ -19,6 +21,7 @@ export interface DrawCartOptions {
   params: CartParams;
   state: CartState;
   symbols: Record<string, SymbolDef>;
+  theme?: Theme;
 }
 
 const DEFAULT_COLORS = {
@@ -156,17 +159,18 @@ export function drawCartScene(
   height: number,
   options: DrawCartOptions,
 ): void {
-  const { params, state, symbols } = options;
+  const { params, state, symbols, theme = 'dark' } = options;
+  const palette = getCanvasPalette(theme);
   const safe = sanitizeCartParams(params);
   const a = computeCartAcceleration(safe);
 
-  const colorF = symbols.F?.color ?? DEFAULT_COLORS.F;
-  const colorM = symbols.m?.color ?? DEFAULT_COLORS.m;
-  const colorA = symbols.a?.color ?? DEFAULT_COLORS.a;
-  const colorV = symbols.v?.color ?? symbols.v0?.color ?? DEFAULT_COLORS.v;
+  const colorF = getReadableColor(symbols.F?.color ?? DEFAULT_COLORS.F, theme);
+  const colorM = getReadableColor(symbols.m?.color ?? DEFAULT_COLORS.m, theme);
+  const colorA = getReadableColor(symbols.a?.color ?? DEFAULT_COLORS.a, theme);
+  const colorV = getReadableColor(symbols.v?.color ?? symbols.v0?.color ?? DEFAULT_COLORS.v, theme);
 
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = '#091020';
+  ctx.fillStyle = palette.bg;
   ctx.fillRect(0, 0, width, height);
 
   const padLeft = 28;
@@ -179,8 +183,8 @@ export function drawCartScene(
 
   // Metric ticks along track
   ctx.save();
-  ctx.strokeStyle = DEFAULT_COLORS.grid;
-  ctx.fillStyle = DEFAULT_COLORS.text;
+  ctx.strokeStyle = palette.grid;
+  ctx.fillStyle = palette.axisText;
   ctx.lineWidth = 1;
   ctx.font = '10px system-ui, -apple-system, sans-serif';
   ctx.textAlign = 'center';
@@ -199,9 +203,9 @@ export function drawCartScene(
 
   // Track surface
   ctx.save();
-  ctx.fillStyle = 'rgba(30, 41, 59, 0.8)';
+  ctx.fillStyle = palette.surface;
   ctx.fillRect(0, trackY, width, height - trackY);
-  ctx.strokeStyle = DEFAULT_COLORS.track;
+  ctx.strokeStyle = palette.axis;
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(padLeft - 8, trackY);
@@ -217,7 +221,7 @@ export function drawCartScene(
   const cartFrontX = cartLeft + cartW;
 
   ctx.save();
-  ctx.fillStyle = '#1e293b';
+  ctx.fillStyle = palette.blockFill;
   ctx.strokeStyle = colorM;
   ctx.lineWidth = 2.5;
   ctx.beginPath();
@@ -232,8 +236,8 @@ export function drawCartScene(
   ctx.fillText(`${safe.m} кг`, cartLeft + cartW / 2, cartCenterY);
 
   // Wheels
-  ctx.fillStyle = '#0f172a';
-  ctx.strokeStyle = '#94a3b8';
+  ctx.fillStyle = palette.wheelFill;
+  ctx.strokeStyle = palette.wheelStroke;
   ctx.lineWidth = 2.2;
   ctx.beginPath();
   ctx.arc(cartLeft + 14, trackY - 5, 6, 0, Math.PI * 2);
@@ -291,7 +295,7 @@ export function drawCartScene(
 
   // Top telemetry
   ctx.save();
-  ctx.fillStyle = '#cbd5e1';
+  ctx.fillStyle = palette.text;
   ctx.font = 'bold 11px system-ui, -apple-system, sans-serif';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'top';

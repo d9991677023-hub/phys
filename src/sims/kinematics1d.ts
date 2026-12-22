@@ -1,4 +1,6 @@
+import type { Theme } from '../engine/theme';
 import type { SymbolDef } from '../schema/lessonSchema';
+import { getCanvasPalette, getReadableColor } from './canvasTheme';
 import { clampSimDt } from './SimCanvas';
 
 export type KinematicsGraphMode = 'v' | 'x';
@@ -33,6 +35,7 @@ export interface DrawKinematics1DOptions {
   state: Kinematics1DState;
   symbols: Record<string, SymbolDef>;
   graphMode?: KinematicsGraphMode;
+  theme?: Theme;
 }
 
 const DEFAULT_COLORS = {
@@ -201,18 +204,19 @@ export function drawKinematics1DScene(
   height: number,
   options: DrawKinematics1DOptions,
 ): void {
-  const { params, state, symbols, graphMode = 'v' } = options;
+  const { params, state, symbols, graphMode = 'v', theme = 'dark' } = options;
+  const palette = getCanvasPalette(theme);
   const safe = sanitizeParams(params);
   const bounds = computeKinematicsBounds(safe);
   const current = computeKinematicsAt(safe, state.t);
 
-  const colorX = symbols.x?.color ?? DEFAULT_COLORS.x;
-  const colorV = symbols.v?.color ?? symbols.v0?.color ?? DEFAULT_COLORS.v;
-  const colorA = symbols.a?.color ?? DEFAULT_COLORS.a;
-  const colorT = symbols.t?.color ?? DEFAULT_COLORS.t;
+  const colorX = getReadableColor(symbols.x?.color ?? DEFAULT_COLORS.x, theme);
+  const colorV = getReadableColor(symbols.v?.color ?? symbols.v0?.color ?? DEFAULT_COLORS.v, theme);
+  const colorA = getReadableColor(symbols.a?.color ?? DEFAULT_COLORS.a, theme);
+  const colorT = getReadableColor(symbols.t?.color ?? DEFAULT_COLORS.t, theme);
 
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = '#091020';
+  ctx.fillStyle = palette.bg;
   ctx.fillRect(0, 0, width, height);
 
   // Split canvas: top 1D motion track, bottom live graph
@@ -241,7 +245,7 @@ export function drawKinematics1DScene(
 
   // X axis track
   ctx.save();
-  ctx.strokeStyle = DEFAULT_COLORS.axis;
+  ctx.strokeStyle = palette.axis;
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(trackPadL - 6, trackY);
@@ -255,14 +259,14 @@ export function drawKinematics1DScene(
   ctx.textBaseline = 'top';
   for (let xm = firstXTick; xm <= bounds.xMax + 1e-6; xm += xTickStep) {
     const cx = toTrackX(xm);
-    ctx.strokeStyle = Math.abs(xm) < 1e-6 ? '#94a3b8' : DEFAULT_COLORS.grid;
+    ctx.strokeStyle = Math.abs(xm) < 1e-6 ? palette.textMuted : palette.grid;
     ctx.lineWidth = Math.abs(xm) < 1e-6 ? 1.5 : 1;
     ctx.beginPath();
     ctx.moveTo(cx, trackY - 5);
     ctx.lineTo(cx, trackY + 5);
     ctx.stroke();
 
-    ctx.fillStyle = DEFAULT_COLORS.text;
+    ctx.fillStyle = palette.axisText;
     ctx.fillText(`${Math.round(xm)} м`, cx, trackY + 7);
   }
   ctx.restore();
@@ -274,7 +278,7 @@ export function drawKinematics1DScene(
   const cartTop = trackY - cartH - 6;
 
   ctx.save();
-  ctx.fillStyle = '#1e293b';
+  ctx.fillStyle = palette.blockFill;
   ctx.strokeStyle = colorX;
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -283,8 +287,8 @@ export function drawKinematics1DScene(
   ctx.stroke();
 
   // Wheels
-  ctx.fillStyle = '#0f172a';
-  ctx.strokeStyle = '#94a3b8';
+  ctx.fillStyle = palette.wheelFill;
+  ctx.strokeStyle = palette.wheelStroke;
   ctx.lineWidth = 1.6;
   ctx.beginPath();
   ctx.arc(cartX - 8, trackY - 4, 3.5, 0, Math.PI * 2);
@@ -334,7 +338,7 @@ export function drawKinematics1DScene(
 
   // Divider between track and graph
   ctx.save();
-  ctx.strokeStyle = 'rgba(51, 65, 85, 0.7)';
+  ctx.strokeStyle = palette.divider;
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(0, splitY);
@@ -383,14 +387,14 @@ export function drawKinematics1DScene(
   for (let yv = firstYTick; yv <= yMax + 1e-6; yv += yTickStep) {
     const gy = toGY(yv);
     const isZero = Math.abs(yv) < 1e-6;
-    ctx.strokeStyle = isZero ? '#94a3b8' : DEFAULT_COLORS.grid;
+    ctx.strokeStyle = isZero ? palette.axis : palette.grid;
     ctx.lineWidth = isZero ? 1.3 : 1;
     ctx.beginPath();
     ctx.moveTo(gPadL, gy);
     ctx.lineTo(gPadL + gW, gy);
     ctx.stroke();
 
-    ctx.fillStyle = isZero ? '#cbd5e1' : DEFAULT_COLORS.text;
+    ctx.fillStyle = isZero ? palette.text : palette.axisText;
     ctx.fillText(String(Math.round(yv)), gPadL - 5, gy);
   }
 
@@ -399,19 +403,19 @@ export function drawKinematics1DScene(
   ctx.textBaseline = 'top';
   for (let tv = 0; tv <= safe.t_max + 1e-6; tv += tTickStep) {
     const gx = toGX(tv);
-    ctx.strokeStyle = DEFAULT_COLORS.grid;
+    ctx.strokeStyle = palette.grid;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(gx, gPadT);
     ctx.lineTo(gx, gPadT + gH);
     ctx.stroke();
 
-    ctx.fillStyle = DEFAULT_COLORS.text;
+    ctx.fillStyle = palette.axisText;
     ctx.fillText(`${formatRu(tv, Number.isInteger(tv) ? 0 : 1)} с`, gx, gPadT + gH + 5);
   }
 
   // Left axis border
-  ctx.strokeStyle = DEFAULT_COLORS.axis;
+  ctx.strokeStyle = palette.axis;
   ctx.lineWidth = 1.4;
   ctx.beginPath();
   ctx.moveTo(gPadL, gPadT);
@@ -423,7 +427,7 @@ export function drawKinematics1DScene(
   // Ghost full curve (dashed)
   const totalSteps = 40;
   ctx.save();
-  ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+  ctx.strokeStyle = palette.preview;
   ctx.setLineDash([4, 4]);
   ctx.lineWidth = 1.4;
   ctx.beginPath();
@@ -489,7 +493,7 @@ export function drawKinematics1DScene(
   ctx.setLineDash([]);
 
   ctx.fillStyle = curveColor;
-  ctx.strokeStyle = '#091020';
+  ctx.strokeStyle = palette.bg;
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.arc(curGX, curGY, 5, 0, Math.PI * 2);
